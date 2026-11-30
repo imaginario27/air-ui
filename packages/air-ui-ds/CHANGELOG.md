@@ -5,6 +5,24 @@ All notable changes to this package are documented in this file.
 Historical releases were reconstructed from git history (GitHub repository) and npm publish dates.
 Future releases will include detailed entries generated with Changesets.
 
+## 1.37.0 - 2026-11-30
+
+Release type: minor.
+Commits found in range: 5.
+
+### Added
+
+1. add keyboard navigation to `DropdownMenu` and `DropdownSelect` ([6e78765](https://github.com/imaginario27/air-ui/commit/6e78765bf1898c8caec1bac00d96e16a494431bc))
+
+### Fixed
+
+1. go back to the last page in `ButtonPagination` when the total drops ([6dc73cd](https://github.com/imaginario27/air-ui/commit/6dc73cd4432a4b4ed6d1c25bda8499c80fba54f7))
+2. create the form validation mode per form ([977b733](https://github.com/imaginario27/air-ui/commit/977b733dad62aaeaaa904a910880cd68467fc243))
+3. pass `required` and `aria-required` to the `InputField` input ([2de5aa2](https://github.com/imaginario27/air-ui/commit/2de5aa2581dfd68c299f4f1af516c6bb08673461))
+4. close only the top `ModalDialog` on Escape ([0e30c14](https://github.com/imaginario27/air-ui/commit/0e30c1491f3b83ecb9e664f253ba3caa9ce59158))
+
+- Package: @imaginario27/air-ui-ds.
+
 ## 1.36.0 - 2026-11-27
 
 Release type: minor.
