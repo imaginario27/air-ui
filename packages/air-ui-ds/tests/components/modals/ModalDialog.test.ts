@@ -124,6 +124,26 @@ describe('ModalDialog', () => {
         expect(wrapper.emitted('close')).toBeTruthy()
     })
 
+    it('closes only the top modal on Escape when modals are stacked', async () => {
+        const bottom = factory({ modelValue: false })
+        await bottom.setProps({ modelValue: true })
+        const top = factory({ modelValue: false })
+        await top.setProps({ modelValue: true })
+
+        globalThis.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
+        await nextTick()
+
+        expect(top.emitted('close')).toBeTruthy()
+        expect(bottom.emitted('close')).toBeFalsy()
+
+        await top.setProps({ modelValue: false })
+
+        globalThis.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
+        await nextTick()
+
+        expect(bottom.emitted('close')).toBeTruthy()
+    })
+
     it('adds and removes Escape listener when modelValue changes', async () => {
         const addSpy = vi.spyOn(globalThis, 'addEventListener')
         const removeSpy = vi.spyOn(globalThis, 'removeEventListener')
