@@ -148,7 +148,10 @@
                     </div>
 
                     <!-- Filtered options -->
-                    <div v-if="filteredOptions.length > 0">
+                    <div v-if="filteredOptions.length > 0" role="listbox"
+                        :aria-label="ariaLabel || resolvedPlaceholder"
+                        :aria-multiselectable="multiple || undefined"
+                    >
                         <template v-for="(option, index) in filteredOptions" :key="index">
                             <DropdownSectionItem v-if="option.sectionTitle" :text="option.text" :icon="option.icon" />
 

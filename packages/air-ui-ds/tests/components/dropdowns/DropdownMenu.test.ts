@@ -408,6 +408,120 @@ describe('DropdownMenu.vue', () => {
         expect((wrapper.vm as any).isOpen).toBe(true)
     })
 
+    describe('keyboard', () => {
+        const items = [{ text: 'One' }, { text: 'Two' }, { text: 'Three' }]
+        const settle = () => new Promise((resolve) => setTimeout(resolve, 50))
+
+        it('sets aria-haspopup and aria-expanded on the activator', async () => {
+            const wrapper = factory({ props: { items } })
+            const button = wrapper.find('button')
+
+            expect(button.attributes('aria-haspopup')).toBe('menu')
+            expect(button.attributes('aria-expanded')).toBe('false')
+
+            await wrapper.find('.dropdown-activator').trigger('click')
+
+            expect(button.attributes('aria-expanded')).toBe('true')
+        })
+
+        it('does not override the aria attributes of an activator that already has them', () => {
+            const wrapper = factory({
+                props: { items },
+                slots: {
+                    activator: '<template #activator><div tabindex="0" aria-haspopup="listbox">Open</div></template>',
+                },
+            })
+
+            expect(wrapper.find('[tabindex="0"]').attributes('aria-haspopup')).toBe('listbox')
+        })
+
+        it('toggles on Enter and Space when the activator is not a native control', async () => {
+            const wrapper = factory({
+                props: { items },
+                slots: { activator: '<template #activator><div tabindex="0">Open</div></template>' },
+            })
+            const activator = wrapper.find('[tabindex="0"]')
+
+            await activator.trigger('keydown', { key: 'Enter' })
+            expect((wrapper.vm as any).isOpen).toBe(true)
+
+            await activator.trigger('keydown', { key: ' ' })
+            expect((wrapper.vm as any).isOpen).toBe(false)
+        })
+
+        it('leaves Enter to the browser when the activator is a native button', async () => {
+            const wrapper = factory({ props: { items } })
+
+            await wrapper.find('button').trigger('keydown', { key: 'Enter' })
+
+            expect((wrapper.vm as any).isOpen).toBe(false)
+        })
+
+        it('opens with ArrowDown and focuses the first item', async () => {
+            const wrapper = factory({ props: { items } })
+
+            await wrapper.find('button').trigger('keydown', { key: 'ArrowDown' })
+            await settle()
+
+            expect((wrapper.vm as any).isOpen).toBe(true)
+            expect(document.activeElement?.textContent).toContain('One')
+        })
+
+        it('opens with ArrowUp and focuses the last item', async () => {
+            const wrapper = factory({ props: { items } })
+
+            await wrapper.find('button').trigger('keydown', { key: 'ArrowUp' })
+            await settle()
+
+            expect(document.activeElement?.textContent).toContain('Three')
+        })
+
+        it('moves the focus between items with the arrow keys, Home and End', async () => {
+            const wrapper = factory({ props: { items } })
+
+            await wrapper.find('button').trigger('keydown', { key: 'ArrowDown' })
+            await settle()
+
+            const panel = wrapper.find('[data-dropdown-menu-panel]')
+
+            await panel.trigger('keydown', { key: 'ArrowDown' })
+            expect(document.activeElement?.textContent).toContain('Two')
+
+            await panel.trigger('keydown', { key: 'End' })
+            expect(document.activeElement?.textContent).toContain('Three')
+
+            await panel.trigger('keydown', { key: 'ArrowDown' })
+            expect(document.activeElement?.textContent).toContain('One')
+
+            await panel.trigger('keydown', { key: 'ArrowUp' })
+            expect(document.activeElement?.textContent).toContain('Three')
+
+            await panel.trigger('keydown', { key: 'Home' })
+            expect(document.activeElement?.textContent).toContain('One')
+        })
+
+        it('closes on Escape and returns the focus to the activator', async () => {
+            const wrapper = factory({ props: { items } })
+
+            await wrapper.find('button').trigger('keydown', { key: 'ArrowDown' })
+            await settle()
+
+            document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
+            await settle()
+
+            expect((wrapper.vm as any).isOpen).toBe(false)
+            expect(document.activeElement).toBe(wrapper.find('button').element)
+        })
+
+        it('does nothing from the keyboard when disabled', async () => {
+            const wrapper = factory({ props: { items, disabled: true } })
+
+            await wrapper.find('button').trigger('keydown', { key: 'ArrowDown' })
+
+            expect((wrapper.vm as any).isOpen).toBe(false)
+        })
+    })
+
     describe('autoFlip', () => {
         const openNearTheBottom = async (props: Record<string, unknown>) => {
             const wrapper = factory({

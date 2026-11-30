@@ -2,11 +2,17 @@
     <component
         :is="dynamicComponent"
         v-bind="componentProps"
+        role="option"
+        :tabindex="disabled ? -1 : 0"
+        :aria-selected="isSelected"
+        :aria-disabled="disabled || undefined"
         :class="[
             'flex flex-col',
             'px-3',
             'text-sm',
             'w-full',
+            'outline-none',
+            !disabled && 'focus-visible:bg-background-neutral-hover-subtle',
             sizeClass,
             disabled ? 'cursor-not-allowed opacity-disabled' : 'hover:cursor-pointer',
             !disabled &&
@@ -15,6 +21,8 @@
                     : 'hover:bg-background-neutral-hover-subtle'),
         ]"
         @click="emitClick"
+        @keydown.enter.prevent="emitClick"
+        @keydown.space.prevent="emitClick"
     >
         <div class="flex justify-between items-center gap-3 w-full">
             <div class="flex items-center gap-3">
@@ -132,7 +140,7 @@ const isImageLoaded = ref(true)
 
 // Emits
 const emit = defineEmits(['click'])
-const emitClick = (event: MouseEvent) => {
+const emitClick = (event: MouseEvent | KeyboardEvent) => {
     if (props.disabled) {
         event.preventDefault()
         event.stopPropagation()
