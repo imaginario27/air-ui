@@ -30,6 +30,20 @@ describe('InputField.vue', () => {
         expect(input.exists()).toBe(true)
     })
 
+    it.each(['text', 'number', 'email', 'password'])('passes required and aria-required to the %s input', (type) => {
+        const input = factory({ type, required: true }).find('input')
+
+        expect(input.attributes('required')).toBeDefined()
+        expect(input.attributes('aria-required')).toBe('true')
+    })
+
+    it('does not set required or aria-required on the input when it is not required', () => {
+        const input = factory().find('input')
+
+        expect(input.attributes('required')).toBeUndefined()
+        expect(input.attributes('aria-required')).toBeUndefined()
+    })
+
     it('keeps a single size on every screen when responsiveSize is not set', () => {
         const container = factory().find('input').element.parentElement!
         expect(container.classList).not.toContain('lg:h-[36px]')
