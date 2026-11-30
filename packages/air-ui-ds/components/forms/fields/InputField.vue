@@ -125,6 +125,8 @@
                 :autocomplete
                 :autofocus
                 :disabled
+                :required
+                :aria-required="required ? 'true' : undefined"
                 :class="[
                     'w-full',
                     'outline-none',

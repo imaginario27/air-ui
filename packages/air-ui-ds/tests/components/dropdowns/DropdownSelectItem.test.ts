@@ -22,6 +22,28 @@ describe('DropdownSelectItem.vue', () => {
         expect(wrapper.exists()).toBe(true)
     })
 
+    it('is a focusable option that emits click on Enter and Space', async () => {
+        const wrapper = factory({ text: 'Option' })
+
+        expect(wrapper.attributes('role')).toBe('option')
+        expect(wrapper.attributes('tabindex')).toBe('0')
+
+        await wrapper.trigger('keydown', { key: 'Enter' })
+        await wrapper.trigger('keydown', { key: ' ' })
+
+        expect(wrapper.emitted('click')).toHaveLength(2)
+    })
+
+    it('is not focusable and does not emit click on keyboard when disabled', async () => {
+        const wrapper = factory({ text: 'Option', disabled: true })
+
+        expect(wrapper.attributes('tabindex')).toBe('-1')
+
+        await wrapper.trigger('keydown', { key: 'Enter' })
+
+        expect(wrapper.emitted('click')).toBeUndefined()
+    })
+
     it('displays the provided text', () => {
         const wrapper = factory({ text: 'Test Item' })
         expect(wrapper.text()).toContain('Test Item')

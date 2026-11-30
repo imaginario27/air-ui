@@ -145,6 +145,7 @@ const emit = defineEmits(['update:modelValue', 'close'])
 
 // Composables
 const dsConfig = useDSConfig()
+const modalStack = useModalStack()
 const glowSettings = useGlowSettings('modal', props)
 const { glowClass } = useGlow(glowSettings.colorMode, {
     trigger: glowSettings.trigger,
@@ -172,13 +173,13 @@ const closeModalOnClickOutside = () => {
 }
 
 const handleEscKey = (event: KeyboardEvent) => {
-    if (event.key === 'Escape') {
+    if (event.key === 'Escape' && modalStack.isTop()) {
         closeModal()
     }
 }
 
 const handleFocusTrap = (event: KeyboardEvent) => {
-    if (event.key !== 'Tab' || !dialogRef.value) return
+    if (event.key !== 'Tab' || !dialogRef.value || !modalStack.isTop()) return
 
     const focusableElements = dialogRef.value.querySelectorAll<HTMLElement>(
         'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
@@ -203,11 +204,13 @@ const handleFocusTrap = (event: KeyboardEvent) => {
 
 // Event listeners
 const addEscListener = () => {
+    modalStack.push()
     globalThis.addEventListener('keydown', handleEscKey)
     globalThis.addEventListener('keydown', handleFocusTrap)
 }
 
 const removeEscListener = () => {
+    modalStack.remove()
     globalThis.removeEventListener('keydown', handleEscKey)
     globalThis.removeEventListener('keydown', handleFocusTrap)
 }

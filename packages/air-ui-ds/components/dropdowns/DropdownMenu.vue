@@ -5,6 +5,7 @@
             ref="activatorWrapper"
             class="dropdown-activator"
             @click="onActivatorClick"
+            @keydown="onActivatorKeydown"
             @mouseenter="onActivatorMouseEnter"
             @mouseleave="onActivatorMouseLeave"
         >
@@ -39,6 +40,7 @@
                             ...computedTeleportStyle,
                             zIndex: zIndex,
                         }"
+                        @keydown="onPanelKeydown"
                         @mouseenter="onDropdownMouseEnter"
                         @mouseleave="onDropdownMouseLeave"
                     >
@@ -138,6 +140,7 @@
                         ...(!positionClass ? positionOffsetStyle : flippedStyle),
                         zIndex: zIndex,
                     }"
+                    @keydown="onPanelKeydown"
                     @mouseenter="onDropdownMouseEnter"
                     @mouseleave="onDropdownMouseLeave"
                 >
@@ -292,10 +295,16 @@ const props = defineProps({
     },
 })
 
+const NATIVE_INTERACTIVE = 'button, a[href], input, select, textarea'
+const TEXT_ENTRY = 'input, textarea, select'
+const ACTIVATOR_FOCUSABLE = 'button:not([disabled]), a[href], input:not([disabled]), [tabindex]:not([tabindex="-1"])'
+const PANEL_ITEMS = '[role="menuitem"]:not([tabindex="-1"]), [role="option"][tabindex="0"]'
+
 // Refs
 const activatorWrapper = ref<HTMLElement | null>(null)
 const dropdown = ref<HTMLElement | null>(null)
 const isOpen = ref(false)
+const pendingFocus = ref<'first' | 'last' | null>(null)
 const closeTimer = ref<ReturnType<typeof setTimeout> | null>(null)
 
 // States
@@ -474,8 +483,114 @@ const handleKeydown = (event: KeyboardEvent) => {
     if (!isOpen.value) return
 
     if (event.key === 'Escape') {
+        const activeElement = document.activeElement
+        const hadFocus = !!activeElement && (dropdown.value?.contains(activeElement) || activatorWrapper.value?.contains(activeElement))
+
         close()
+
+        if (props.level === 1 && hadFocus) {
+            nextTick(() => getActivatorTarget()?.focus())
+        }
     }
+}
+
+const getActivatorTarget = () => {
+    return activatorWrapper.value?.querySelector<HTMLElement>(ACTIVATOR_FOCUSABLE) ?? null
+}
+
+const getPanelItems = () => {
+    return Array.from(dropdown.value?.querySelectorAll<HTMLElement>(PANEL_ITEMS) ?? []).filter(
+        (item) => item.closest('[data-dropdown-menu-panel]') === dropdown.value,
+    )
+}
+
+const focusPanelItem = (target: 'first' | 'last') => {
+    const items = getPanelItems()
+    const item = target === 'first' ? items[0] : items.at(-1)
+    item?.focus()
+}
+
+const openAndFocus = (target: 'first' | 'last') => {
+    if (isOpen.value) {
+        focusPanelItem(target)
+        return
+    }
+
+    pendingFocus.value = target
+    open()
+}
+
+const onActivatorKeydown = (event: KeyboardEvent) => {
+    if (props.disabled) return
+
+    const target = event.target as HTMLElement
+    const isTextEntry = target.matches(TEXT_ENTRY)
+    const isMenuItem = target.getAttribute('role') === 'menuitem'
+
+    if (event.key === 'Enter' || event.key === ' ') {
+        if (isTextEntry) return
+        if (target.matches(NATIVE_INTERACTIVE) && !event.defaultPrevented) return
+
+        event.preventDefault()
+        toggle()
+        return
+    }
+
+    if (isTextEntry) return
+
+    if (!isMenuItem && (event.key === 'ArrowDown' || event.key === 'ArrowUp')) {
+        event.preventDefault()
+        openAndFocus(event.key === 'ArrowDown' ? 'first' : 'last')
+    } else if (isMenuItem && event.key === 'ArrowRight') {
+        event.preventDefault()
+        openAndFocus('first')
+    }
+}
+
+const onPanelKeydown = (event: KeyboardEvent) => {
+    const target = event.target as HTMLElement
+    if (target.closest('[data-dropdown-menu-panel]') !== dropdown.value) return
+
+    const items = getPanelItems()
+    const index = items.indexOf(document.activeElement as HTMLElement)
+    const isTextEntry = target.matches(TEXT_ENTRY)
+    let next: HTMLElement | undefined
+
+    if (event.key === 'ArrowLeft' && props.level > 1) {
+        event.preventDefault()
+        close()
+        getActivatorTarget()?.focus()
+        return
+    }
+
+    if (items.length === 0) return
+
+    if (event.key === 'ArrowDown') {
+        next = items[(index + 1) % items.length]
+    } else if (event.key === 'ArrowUp') {
+        next = index <= 0 ? items.at(-1) : items[index - 1]
+    } else if (event.key === 'Home' && !isTextEntry) {
+        next = items[0]
+    } else if (event.key === 'End' && !isTextEntry) {
+        next = items.at(-1)
+    } else {
+        return
+    }
+
+    event.preventDefault()
+    next?.focus()
+}
+
+const syncActivatorAria = () => {
+    const target = getActivatorTarget()
+    if (!target) return
+
+    const isOwned = target.hasAttribute('data-dropdown-aria')
+    if (!isOwned && activatorWrapper.value?.querySelector('[aria-haspopup]')) return
+
+    target.setAttribute('aria-haspopup', 'menu')
+    target.setAttribute('aria-expanded', String(isOpen.value))
+    target.setAttribute('data-dropdown-aria', '')
 }
 
 // Computed
@@ -614,9 +729,20 @@ const positionOffsetStyle = computed(() => {
     return style
 })
 
+watch(isOpen, syncActivatorAria, { flush: 'post' })
+
+watch(isPositioned, (positioned) => {
+    if (!positioned || !pendingFocus.value) return
+
+    const target = pendingFocus.value
+    pendingFocus.value = null
+    nextTick(() => focusPanelItem(target))
+})
+
 defineExpose({ isOpen, open, close, toggle })
 
 onMounted(() => {
+    syncActivatorAria()
     document.addEventListener('click', handleOutsideEvent)
     window.addEventListener('resize', close)
     document.addEventListener('scroll', handleOutsideEvent, true)

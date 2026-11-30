@@ -166,6 +166,30 @@ describe('ButtonPagination', () => {
         expect(wrapper.emitted('update:itemsPerPage')).toContainEqual([25])
     })
 
+    it('moves back to the last page when the total drops below the current page', async () => {
+        const wrapper = factory({ modelValue: 2, totalItems: 11 })
+
+        await wrapper.setProps({ totalItems: 10 })
+
+        expect(wrapper.emitted('update:modelValue')).toContainEqual([1])
+    })
+
+    it('does not change the page when the current page still exists after the total changes', async () => {
+        const wrapper = factory({ modelValue: 2, totalItems: 100 })
+
+        await wrapper.setProps({ totalItems: 50 })
+
+        expect(wrapper.emitted('update:modelValue')).toBeUndefined()
+    })
+
+    it('does not reset the page when the total is temporarily 0', async () => {
+        const wrapper = factory({ modelValue: 3, totalItems: 100 })
+
+        await wrapper.setProps({ totalItems: 0 })
+
+        expect(wrapper.emitted('update:modelValue')).toBeUndefined()
+    })
+
     it('hides the mobile-position RowsPerPage and shows the desktop one when not mobile', () => {
         const wrapper = factory()
 

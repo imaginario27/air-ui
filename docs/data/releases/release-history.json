@@ -1,12 +1,139 @@
 {
-  "generatedAt": "2026-11-27T16:32:43.054Z",
+  "generatedAt": "2026-11-30T09:22:59.380Z",
   "source": "github-git-history+npm-publish-dates",
   "githubBaseUrl": "https://github.com/imaginario27/air-ui",
   "packages": [
     {
       "packageName": "@imaginario27/air-ui-ds",
-      "latestVersion": "1.36.0",
+      "latestVersion": "1.37.0",
       "entries": [
+        {
+          "packageName": "@imaginario27/air-ui-ds",
+          "version": "1.37.0",
+          "publishedAt": "2026-11-30",
+          "releaseType": "minor",
+          "notes": [
+            "add keyboard navigation to `DropdownMenu` and `DropdownSelect`",
+            "go back to the last page in `ButtonPagination` when the total drops",
+            "create the form validation mode per form",
+            "pass `required` and `aria-required` to the `InputField` input",
+            "close only the top `ModalDialog` on Escape"
+          ],
+          "metadata": {
+            "commitCount": 5,
+            "commits": [
+              {
+                "sha": "6e78765bf1898c8caec1bac00d96e16a494431bc",
+                "shortSha": "6e78765",
+                "date": "2026-11-30",
+                "subject": "feat(ds): add keyboard navigation to `DropdownMenu` and `DropdownSelect`",
+                "normalizedSubject": "add keyboard navigation to `DropdownMenu` and `DropdownSelect`",
+                "type": "added",
+                "body": [
+                  "open `DropdownMenu` with Enter, Space and the arrow keys from its activator",
+                  "move focus between items with arrows, Home and End, and open submenus with `ArrowRight`",
+                  "return focus to the activator on Escape",
+                  "set `aria-haspopup` and `aria-expanded` on the activator",
+                  "make `DropdownSelectItem` a focusable `option` that selects with Enter and Space",
+                  "add the `listbox` role to the `DropdownSelect` options",
+                  "add keyboard tests"
+                ],
+                "affected": [
+                  "DropdownMenu",
+                  "DropdownSelect",
+                  "DropdownSelectItem"
+                ],
+                "prNumber": null,
+                "url": "https://github.com/imaginario27/air-ui/commit/6e78765bf1898c8caec1bac00d96e16a494431bc",
+                "prUrl": null
+              },
+              {
+                "sha": "6dc73cd4432a4b4ed6d1c25bda8499c80fba54f7",
+                "shortSha": "6dc73cd",
+                "date": "2026-11-30",
+                "subject": "fix(ds): go back to the last page in `ButtonPagination` when the total drops",
+                "normalizedSubject": "go back to the last page in `ButtonPagination` when the total drops",
+                "type": "fixed",
+                "body": [
+                  "emit `update:modelValue` with the last page when `totalItems` falls below the current page",
+                  "skip the adjustment while `totalItems` is 0",
+                  "add tests for the adjustment, the unchanged page and the zero total"
+                ],
+                "affected": [
+                  "ButtonPagination"
+                ],
+                "prNumber": null,
+                "url": "https://github.com/imaginario27/air-ui/commit/6dc73cd4432a4b4ed6d1c25bda8499c80fba54f7",
+                "prUrl": null
+              },
+              {
+                "sha": "977b733dad62aaeaaa904a910880cd68467fc243",
+                "shortSha": "977b733",
+                "date": "2026-11-30",
+                "subject": "fix(ds): create the form validation mode per form",
+                "normalizedSubject": "create the form validation mode per form",
+                "type": "fixed",
+                "body": [
+                  "create the `useFormValidationMode` ref on each call instead of at module level",
+                  "add test that two forms keep separate validation modes"
+                ],
+                "affected": [
+                  "useFormValidationMode"
+                ],
+                "prNumber": null,
+                "url": "https://github.com/imaginario27/air-ui/commit/977b733dad62aaeaaa904a910880cd68467fc243",
+                "prUrl": null
+              },
+              {
+                "sha": "2de5aa2581dfd68c299f4f1af516c6bb08673461",
+                "shortSha": "2de5aa2",
+                "date": "2026-11-30",
+                "subject": "fix(ds): pass `required` and `aria-required` to the `InputField` input",
+                "normalizedSubject": "pass `required` and `aria-required` to the `InputField` input",
+                "type": "fixed",
+                "body": [
+                  "forward `required` to the native `<input>`",
+                  "set `aria-required=\"true\"` when the field is required",
+                  "add tests for the text, number, email and password types"
+                ],
+                "affected": [
+                  "InputField"
+                ],
+                "prNumber": null,
+                "url": "https://github.com/imaginario27/air-ui/commit/2de5aa2581dfd68c299f4f1af516c6bb08673461",
+                "prUrl": null
+              },
+              {
+                "sha": "0e30c1491f3b83ecb9e664f253ba3caa9ce59158",
+                "shortSha": "0e30c14",
+                "date": "2026-11-30",
+                "subject": "fix(ds): close only the top `ModalDialog` on Escape",
+                "normalizedSubject": "close only the top `ModalDialog` on Escape",
+                "type": "fixed",
+                "body": [
+                  "add `useModalStack` composable to track open modals in opening order",
+                  "register and remove each `ModalDialog` in the stack when it opens and closes",
+                  "handle Escape and the focus trap only in the top modal",
+                  "add tests for stacked modals and `useModalStack`"
+                ],
+                "affected": [
+                  "ModalDialog",
+                  "useModalStack"
+                ],
+                "prNumber": null,
+                "url": "https://github.com/imaginario27/air-ui/commit/0e30c1491f3b83ecb9e664f253ba3caa9ce59158",
+                "prUrl": null
+              }
+            ],
+            "groups": {
+              "added": 1,
+              "fixed": 4,
+              "changed": 0,
+              "maintenance": 0,
+              "breaking": 0
+            }
+          }
+        },
         {
           "packageName": "@imaginario27/air-ui-ds",
           "version": "1.36.0",

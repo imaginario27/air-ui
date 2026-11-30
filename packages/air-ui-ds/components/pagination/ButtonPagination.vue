@@ -268,6 +268,19 @@ const pageAriaLabel = (page: string | number) => {
 }
 
 // Watchers
+watch(
+    () => props.totalItems,
+    (newTotal) => {
+        if (newTotal <= 0) return
+
+        const lastPage = Math.max(1, Math.ceil(newTotal / itemsPerPage.value))
+
+        if (props.modelValue > lastPage) {
+            emit('update:modelValue', lastPage)
+        }
+    },
+)
+
 watch(itemsPerPage, (newVal) => {
     emit('update:modelValue', 1) // Reset to page 1 when rows per page changes
     emit('update:itemsPerPage', newVal)
