@@ -31,6 +31,25 @@ describe('useFormValidationMode', () => {
         expect(injectedMode!.value).toBe(FormValidationMode.BLUR)
     })
 
+    it('keeps a separate validation mode for each form', () => {
+        const modes: Ref<FormValidationMode>[] = []
+
+        const Form = defineComponent({
+            setup() {
+                modes.push(useFormValidationMode().currentFormValidationMode)
+                return () => null
+            },
+        })
+
+        mount(Form)
+        mount(Form)
+
+        modes[0]!.value = FormValidationMode.BLUR
+
+        expect(modes[0]!.value).toBe(FormValidationMode.BLUR)
+        expect(modes[1]!.value).toBe(FormValidationMode.SUBMIT)
+    })
+
     it('returns fallback value when used without provider', () => {
         let injectedMode: Ref<FormValidationMode> | undefined
 

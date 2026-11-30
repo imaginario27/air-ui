@@ -1,6 +1,5 @@
-const validationMode = ref<FormValidationMode>(FormValidationMode.SUBMIT)
-
 export const useFormValidationMode = () => {
+    const validationMode = ref<FormValidationMode>(FormValidationMode.SUBMIT)
     provide('formValidationMode', validationMode)
     return {
         currentFormValidationMode: validationMode,
