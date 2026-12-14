@@ -36,7 +36,7 @@
 
             <StepSwitch
                 :id
-                :ariaLabel="ariaLabel || label || legend || 'Select step'"
+                :ariaLabel="ariaLabel || label || legend"
                 :modelValue
                 :steps
                 :maxSteps
