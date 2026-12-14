@@ -43,13 +43,15 @@
         "@tailwindcss/vite": "4.3.5",
         "@vueuse/core": "15.1.0",
         "@vueuse/nuxt": "15.1.0",
-        "nuxt": "4.7.1",
         "qrcode.vue": "3.11.1",
         "shiki": "4.6.1",
         "tailwindcss": "4.3.5",
-        "vue": "3.5.47",
-        "vue-router": "5.7.1",
         "vue3-toastify": "0.2.9"
+    },
+    "peerDependencies": {
+        "nuxt": "^4.0.0",
+        "vue": "^3.5.0",
+        "vue-router": "^4.5.0 || ^5.0.0"
     },
     "devDependencies": {
         "@nuxt/test-utils": "4.5.0",
@@ -57,10 +59,13 @@
         "@vue/test-utils": "2.6.0",
         "eslint": "10.17.0",
         "happy-dom": "21.0.4",
+        "nuxt": "4.7.1",
         "playwright-core": "1.66.0",
         "prettier": "3.10.3",
         "ts-node": "10.9.2",
         "typescript": "6.0.3",
-        "vitest": "5.1.2"
+        "vitest": "5.1.2",
+        "vue": "3.5.47",
+        "vue-router": "5.7.1"
     }
 }
