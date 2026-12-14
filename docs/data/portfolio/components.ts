@@ -428,6 +428,11 @@ export const componentList: ComponentPortfolioItem[] = [
         to: `/${DocsAppSlug.DOCS}/${DocsAppSlug.COMPONENTS}/popover`,
         imgUrl: `/images/thumbnails/components/popover.png`,
     },
+    {
+        title: 'Tooltip',
+        to: `/${DocsAppSlug.DOCS}/${DocsAppSlug.COMPONENTS}/tooltip`,
+        imgUrl: `/images/thumbnails/components/tooltip.png`,
+    },
 
     // LOADING
     {
