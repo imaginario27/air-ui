@@ -11,8 +11,10 @@ Creates commits that satisfy this repo's husky + commitlint setup.
 
 1. **Title**: Conventional Commit with mandatory scope.
    - Format: `<type>(<scope>): <subject>`
-   - Allowed scopes: `ds`, `utils`, `docs`, `root`
-   - Common types: `feat`, `fix`, `chore`, `refactor`, `docs`, `test`, `style`, `perf`, `build`, `ci`
+   - **Allowed types (exhaustive, from `.commitlintrc.json` `type-enum`)**: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `chore`, `revert`. Any other type is rejected by commitlint.
+   - **`build` and `ci` are NOT allowed.** Use `chore` for build, CI, tooling, packaging and dependency changes (e.g. `chore(root): …`).
+   - **Allowed scopes (exhaustive, `scope-enum`)**: `ds`, `utils`, `docs`, `root`. The scope is mandatory (`scope-empty: never`).
+   - If `.commitlintrc.json` changes, re-read it and update this list.
    - Subject: imperative mood, lowercase, no trailing period.
 2. **Body**: a bulleted list — one `- ` item per change. Never a paragraph.
    - Each bullet: short, imperative, describes one concrete change.
@@ -74,6 +76,8 @@ Bad (do not produce):
 
 - `update stuff` — no type/scope
 - `feat: add thing` — missing scope
+- `build(root): …` or `ci(root): …` — `build` and `ci` are not allowed types, use `chore`
+- `feat(api): …` — `api` is not an allowed scope
 - `feat(ds): Added Thing.` — past tense + trailing period
 - Body as prose paragraph instead of bullets
 - A body line (or the title) longer than 100 characters: commitlint rejects the commit
