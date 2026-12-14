@@ -1,7 +1,8 @@
 import type { AxeMatchers } from 'vitest-axe/matchers'
 
-// vitest-axe only augments the legacy `Vi` namespace; Vitest 5 reads the `vitest` module.
 declare module 'vitest' {
+    /* eslint-disable @typescript-eslint/no-empty-object-type, @typescript-eslint/no-explicit-any, @typescript-eslint/no-unused-vars */
     interface Assertion<T = any> extends AxeMatchers {}
     interface AsymmetricMatchersContaining extends AxeMatchers {}
+    /* eslint-enable @typescript-eslint/no-empty-object-type, @typescript-eslint/no-explicit-any, @typescript-eslint/no-unused-vars */
 }
