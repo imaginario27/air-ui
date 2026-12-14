@@ -2,9 +2,9 @@
     <Teleport to="body">
         <Transition
             appear
-            enter-active-class="transition-opacity duration-300 ease-out"
+            enter-active-class="transition-opacity duration-300 ease-out motion-reduce:transition-none"
             enter-from-class="opacity-0"
-            leave-active-class="transition-opacity duration-200 ease-in"
+            leave-active-class="transition-opacity duration-200 ease-in motion-reduce:transition-none"
             leave-to-class="opacity-0"
         >
             <div
@@ -35,9 +35,9 @@
                 >
                     <Transition
                         appear
-                        enter-active-class="transition-all duration-300 ease-out"
+                        enter-active-class="transition-all duration-300 ease-out motion-reduce:transition-none"
                         enter-from-class="opacity-0 scale-95"
-                        leave-active-class="transition-all duration-200 ease-in"
+                        leave-active-class="transition-all duration-200 ease-in motion-reduce:transition-none"
                         leave-to-class="opacity-0 scale-95"
                     >
                         <div

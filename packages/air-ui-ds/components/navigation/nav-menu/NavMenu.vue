@@ -14,6 +14,7 @@
                         type="button"
                         :class="[
                             'font-medium',
+                            'outline-none rounded focus-visible:ring-2 focus-visible:ring-border-primary-brand-default',
                             'transition-colors',
                             'duration-150',
                             'hover:text-text-primary-brand-active text-text-default',

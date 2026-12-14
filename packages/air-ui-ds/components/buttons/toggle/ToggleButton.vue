@@ -6,6 +6,7 @@
         :disabled
         :class="[
             'flex items-center justify-center',
+            'outline-none focus-visible:ring-2 focus-visible:ring-border-primary-brand-default focus-visible:ring-offset-2',
             'text-nowrap',
             'transition-colors duration-200 ease-out',
             ...buttonStyleClass,

@@ -3,7 +3,7 @@
         <button
             :id="headerId"
             type="button"
-            class="collapsible-header w-full flex justify-between gap-4 hover:cursor-pointer text-left"
+            class="collapsible-header w-full flex justify-between gap-4 hover:cursor-pointer text-left outline-none focus-visible:ring-2 focus-visible:ring-border-primary-brand-default"
             :aria-expanded="isOpen"
             :aria-controls="panelId"
             @click="toggle"

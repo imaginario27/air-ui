@@ -3,8 +3,8 @@
         <Transition
             :enter-from-class="transitionEnterFromClass"
             :leave-to-class="transitionLeaveToClass"
-            enter-active-class="transition ease-out duration-200"
-            leave-active-class="transition ease-in duration-150"
+            enter-active-class="transition ease-out duration-200 motion-reduce:transition-none"
+            leave-active-class="transition ease-in duration-150 motion-reduce:transition-none"
             enter-to-class="opacity-100 translate-y-0"
             leave-from-class="opacity-100 translate-y-0"
         >
