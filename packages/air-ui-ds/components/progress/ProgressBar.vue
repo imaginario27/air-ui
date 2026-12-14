@@ -177,18 +177,3 @@ const labelAlignmentClass = computed(() => {
     return variants[props.progressLabelAlignment as Align] || 'text-center'
 })
 </script>
-
-<style scoped>
-@keyframes indeterminate-slide {
-    0% {
-        transform: translateX(-100%);
-    }
-    100% {
-        transform: translateX(300%);
-    }
-}
-
-.indeterminate-bar {
-    animation: indeterminate-slide 2s ease-in-out infinite;
-}
-</style>

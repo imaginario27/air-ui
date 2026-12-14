@@ -140,14 +140,3 @@ const stopDrag = () => {
     isDragging = false
 }
 </script>
-
-<style scoped>
-/* Ocultar scroll nativo */
-.no-scrollbar::-webkit-scrollbar {
-    display: none;
-}
-.no-scrollbar {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-}
-</style>

@@ -46,26 +46,3 @@ const orientationClasses = computed(() => {
     return variant[props.scrollOrientation as ScrollOrientation] || 'gap-2'
 })
 </script>
-
-<style scoped>
-/* WebKit browsers */
-.scrollbar::-webkit-scrollbar {
-    width: var(--scrollbar-width, 8px);
-    height: var(--scrollbar-width, 8px);
-}
-
-.scrollbar::-webkit-scrollbar-track {
-    background: transparent;
-}
-
-.scrollbar::-webkit-scrollbar-thumb {
-    background-color: var(--color-icon-neutral-subtler);
-    border-radius: 9999px;
-}
-
-/* Firefox */
-.scrollbar {
-    scrollbar-width: thin;
-    scrollbar-color: var(--color-icon-neutral-subtler) transparent;
-}
-</style>

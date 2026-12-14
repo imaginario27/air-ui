@@ -59,3 +59,60 @@ button:disabled {
 .vue3-toastify__toast-container {
     z-index: 99999 !important; 
 }
+
+/* OptionButtonSlider: hide the native scrollbar */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* ProgressBar: indeterminate animation */
+@keyframes indeterminate-slide {
+    0% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(300%);
+    }
+}
+
+.indeterminate-bar {
+    animation: indeterminate-slide 2s ease-in-out infinite;
+}
+
+/* ScrollArea: themed scrollbar */
+.scrollbar::-webkit-scrollbar {
+    width: var(--scrollbar-width, 8px);
+    height: var(--scrollbar-width, 8px);
+}
+
+.scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.scrollbar::-webkit-scrollbar-thumb {
+    background-color: var(--color-icon-neutral-subtler);
+    border-radius: 9999px;
+}
+
+.scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-icon-neutral-subtler) transparent;
+}
+
+/* Marquee: each content copy slides by its own size plus the gap for a seamless loop */
+@keyframes air-marquee-horizontal {
+    to {
+        transform: translateX(calc(-100% - var(--marquee-gap)));
+    }
+}
+
+@keyframes air-marquee-vertical {
+    to {
+        transform: translateY(calc(-100% - var(--marquee-gap)));
+    }
+}

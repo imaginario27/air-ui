@@ -162,18 +162,3 @@ watch(
     () => nextTick(measure),
 )
 </script>
-
-<style>
-/* Each content copy slides by its own size plus the gap for a seamless loop */
-@keyframes air-marquee-horizontal {
-    to {
-        transform: translateX(calc(-100% - var(--marquee-gap)));
-    }
-}
-
-@keyframes air-marquee-vertical {
-    to {
-        transform: translateY(calc(-100% - var(--marquee-gap)));
-    }
-}
-</style>
