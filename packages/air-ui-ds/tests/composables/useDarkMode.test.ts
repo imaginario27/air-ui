@@ -31,7 +31,7 @@ describe('useDarkMode', () => {
     }
 
     it('initializes with system theme using preferredDark value', async () => {
-        const { isDark, preferredDark } = setupMocks({
+        const { preferredDark } = setupMocks({
             preferred: true,
             storedTheme: 'system',
             initialIsDark: false,

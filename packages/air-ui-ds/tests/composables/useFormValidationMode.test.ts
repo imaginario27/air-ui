@@ -1,5 +1,6 @@
 import { mount } from '@vue/test-utils'
-import { defineComponent, h, Ref } from 'vue'
+import { defineComponent, h } from 'vue'
+import type { Ref } from 'vue'
 import { FormValidationMode } from '@/models/enums/formValidations'
 import { useFormValidationMode, useInjectedValidationMode } from '@/composables/useFormValidationMode'
 

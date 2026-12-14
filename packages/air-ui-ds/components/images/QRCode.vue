@@ -35,7 +35,7 @@
 <script setup lang="ts">
 // Imports
 import QrcodeVue from 'qrcode.vue'
-import type { Level, RenderAs, GradientType, ImageSettings } from 'qrcode.vue'
+import type { ImageSettings } from 'qrcode.vue'
 
 // Props
 const props = defineProps({

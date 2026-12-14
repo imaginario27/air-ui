@@ -10,7 +10,7 @@
         if (mode === 'dark' || (mode !== 'light' && prefersDark)) {
             document.documentElement.classList.add('dark')
         }
-    } catch (e) {
+    } catch {
         // Storage unavailable: fall back to the default (light) theme
     }
 })()

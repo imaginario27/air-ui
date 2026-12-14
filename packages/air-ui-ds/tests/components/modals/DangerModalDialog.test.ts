@@ -1,5 +1,5 @@
 import { mount } from '@vue/test-utils'
-import { h, nextTick } from 'vue'
+import { nextTick } from 'vue'
 import DangerModalDialog from '@/components/modals/DangerModalDialog.vue'
 import ModalDialog from '@/components/modals/ModalDialog.vue'
 import ModalContent from '@/components/modals/ModalContent.vue'

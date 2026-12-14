@@ -7,6 +7,7 @@
         leave-from-class="max-h-96 opacity-100"
         leave-to-class="max-h-0 opacity-0"
     >
+        <!-- eslint-disable-next-line vue/require-toggle-inside-transition -- slot content is toggled by the consumer -->
         <div class="overflow-hidden">
             <slot></slot>
         </div>
