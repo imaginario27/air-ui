@@ -40,8 +40,8 @@
                         selectBoxClass,
                     ]"
                     @click="handleSelectBoxClick"
-                    @keydown.enter.prevent="handleSelectBoxClick($event as any)"
-                    @keydown.space.prevent="handleSelectBoxClick($event as any)"
+                    @keydown.enter.prevent="handleSelectBoxClick($event)"
+                    @keydown.space.prevent="handleSelectBoxClick($event)"
                 >
                     <div v-if="multiple">
                         <template v-if="Array.isArray(selected) && selected.length">
@@ -148,7 +148,9 @@
                     </div>
 
                     <!-- Filtered options -->
-                    <div v-if="filteredOptions.length > 0" role="listbox"
+                    <div
+                        v-if="filteredOptions.length > 0"
+                        role="listbox"
                         :aria-label="ariaLabel || resolvedPlaceholder"
                         :aria-multiselectable="multiple || undefined"
                     >
@@ -378,7 +380,7 @@ const handleImageError = () => {
     isImageLoaded.value = false
 }
 
-const handleSelectBoxClick = (event: MouseEvent) => {
+const handleSelectBoxClick = (event: MouseEvent | KeyboardEvent) => {
     // DropdownMenu handles open/close at its activator wrapper level,
     // so disabled state must stop click propagation before it reaches that wrapper.
     if (props.disabled || props.readonly || props.isLoading) {

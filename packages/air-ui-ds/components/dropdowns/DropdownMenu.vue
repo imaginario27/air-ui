@@ -484,7 +484,9 @@ const handleKeydown = (event: KeyboardEvent) => {
 
     if (event.key === 'Escape') {
         const activeElement = document.activeElement
-        const hadFocus = !!activeElement && (dropdown.value?.contains(activeElement) || activatorWrapper.value?.contains(activeElement))
+        const hadFocus =
+            !!activeElement &&
+            (dropdown.value?.contains(activeElement) || activatorWrapper.value?.contains(activeElement))
 
         close()
 

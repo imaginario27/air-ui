@@ -21,8 +21,8 @@
             disabled && 'opacity-disabled cursor-not-allowed',
         ]"
         @click="handleCardClick"
-        @keydown.enter.prevent="handleCardClick($event as any)"
-        @keydown.space.prevent="handleCardClick($event as any)"
+        @keydown.enter.prevent="handleCardClick($event)"
+        @keydown.space.prevent="handleCardClick($event)"
     >
         <CardHeader :class="['!flex-col gap-5', layoutAlign === Align.CENTER && 'items-center', 'relative']">
             <ContainedIcon
@@ -224,7 +224,7 @@ const handleCardClick = (event: MouseEvent | KeyboardEvent) => {
 
     if (event instanceof MouseEvent) {
         const path = event.composedPath?.()
-        const isInsideButton = path?.some((el: any) => el?.tagName === 'BUTTON')
+        const isInsideButton = path?.some((el) => (el as HTMLElement)?.tagName === 'BUTTON')
         if (isInsideButton) return
     }
 
