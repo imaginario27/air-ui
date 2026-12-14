@@ -7,6 +7,10 @@ on:
         # required status check without getting stuck on a stale SHA.
         types: [opened, ready_for_review, synchronize]
 
+# Least privilege: the jobs only need to read the repository.
+permissions:
+    contents: read
+
 concurrency:
     # Only the latest push on a given PR needs to finish; cancel older,
     # superseded runs so rapid pushes don't burn extra Actions minutes.
@@ -19,11 +23,32 @@ jobs:
         if: github.event.pull_request.draft == false
         runs-on: ubuntu-latest
         steps:
-            - uses: actions/checkout@v4
-            - uses: actions/setup-node@v4
+            - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+            - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
               with:
                   node-version: 22
                   cache: npm
             - run: npm ci
+            - run: npm run format:check
             # Typechecks + tests for all workspaces (docs, ds, utils).
             - run: npm run preflight
+            # Coverage report (printed in the job log) for the libraries.
+            - run: npm run coverage:ds
+            - run: npm run coverage:utils
+
+    # Informational for now: the repo has known findings (`@nuxt/content` ->
+    # `zod`, `tar`) that need a breaking upgrade, and ESLint reports existing
+    # errors. Remove `continue-on-error` once both are clean.
+    audit-and-lint:
+        if: github.event.pull_request.draft == false
+        runs-on: ubuntu-latest
+        continue-on-error: true
+        steps:
+            - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+            - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+              with:
+                  node-version: 22
+                  cache: npm
+            - run: npm ci
+            - run: npm audit --omit=dev --audit-level=high
+            - run: npm run lint:all
