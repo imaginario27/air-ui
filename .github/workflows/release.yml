@@ -1,0 +1,84 @@
+name: Release
+
+# Manual release: replaces `npm run publish:<pkg>:<bump>` run from a laptop.
+# Publishes with npm provenance (Sigstore attestation) via Trusted Publishing
+# (OIDC), so no long-lived NPM_TOKEN is stored in the repo.
+#
+# One-time setup, per package on npmjs.com:
+#   Settings -> Trusted Publisher -> GitHub Actions
+#   Repository: imaginario27/air-ui, Workflow: release.yml
+
+on:
+    workflow_dispatch:
+        inputs:
+            package:
+                description: Package to release
+                type: choice
+                options: [ds, utils]
+                required: true
+            bump:
+                description: Version bump
+                type: choice
+                options: [patch, minor, major]
+                required: true
+
+# One release at a time; never cancel one that is mid-publish.
+concurrency:
+    group: release
+    cancel-in-progress: false
+
+permissions:
+    contents: write # push the release commit (changelog, history, version)
+    id-token: write # OIDC token for npm Trusted Publishing + provenance
+
+jobs:
+    release:
+        runs-on: ubuntu-latest
+        env:
+            HUSKY: "0"
+            PKG_DIR: ${{ inputs.package == 'ds' && 'air-ui-ds' || 'air-ui-utils' }}
+            PKG_NAME: ${{ inputs.package == 'ds' && '@imaginario27/air-ui-ds' || '@imaginario27/air-ui-utils' }}
+        steps:
+            - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+              with:
+                  # Release from the branch the workflow was dispatched on.
+                  fetch-depth: 0
+            - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+              with:
+                  node-version: 22
+                  cache: npm
+            # Trusted Publishing needs npm >= 11.5.1 (Node 22 ships npm 10).
+            - run: npm install -g npm@^11.5.1
+            - run: npm ci
+
+            - name: Preflight
+              run: |
+                  npm run typecheck:${{ inputs.package }}
+                  npm run test:${{ inputs.package }} -- run
+                  npm run check:pack -- ${{ inputs.package }}
+
+            - name: Bump version
+              run: npm version ${{ inputs.bump }} --workspace=${{ env.PKG_NAME }} --no-git-tag-version
+
+            - name: Publish with provenance
+              run: npm publish --workspace=${{ env.PKG_NAME }} --access public --provenance
+
+            - name: Wait for the version on the registry
+              run: npm run wait-for-npm-version -- ${{ env.PKG_NAME }}
+
+            - name: Rebuild changelog and release history
+              run: npm run rebuild-release-history -- ${{ env.PKG_NAME }}
+
+            # Non-interactive equivalent of scripts/finalize-release.mjs.
+            - name: Commit and push release files
+              run: |
+                  VERSION=$(node -p "require('./packages/${PKG_DIR}/package.json').version")
+                  git config user.name "github-actions[bot]"
+                  git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+                  git add -- package-lock.json \
+                      docs/data/releases/release-history.json \
+                      docs/data/releases/published-changes.json \
+                      packages/${PKG_DIR}/package.json \
+                      packages/${PKG_DIR}/CHANGELOG.md
+                  git commit -m "chore(${{ inputs.package }}): release ${PKG_NAME} v${VERSION}"
+                  git push

@@ -6,7 +6,8 @@
     "homepage": "https://air-ui.netlify.app/",
     "repository": {
         "type": "git",
-        "url": "git+https://github.com/imaginario27/air-ui.git"
+        "url": "git+https://github.com/imaginario27/air-ui.git",
+        "directory": "packages/air-ui-utils"
     },
     "files": [
         "composables",
