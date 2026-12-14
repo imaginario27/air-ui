@@ -16,9 +16,11 @@ export const copyToClipboard = async (text: string): Promise<boolean> => {
 
 /**
  * Opens the default email app with the given email address pre-filled.
+ * The address is URI-encoded (keeping `@`) so it cannot inject extra `mailto:`
+ * fields such as `?subject=` or `&body=`.
  * @param email - The email address to open in the default email client.
  */
 export const openEmailApp = (email: string): void => {
     if (!email) return
-    window.location.href = `mailto:${email}`
+    window.location.href = `mailto:${encodeURIComponent(email.trim()).replace('%40', '@')}`
 }
