@@ -1775,6 +1775,10 @@ options: [
 ---
 ::
 
+## Accessibility
+
+`NotificationsPopover` is built on [`Popover`](/docs/components/popover), so it shares its behavior. The first interactive element of the `activator` slot gets `aria-haspopup="dialog"`, `aria-expanded` and `aria-controls`, the panel uses `role="dialog"`, and `Escape` closes it and returns the focus to the activator. Use a focusable element such as a button as the activator.
+
 ## Emits
 
 ::options-table
