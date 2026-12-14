@@ -8,6 +8,13 @@
         "type": "git",
         "url": "git+https://github.com/imaginario27/air-ui.git"
     },
+    "files": [
+        "composables",
+        "models",
+        "utils",
+        "nuxt.config.ts",
+        "CHANGELOG.md"
+    ],
     "publishConfig": {
         "access": "public"
     },

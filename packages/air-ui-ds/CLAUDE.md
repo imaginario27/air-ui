@@ -81,3 +81,10 @@ Example: `components/badges/IconTextBadge.vue` is auto-imported as `<IconTextBad
 - Environment is `nuxt` (see [vitest.config.ts](vitest.config.ts)); globals enabled (no `import { describe, it, expect }` needed).
 - `tests/setup.ts` stubs `MdiIcon`, `NuxtLink`, `MaxWidthContainer`. Do not restub them per test.
 - Prefer `it.each` for matrix-style variant assertions (see Alert's icon-per-type test).
+
+## Published contents (`files` whitelist)
+
+The tarball is restricted by `files` in [package.json](package.json): `assets`, `components`, `composables`, `models`, `plugins`, `scripts`, `nuxt.config.ts` (+ README/CHANGELOG). Downstream apps extend this package as a Nuxt layer, so anything `nuxt.config.ts` reads at load time (e.g. `scripts/theme-init.js`) and anything the install docs tell users to copy from `node_modules` (`scripts/generate-theme.ts`, `scripts/update-ui-theme-colors.ts`) MUST stay published.
+
+- Adding a new top-level folder or root file consumers need: add it to `files` and to `required` in [../../scripts/check-pack.mjs](../../scripts/check-pack.mjs).
+- Verify with `npm run check:pack -- ds` (from the repo root). Never publish if it fails (GUARDRAILS #23).

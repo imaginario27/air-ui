@@ -23,7 +23,8 @@ Run from repo root:
 - `npm run docs` / `npm run ds` / `npm run utils` — dev server per workspace
 - `npm run test:ds` / `npm run test:utils` / `npm run test:docs` — vitest
 - `npm run typecheck:ds` / `npm run typecheck:utils` / `npm run typecheck:all` — `vue-tsc --noEmit -p tsconfig.typecheck.json`
-- `npm run publish:ds:patch|minor|major` / `npm run publish:utils:*` — full release pipeline (typecheck → version → publish → rebuild changelog → finalize)
+- `npm run publish:ds:patch|minor|major` / `npm run publish:utils:*` — full release pipeline (typecheck → check:pack → version → publish → rebuild changelog → finalize)
+- `npm run check:pack` — `npm pack --dry-run` on both packages; fails if a file consumers need is missing from the tarball or a dev-only file leaks in (see GUARDRAILS #23)
 - `npm run changeset` / `npm run version-packages` / `npm run release`
 
 Commits: Conventional Commits enforced by commitlint + husky. Scope must be `ds`, `utils`, `docs`, or `root`. Example: `feat(ds): add ContextMenu`.

@@ -44,3 +44,7 @@ Utils-only types live in [models/types/](models/types/) (e.g. `formValidation.ts
 - Vitest with globals; environment is `nuxt` (see [vitest.config.ts](vitest.config.ts)).
 - Every exported util and composable should have a spec. The current coverage is a known gap — only `formValidation.ts` has a test file. When you add or modify a util, also add its test.
 - Assertions target the return value directly (`expect(result).toBe(...)`, `expect(result).toBeNull()`). Do not mock other utils in the same package.
+
+## Published contents (`files` whitelist)
+
+The tarball is restricted by `files` in [package.json](package.json): `composables`, `models`, `utils`, `nuxt.config.ts` (+ README/CHANGELOG). If you add a new top-level folder or root file consumers need, add it to `files` and to `required` in [../../scripts/check-pack.mjs](../../scripts/check-pack.mjs), then run `npm run check:pack -- utils` from the repo root (GUARDRAILS #23).
