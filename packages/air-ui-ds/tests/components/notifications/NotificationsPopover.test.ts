@@ -281,3 +281,36 @@ describe('NotificationsPopover footer buttons', () => {
         }
     })
 })
+
+describe('NotificationsPopover.vue accessibility (real Popover)', () => {
+    afterEach(() => (document.body.innerHTML = ''))
+
+    const mountReal = () =>
+        mount(NotificationsPopover, {
+            props: { list: makeSampleList() },
+            slots: { activator: '<button type="button">Bell</button>' },
+            attachTo: document.body,
+        })
+
+    it('exposes aria-expanded on the activator and opens with a click', async () => {
+        const wrapper = mountReal()
+        await nextTick()
+        const button = wrapper.get('.popover-activator button')
+        expect(button.attributes('aria-haspopup')).toBe('dialog')
+        expect(button.attributes('aria-expanded')).toBe('false')
+
+        await wrapper.get('.popover-activator').trigger('click')
+        await nextTick()
+        await nextTick()
+        expect(button.attributes('aria-expanded')).toBe('true')
+        expect(wrapper.find('[role="dialog"]').exists()).toBe(true)
+    })
+
+    it('closes on Escape', async () => {
+        const wrapper = mountReal()
+        await wrapper.get('.popover-activator').trigger('click')
+        await nextTick()
+        document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
+        await vi.waitFor(() => expect(wrapper.find('[role="dialog"]').exists()).toBe(false))
+    })
+})

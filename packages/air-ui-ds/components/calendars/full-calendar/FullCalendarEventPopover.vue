@@ -158,4 +158,7 @@ watch(
 )
 
 onClickOutside(panel, close)
+useEventListener(document, 'keydown', (event: KeyboardEvent) => {
+    if (event.key === 'Escape') close()
+})
 </script>
