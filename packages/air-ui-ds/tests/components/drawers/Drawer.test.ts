@@ -245,4 +245,36 @@ describe('Drawer.vue', () => {
 
         expect(removeSpy).toHaveBeenCalledWith('keydown', expect.any(Function))
     })
+
+    it('exposes dialog semantics labelled by the title', () => {
+        const wrapper = factory({ title: 'Settings' })
+        const aside = wrapper.find('aside')
+        const title = wrapper.find('h2')
+
+        expect(aside.attributes('role')).toBe('dialog')
+        expect(aside.attributes('aria-modal')).toBe('true')
+        expect(title.attributes('id')).toBeTruthy()
+        expect(aside.attributes('aria-labelledby')).toBe(title.attributes('id'))
+    })
+
+    it('uses the title as aria-label when there is no header', () => {
+        const wrapper = factory({ title: 'Settings', hasHeader: false })
+        const aside = wrapper.find('aside')
+
+        expect(aside.attributes('aria-label')).toBe('Settings')
+        expect(aside.attributes('aria-labelledby')).toBeUndefined()
+    })
+
+    it('closes only the topmost drawer when Escape is pressed', async () => {
+        const first = factory()
+        const second = factory()
+
+        globalThis.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
+
+        expect(second.emitted('update:modelValue')).toEqual([[false]])
+        expect(first.emitted('update:modelValue')).toBeUndefined()
+
+        first.unmount()
+        second.unmount()
+    })
 })

@@ -27,6 +27,12 @@
         >
             <aside
                 v-if="isOpen"
+                ref="drawerRef"
+                role="dialog"
+                aria-modal="true"
+                tabindex="-1"
+                :aria-labelledby="hasHeader ? titleId : undefined"
+                :aria-label="hasHeader ? undefined : title"
                 data-surface="container"
                 :class="[
                     'fixed',
@@ -46,7 +52,7 @@
             >
                 <!-- Header -->
                 <div v-if="hasHeader" :class="['flex', 'items-center', 'justify-between', 'gap-3', headerClass]">
-                    <component :is="titleHeadingTag" :class="['text-lg', 'font-semibold', titleClass]">
+                    <component :is="titleHeadingTag" :id="titleId" :class="['text-lg', 'font-semibold', titleClass]">
                         {{ title }}
                     </component>
 
@@ -128,8 +134,15 @@ const props = defineProps({
     closeAriaLabel: String as PropType<string>,
 })
 
+// Refs
+const drawerRef = ref<HTMLElement | null>(null)
+const previouslyFocusedElement = ref<HTMLElement | null>(null)
+
 // Composables
 const dsConfig = useDSConfig()
+const modalStack = useModalStack()
+const { handleTabKey, getFocusableElements } = useFocusTrap(drawerRef, () => modalStack.isTop())
+const titleId = useId()
 
 // Computed
 const resolvedCloseAriaLabel = computed(() => props.closeAriaLabel ?? dsConfig.actions.closeText())
@@ -244,30 +257,47 @@ const close = () => {
 }
 
 const handleEscKey = (event: KeyboardEvent) => {
-    if (event.key === 'Escape') {
+    if (event.key === 'Escape' && modalStack.isTop()) {
         close()
     }
 }
 
 // Event listeners
 const addEscListener = () => {
+    modalStack.push()
     globalThis.addEventListener('keydown', handleEscKey)
+    globalThis.addEventListener('keydown', handleTabKey)
 }
 
 const removeEscListener = () => {
+    modalStack.remove()
     globalThis.removeEventListener('keydown', handleEscKey)
+    globalThis.removeEventListener('keydown', handleTabKey)
 }
 
 // Watchers
 watch(
     () => props.modelValue,
     (newValue) => {
+        if (!import.meta.client) return
+
         if (newValue) {
-            addEscListener() // Add Esc key listener
+            previouslyFocusedElement.value = document.activeElement as HTMLElement
+            addEscListener()
+            nextTick(() => {
+                const firstFocusable = getFocusableElements()[0]
+                if (firstFocusable) {
+                    firstFocusable.focus()
+                } else {
+                    drawerRef.value?.focus()
+                }
+            })
         } else {
-            removeEscListener() // Remove Esc key listener
+            removeEscListener()
+            previouslyFocusedElement.value?.focus()
         }
     },
+    { immediate: true },
 )
 
 onUnmounted(() => {
