@@ -36,10 +36,23 @@ jobs:
             - run: npm run coverage:ds
             - run: npm run coverage:utils
 
-    # Informational for now: the repo has known findings (`@nuxt/content` ->
-    # `zod`, `tar`) that need a breaking upgrade, and ESLint reports existing
-    # errors. Remove `continue-on-error` once both are clean.
-    audit-and-lint:
+    # Blocking: ESLint has no errors (warnings don't fail the job).
+    lint:
+        if: github.event.pull_request.draft == false
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+            - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+              with:
+                  node-version: 22
+                  cache: npm
+            - run: npm ci
+            - run: npm run lint:all
+
+    # Informational on purpose: a new advisory in a transitive dependency must not
+    # block unrelated PRs. Known open findings: `@nuxt/content` -> `zod` (docs only,
+    # needs an upstream bump) and `tar` (`npm audit fix`). Dependabot covers updates.
+    audit:
         if: github.event.pull_request.draft == false
         runs-on: ubuntu-latest
         continue-on-error: true
@@ -51,4 +64,3 @@ jobs:
                   cache: npm
             - run: npm ci
             - run: npm audit --omit=dev --audit-level=high
-            - run: npm run lint:all
