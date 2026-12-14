@@ -21,6 +21,12 @@ on:
                 type: choice
                 options: [patch, minor, major]
                 required: true
+            resume:
+                description: >-
+                    Resume a release whose version is already published and committed
+                    (e.g. after a wait timeout). Skips preflight, bump and publish.
+                type: boolean
+                default: false
 
 # One release at a time; never cancel one that is mid-publish.
 concurrency:
@@ -52,16 +58,31 @@ jobs:
             - run: npm ci
 
             - name: Preflight
+              if: ${{ !inputs.resume }}
               run: |
                   npm run typecheck:${{ inputs.package }}
                   npm run test:${{ inputs.package }} -- run
                   npm run check:pack -- ${{ inputs.package }}
 
             - name: Bump version
+              if: ${{ !inputs.resume }}
               run: npm version ${{ inputs.bump }} --workspace=${{ env.PKG_NAME }} --no-git-tag-version
 
             - name: Publish with provenance
+              if: ${{ !inputs.resume }}
               run: npm publish --workspace=${{ env.PKG_NAME }} --access public --provenance
+
+            # Commit the bump right after publishing so the repo is never behind npm,
+            # even if the registry wait below times out (then re-run with `resume`).
+            - name: Commit and push version bump
+              if: ${{ !inputs.resume }}
+              run: |
+                  VERSION=$(node -p "require('./packages/${PKG_DIR}/package.json').version")
+                  git config user.name "github-actions[bot]"
+                  git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+                  git add -- package-lock.json packages/${PKG_DIR}/package.json
+                  git commit -m "chore(${{ inputs.package }}): bump ${PKG_NAME} to v${VERSION}"
+                  git push
 
             - name: Wait for the version on the registry
               run: npm run wait-for-npm-version -- ${{ env.PKG_NAME }}
