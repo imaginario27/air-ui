@@ -82,6 +82,8 @@ isCodePreviewEnabled: false
 
 ## Composable
 
+### How to use
+
 Toasts are shown with `$toast`, which AirUI provides to your app. You can get it with `useNuxtApp()` or with the `useToast` composable, which returns the same object.
 
 ```vue
@@ -102,7 +104,9 @@ $toast.error('Something went wrong', { toastId: 'save-error' })
 </script>
 ```
 
-`$toast` has the same shape as the `toast` of `vue3-toastify`, so existing calls work with either [driver](#drivers).
+`$toast` has the same shape as the `toast` of `vue3-toastify`, so existing calls work with either [driver](#drivers). Every call returns the `toastId` of the toast.
+
+### Calls
 
 ::options-table
 ---
@@ -115,8 +119,6 @@ options: [
 ]
 ---
 ::
-
-Every call returns the `toastId` of the toast.
 
 ## Props
 
@@ -617,6 +619,8 @@ The `design-system` driver announces toasts to assistive technologies without mo
 - The timer pauses while the pointer or the keyboard focus is inside the toast, so users have time to read it.
 - The enter and leave transitions are disabled when the user prefers reduced motion. The progress bar stays visible because it shows the time left.
 - Toasts that must not disappear on their own (`autoClose: false`) should include a way to dismiss them.
+
+<br>
 
 ::options-table
 ---
