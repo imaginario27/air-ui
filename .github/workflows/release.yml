@@ -4,6 +4,9 @@ name: Release
 # Publishes with npm provenance (Sigstore attestation) via Trusted Publishing
 # (OIDC), so no long-lived NPM_TOKEN is stored in the repo.
 #
+# No typecheck/tests here: releases are cut from a branch already merged through a
+# PR, and ci.yml runs `npm run preflight` (typecheck, tests, check:pack) on every PR.
+#
 # One-time setup, per package on npmjs.com:
 #   Settings -> Trusted Publisher -> GitHub Actions
 #   Repository: imaginario27/air-ui, Workflow: release.yml
@@ -24,7 +27,7 @@ on:
             resume:
                 description: >-
                     Resume a release whose version is already published and committed
-                    (e.g. after a wait timeout). Skips preflight, bump and publish.
+                    (e.g. after a wait timeout). Skips bump and publish.
                 type: boolean
                 default: false
 
@@ -57,13 +60,6 @@ jobs:
             # Trusted Publishing needs npm >= 11.5.1 (Node 22 ships npm 10).
             - run: npm install -g npm@^11.5.1
             - run: npm ci
-
-            - name: Preflight
-              if: ${{ !inputs.resume }}
-              run: |
-                  npm run typecheck:${{ inputs.package }}
-                  npm run test:${{ inputs.package }} -- run
-                  npm run check:pack -- ${{ inputs.package }}
 
             # `resume` skips the bump, so the checked-out version must already be the
             # one on npm. Otherwise (e.g. the bump push failed) we would wait for and
