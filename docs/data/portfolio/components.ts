@@ -166,6 +166,11 @@ export const componentList: ComponentPortfolioItem[] = [
         imgUrl: `/images/thumbnails/components/rating.png`,
     },
     {
+        title: 'Timeline',
+        to: `/${DocsAppSlug.DOCS}/${DocsAppSlug.COMPONENTS}/timeline`,
+        imgUrl: `/images/thumbnails/components/timeline.png`,
+    },
+    {
         title: 'TimePicker',
         to: `/${DocsAppSlug.DOCS}/${DocsAppSlug.COMPONENTS}/time-picker`,
         imgUrl: `/images/thumbnails/components/time-picker.png`,
