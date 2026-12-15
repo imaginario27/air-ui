@@ -34,7 +34,10 @@
             <button
                 :aria-label="resolvedRemoveAriaLabel"
                 class="flex items-center justify-center h-full w-[20px]"
-                :class="[textClass, 'hover:opacity-75 outline-none rounded focus-visible:ring-2 focus-visible:ring-border-primary-brand-default']"
+                :class="[
+                    textClass,
+                    'hover:opacity-75 outline-none rounded focus-visible:ring-2 focus-visible:ring-border-primary-brand-default',
+                ]"
                 @click="emitClose"
             >
                 <Icon name="mdi:close" :size="IconSize.SM" :iconClass="iconColorClass" />
