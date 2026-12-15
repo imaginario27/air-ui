@@ -11,8 +11,7 @@ definePageMeta({
     title: 'Tooltip',
     layout: 'docs',
     overtitle: 'Components',
-    description:
-        'A small floating label that appears on hover or keyboard focus to describe its trigger element.',
+    description: 'A small floating label that appears on hover or keyboard focus to describe its trigger element.',
 })
 
 // Route
