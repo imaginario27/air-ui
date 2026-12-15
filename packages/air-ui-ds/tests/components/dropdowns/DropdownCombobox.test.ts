@@ -460,3 +460,62 @@ describe('DropdownCombobox.vue size', () => {
         expect(html).not.toContain(notExpected)
     })
 })
+
+describe('DropdownCombobox.vue virtualized', () => {
+    const manyOptions = Array.from({ length: 5000 }, (_, index) => ({ text: `Item ${index}`, value: `v-${index}` }))
+
+    it('renders every option by default', async () => {
+        const wrapper = factory({ options: manyOptions.slice(0, 200) })
+        await wrapper.find('input').trigger('click')
+
+        expect(wrapper.findAll('[role="option"]')).toHaveLength(200)
+    })
+
+    it('renders only a window of the options when virtualized', async () => {
+        const wrapper = factory({ options: manyOptions, virtualized: true })
+        await wrapper.find('input').trigger('click')
+
+        const rendered = wrapper.findAll('[role="option"]')
+        expect(rendered.length).toBeGreaterThan(0)
+        expect(rendered.length).toBeLessThan(30)
+        expect(wrapper.find('[role="listbox"]').attributes('style')).toContain(`height: ${5000 * 36}px`)
+        expect(rendered[0]!.attributes('aria-setsize')).toBe('5000')
+        expect(rendered[0]!.attributes('aria-posinset')).toBe('1')
+    })
+
+    it('scrolls to the highlighted option with the keyboard even if it is not rendered', async () => {
+        const wrapper = factory({ options: manyOptions, virtualized: true })
+        const input = wrapper.find('input')
+        await input.trigger('click')
+
+        // ArrowUp from the first option wraps to the last one
+        await input.trigger('keydown', { key: 'ArrowDown' })
+        await input.trigger('keydown', { key: 'ArrowUp' })
+        await nextTick()
+        await nextTick()
+
+        expect(optionTexts(wrapper)).toContain('Item 4999')
+        expect(input.attributes('aria-activedescendant')).toBe('combobox-option-4999')
+    })
+
+    it('selects an option rendered after scrolling', async () => {
+        const wrapper = factory({ options: manyOptions, virtualized: true })
+        const input = wrapper.find('input')
+        await input.trigger('click')
+
+        await input.trigger('keydown', { key: 'ArrowDown' })
+        await input.trigger('keydown', { key: 'ArrowUp' })
+        await nextTick()
+        await nextTick()
+        await input.trigger('keydown', { key: 'Enter' })
+
+        expect(wrapper.emitted('update:modelValue')?.at(-1)).toEqual(['v-4999'])
+    })
+
+    it('keeps the loading and no results states working', async () => {
+        const wrapper = factory({ options: [], virtualized: true })
+        await wrapper.find('input').trigger('click')
+
+        expect(wrapper.text()).toContain('No results found')
+    })
+})

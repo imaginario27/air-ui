@@ -12,7 +12,13 @@
             :autoFlip
             zIndex="10000"
             :dropdownClass
-            :class="['max-h-[200px]', 'overflow-y-auto', 'border', 'border-border-default']"
+            :class="[
+                'max-h-[200px]',
+                // When virtualized, the scroll lives in the inner list so the search field stays fixed
+                virtualList.isEnabled.value ? 'overflow-hidden' : 'overflow-y-auto',
+                'border',
+                'border-border-default',
+            ]"
         >
             <template #activator="{ isOpen }">
                 <!-- Select Box -->
@@ -150,43 +156,62 @@
                     <!-- Filtered options -->
                     <div
                         v-if="filteredOptions.length > 0"
-                        role="listbox"
-                        :aria-label="ariaLabel || resolvedPlaceholder"
-                        :aria-multiselectable="multiple || undefined"
+                        :ref="virtualList.isEnabled.value ? registerScroller : undefined"
+                        :class="virtualList.isEnabled.value ? 'min-h-0 overflow-y-auto' : undefined"
+                        @scroll.passive="virtualList.isEnabled.value && virtualList.onScroll()"
+                        @keydown="handleVirtualKeydown"
                     >
-                        <template v-for="(option, index) in filteredOptions" :key="index">
-                            <DropdownSectionItem v-if="option.sectionTitle" :text="option.text" :icon="option.icon" />
+                        <div
+                            role="listbox"
+                            :aria-label="ariaLabel || resolvedPlaceholder"
+                            :aria-multiselectable="multiple || undefined"
+                            :style="listboxStyle"
+                        >
+                            <template v-for="{ option, index } in renderedOptions" :key="index">
+                                <DropdownSectionItem
+                                    v-if="option.sectionTitle"
+                                    :text="option.text"
+                                    :icon="option.icon"
+                                    :style="virtualRowStyle"
+                                    :data-virtual-index="virtualList.isEnabled.value ? index : undefined"
+                                />
 
-                            <DropdownSelectItem
-                                v-else
-                                :type="type"
-                                :size="size"
-                                :responsiveSize="isResponsive"
-                                :text="option.text"
-                                :icon="option.icon"
-                                :userDisplayName="option.userDisplayName"
-                                :userProfileImg="option.userProfileImg"
-                                :imgUrl="option.imgUrl"
-                                :alt="option.alt"
-                                :helpText="option.helpText"
-                                :isSelected="isSelected(option)"
-                                :activeStyle="activeStyle"
-                                :to="option.to"
-                                :isExternal="option.isExternal"
-                                :disabled="option.disabled"
-                                :class="[
-                                    hasSeparator && index !== filteredOptions.length - 1
-                                        ? 'border-b border-border-default'
-                                        : undefined,
-                                ]"
-                                @click="
-                                    () => {
-                                        handleOptionClick(option)
-                                        if (!multiple) onClose()
-                                    }
-                                "
-                            />
-                        </template>
+                                <DropdownSelectItem
+                                    v-else
+                                    :style="virtualRowStyle"
+                                    :data-virtual-index="virtualList.isEnabled.value ? index : undefined"
+                                    :aria-setsize="virtualList.isEnabled.value ? filteredOptions.length : undefined"
+                                    :aria-posinset="virtualList.isEnabled.value ? index + 1 : undefined"
+                                    :type="type"
+                                    :size="size"
+                                    :responsiveSize="isResponsive"
+                                    :text="option.text"
+                                    :icon="option.icon"
+                                    :userDisplayName="option.userDisplayName"
+                                    :userProfileImg="option.userProfileImg"
+                                    :imgUrl="option.imgUrl"
+                                    :alt="option.alt"
+                                    :helpText="option.helpText"
+                                    :isSelected="isSelected(option)"
+                                    :activeStyle="activeStyle"
+                                    :to="option.to"
+                                    :isExternal="option.isExternal"
+                                    :disabled="option.disabled"
+                                    :class="[
+                                        virtualList.isEnabled.value && 'justify-center overflow-hidden',
+                                        hasSeparator && index !== filteredOptions.length - 1
+                                            ? 'border-b border-border-default'
+                                            : undefined,
+                                    ]"
+                                    @click="
+                                        () => {
+                                            handleOptionClick(option)
+                                            if (!multiple) onClose()
+                                        }
+                                    "
+                                />
+                            </template>
+                        </div>
                     </div>
 
                     <!-- No Results Message -->
@@ -307,6 +332,15 @@ const props = defineProps({
     teleportTo: {
         type: String as PropType<string>,
         default: 'body',
+    },
+    virtualized: {
+        type: Boolean as PropType<boolean>,
+        default: false,
+    },
+    virtualItemHeight: {
+        type: Number as PropType<number | null>,
+        default: null,
+        validator: (value: number | null) => value === null || value > 0,
     },
 })
 
@@ -466,6 +500,86 @@ const filteredOptions = computed(() => {
         (option?.text || option?.userDisplayName || '').toLowerCase().includes(searchQuery.value.toLowerCase()),
     )
 })
+
+// Virtualization: only the rows near the scroll position are rendered (rows must have a uniform height)
+const virtualItemHeightPx = computed(
+    () => props.virtualItemHeight ?? (props.size === SelectSize.LG || isResponsive.value ? 44 : 36),
+)
+
+const virtualList = useVirtualWindow(() => filteredOptions.value, {
+    itemHeight: virtualItemHeightPx,
+    enabled: () => props.virtualized,
+})
+
+const renderedOptions = computed(() =>
+    virtualList.isEnabled.value
+        ? virtualList.visibleItems.value.map(({ item, index }) => ({ option: item, index }))
+        : filteredOptions.value.map((option, index) => ({ option, index })),
+)
+
+const listboxStyle = computed(() =>
+    virtualList.isEnabled.value
+        ? {
+              height: `${virtualList.totalHeight.value}px`,
+              paddingTop: `${virtualList.offsetTop.value}px`,
+              boxSizing: 'border-box' as const,
+          }
+        : undefined,
+)
+
+const virtualRowStyle = computed(() =>
+    virtualList.isEnabled.value ? { height: `${virtualItemHeightPx.value}px` } : undefined,
+)
+
+// Opens the list at the selected option. Vue calls function refs on every patch, so only a new element counts
+let currentScroller: unknown = null
+const registerScroller = (element: unknown) => {
+    const isNewScroller = element !== currentScroller
+
+    currentScroller = element
+    virtualList.setScroller(element)
+    if (!element || !isNewScroller) return
+
+    const selectedValues = (Array.isArray(selected.value) ? selected.value : [selected.value]).map(
+        (option) => option?.value,
+    )
+    const selectedIndex = filteredOptions.value.findIndex(
+        (option) => !option.sectionTitle && selectedValues.includes(option.value),
+    )
+
+    virtualList.scrollToIndex(selectedIndex)
+}
+
+// Arrow keys only reach the rendered rows, so the focus is moved by index and scrolled into view
+const handleVirtualKeydown = (event: KeyboardEvent) => {
+    if (!virtualList.isEnabled.value || !['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) return
+
+    const navigable = filteredOptions.value.reduce<number[]>((acc, option, index) => {
+        if (!option.sectionTitle && !option.disabled) acc.push(index)
+        return acc
+    }, [])
+    if (navigable.length === 0) return
+
+    const container = event.currentTarget as HTMLElement
+    const row = (event.target as HTMLElement).closest<HTMLElement>('[data-virtual-index]')
+    const current = row ? Number(row.dataset.virtualIndex) : -1
+
+    let next: number | undefined
+    if (event.key === 'Home') next = navigable[0]
+    else if (event.key === 'End') next = navigable.at(-1)
+    else if (event.key === 'ArrowDown') next = navigable.find((index) => index > current) ?? navigable[0]
+    else next = [...navigable].reverse().find((index) => index < current) ?? navigable.at(-1)
+
+    if (next === undefined) return
+
+    event.preventDefault()
+    event.stopPropagation()
+    virtualList.scrollToIndex(next)
+    nextTick(() => container.querySelector<HTMLElement>(`[data-virtual-index="${next}"][role="option"]`)?.focus())
+}
+
+// A new search starts from the top of the list
+watch(searchQuery, () => virtualList.reset())
 
 // Updates visually the component when the value has changed
 watch(

@@ -10,7 +10,13 @@
             :positionYOffset="dropdownGap"
             :autoFlip
             zIndex="10000"
-            :class="['max-h-[200px]', 'overflow-y-auto', 'border', 'border-border-default']"
+            :class="[
+                'max-h-[200px]',
+                // When virtualized, the scroll lives in the inner list
+                virtualList.isEnabled.value ? 'overflow-hidden' : 'overflow-y-auto',
+                'border',
+                'border-border-default',
+            ]"
             @mousedown.prevent
         >
             <template #activator="{ isOpen }">
@@ -90,54 +96,74 @@
             </template>
 
             <template #items>
-                <div :id="listboxId" role="listbox" :aria-multiselectable="multiple || undefined">
-                    <!-- Loading state -->
+                <div
+                    :ref="virtualList.isEnabled.value ? virtualList.setScroller : undefined"
+                    :class="virtualList.isEnabled.value ? 'min-h-0 overflow-y-auto' : undefined"
+                    @scroll.passive="virtualList.isEnabled.value && virtualList.onScroll()"
+                >
                     <div
-                        v-if="isLoading"
-                        class="p-4 flex items-center justify-center space-x-2 text-sm text-text-neutral-subtle"
+                        :id="listboxId"
+                        role="listbox"
+                        :aria-multiselectable="multiple || undefined"
+                        :style="listboxStyle"
                     >
-                        <Spinner :variant="spinnerVariant" :useOpacity="spinnerUseOpacity" />
-                        <span>{{ resolvedLoadingText }}</span>
-                    </div>
+                        <!-- Loading state -->
+                        <div
+                            v-if="isLoading"
+                            class="p-4 flex items-center justify-center space-x-2 text-sm text-text-neutral-subtle"
+                        >
+                            <Spinner :variant="spinnerVariant" :useOpacity="spinnerUseOpacity" />
+                            <span>{{ resolvedLoadingText }}</span>
+                        </div>
 
-                    <!-- Filtered options -->
-                    <template v-else-if="filteredOptions.length > 0">
-                        <template v-for="(option, index) in filteredOptions" :key="index">
-                            <DropdownSectionItem v-if="option.sectionTitle" :text="option.text" :icon="option.icon" />
+                        <!-- Filtered options -->
+                        <template v-else-if="filteredOptions.length > 0">
+                            <template v-for="{ option, index } in renderedOptions" :key="index">
+                                <DropdownSectionItem
+                                    v-if="option.sectionTitle"
+                                    :text="option.text"
+                                    :icon="option.icon"
+                                    :style="virtualRowStyle"
+                                />
 
-                            <DropdownSelectItem
-                                v-else
-                                :id="getOptionId(index)"
-                                role="option"
-                                :aria-selected="isSelected(option)"
-                                :type="type"
-                                :size="size"
-                                :text="option.text"
-                                :icon="option.icon"
-                                :userDisplayName="option.userDisplayName"
-                                :userProfileImg="option.userProfileImg"
-                                :imgUrl="option.imgUrl"
-                                :alt="option.alt"
-                                :helpText="option.helpText"
-                                :isSelected="isSelected(option)"
-                                :activeStyle="activeStyle"
-                                :to="option.to"
-                                :isExternal="option.isExternal"
-                                :disabled="option.disabled"
-                                :class="[
-                                    index === highlightedIndex && 'bg-background-neutral-hover-subtle',
-                                    hasSeparator && index !== filteredOptions.length - 1
-                                        ? 'border-b border-border-default'
-                                        : undefined,
-                                ]"
-                                @click="handleOptionClick(option)"
-                            />
+                                <DropdownSelectItem
+                                    v-else
+                                    :id="getOptionId(index)"
+                                    role="option"
+                                    :style="virtualRowStyle"
+                                    :aria-setsize="virtualList.isEnabled.value ? filteredOptions.length : undefined"
+                                    :aria-posinset="virtualList.isEnabled.value ? index + 1 : undefined"
+                                    :aria-selected="isSelected(option)"
+                                    :type="type"
+                                    :size="size"
+                                    :text="option.text"
+                                    :icon="option.icon"
+                                    :userDisplayName="option.userDisplayName"
+                                    :userProfileImg="option.userProfileImg"
+                                    :imgUrl="option.imgUrl"
+                                    :alt="option.alt"
+                                    :helpText="option.helpText"
+                                    :isSelected="isSelected(option)"
+                                    :activeStyle="activeStyle"
+                                    :to="option.to"
+                                    :isExternal="option.isExternal"
+                                    :disabled="option.disabled"
+                                    :class="[
+                                        virtualList.isEnabled.value && 'justify-center overflow-hidden',
+                                        index === highlightedIndex && 'bg-background-neutral-hover-subtle',
+                                        hasSeparator && index !== filteredOptions.length - 1
+                                            ? 'border-b border-border-default'
+                                            : undefined,
+                                    ]"
+                                    @click="handleOptionClick(option)"
+                                />
+                            </template>
                         </template>
-                    </template>
 
-                    <!-- No Results Message -->
-                    <div v-else class="p-2 text-sm text-text-neutral-subtle">
-                        {{ resolvedNoResultsFoundText }}
+                        <!-- No Results Message -->
+                        <div v-else class="p-2 text-sm text-text-neutral-subtle">
+                            {{ resolvedNoResultsFoundText }}
+                        </div>
                     </div>
                 </div>
             </template>
@@ -255,6 +281,15 @@ const props = defineProps({
         type: String as PropType<string>,
         default: 'body',
     },
+    virtualized: {
+        type: Boolean as PropType<boolean>,
+        default: false,
+    },
+    virtualItemHeight: {
+        type: Number as PropType<number | null>,
+        default: null,
+        validator: (value: number | null) => value === null || value > 0,
+    },
 })
 
 // Emits
@@ -354,6 +389,36 @@ const filteredOptions = computed(() => {
         (option) => !option.sectionTitle && getOptionLabel(option).toLowerCase().includes(search),
     )
 })
+
+// Virtualization: only the rows near the scroll position are rendered (rows must have a uniform height)
+const virtualItemHeightPx = computed(
+    () => props.virtualItemHeight ?? (props.size === SelectSize.LG || dsConfig.forms.responsiveSize ? 44 : 36),
+)
+
+const virtualList = useVirtualWindow(() => filteredOptions.value, {
+    itemHeight: virtualItemHeightPx,
+    enabled: () => props.virtualized,
+})
+
+const renderedOptions = computed(() =>
+    virtualList.isEnabled.value
+        ? virtualList.visibleItems.value.map(({ item, index }) => ({ option: item, index }))
+        : filteredOptions.value.map((option, index) => ({ option, index })),
+)
+
+const listboxStyle = computed(() =>
+    virtualList.isEnabled.value && !props.isLoading && filteredOptions.value.length > 0
+        ? {
+              height: `${virtualList.totalHeight.value}px`,
+              paddingTop: `${virtualList.offsetTop.value}px`,
+              boxSizing: 'border-box' as const,
+          }
+        : undefined,
+)
+
+const virtualRowStyle = computed(() =>
+    virtualList.isEnabled.value ? { height: `${virtualItemHeightPx.value}px` } : undefined,
+)
 
 const navigableIndexes = computed(() =>
     filteredOptions.value.reduce<number[]>((acc, option, index) => {
@@ -530,8 +595,17 @@ const handleKeydown = (event: KeyboardEvent) => {
 watch(highlightedIndex, (index) => {
     if (index < 0) return
 
+    // Virtualized rows may not exist yet, so the list is scrolled by index instead
+    if (virtualList.isEnabled.value) {
+        nextTick(() => virtualList.scrollToIndex(index))
+        return
+    }
+
     nextTick(() => document.getElementById(getOptionId(index))?.scrollIntoView({ block: 'nearest' }))
 })
+
+// A new search starts from the top of the list
+watch(query, () => virtualList.reset())
 
 // Reflect external changes of the value (and late-loaded options) in the input
 watch(() => props.modelValue, syncInputValue)

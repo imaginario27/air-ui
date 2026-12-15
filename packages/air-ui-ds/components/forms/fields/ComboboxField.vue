@@ -50,6 +50,8 @@
             :clearSelectionAriaLabel
             :shouldTeleport
             :teleportTo
+            :virtualized
+            :virtualItemHeight
             :selectBoxClass="computedSelectBoxClass"
             @update:model-value="handleValueUpdate"
             @search="emit('search', $event)"
@@ -185,6 +187,15 @@ const props = defineProps({
     teleportTo: {
         type: String as PropType<string>,
         default: 'body',
+    },
+    virtualized: {
+        type: Boolean as PropType<boolean>,
+        default: false,
+    },
+    virtualItemHeight: {
+        type: Number as PropType<number | null>,
+        default: null,
+        validator: (value: number | null) => value === null || value > 0,
     },
     glowColorMode: {
         type: String as PropType<GlowColorMode>,
