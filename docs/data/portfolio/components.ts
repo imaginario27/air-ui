@@ -278,6 +278,11 @@ export const componentList: ComponentPortfolioItem[] = [
         imgUrl: `/images/thumbnails/components/input-field.png`,
     },
     {
+        title: 'NumberField',
+        to: `/${DocsAppSlug.DOCS}/${DocsAppSlug.COMPONENTS}/number-field`,
+        imgUrl: `/images/thumbnails/components/number-field.png`,
+    },
+    {
         title: 'OptionButtonsGroupField',
         to: `/${DocsAppSlug.DOCS}/${DocsAppSlug.COMPONENTS}/option-buttons-group-field`,
         imgUrl: `/images/thumbnails/components/option-buttons-group-field.png`,

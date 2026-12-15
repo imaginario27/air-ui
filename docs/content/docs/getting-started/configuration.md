@@ -46,6 +46,8 @@ export default defineNuxtPlugin(() => {
         signHereText: () => 'Sign here',
         clearSignatureText: () => 'Clear signature',
         tagsPlaceholderText: () => 'Enter values separated by commas',
+        numberIncrementText: () => 'Increase value',
+        numberDecrementText: () => 'Decrease value',
     })
 
     Object.assign(dsConfig.forms.fileUpload, {
