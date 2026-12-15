@@ -168,7 +168,10 @@ const containerClass = computed(() => {
     if (theme.value === ToastTheme.DARK) {
         return [
             'dark text-text-default border-border-default',
-            g('bg-background-container-surface', 'bg-linear-to-br from-background-container-surface to-background-surface'),
+            g(
+                'bg-background-container-surface',
+                'bg-linear-to-br from-background-container-surface to-background-surface',
+            ),
         ]
     }
 
