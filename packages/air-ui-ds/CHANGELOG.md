@@ -5,6 +5,35 @@ All notable changes to this package are documented in this file.
 Historical releases were reconstructed from git history (GitHub repository) and npm publish dates.
 Future releases will include detailed entries generated with Changesets.
 
+## 1.38.0 - 2026-12-15
+
+Release type: minor.
+Commits found in range: 29.
+
+### Added
+
+1. add `virtualized` prop to `DropdownSelect` and `DropdownCombobox` ([811aede](https://github.com/imaginario27/air-ui/commit/811aede0b8408e1235329242d0352a9b1a7f8aac))
+2. add `isSheet` prop to `Drawer` ([f4735cc](https://github.com/imaginario27/air-ui/commit/f4735cc96c4eec1aa0b6553bf5b4e9784f196069))
+3. add `Chip` and `ChipGroup` components ([1870259](https://github.com/imaginario27/air-ui/commit/18702591894e7d7c2eedc2dc6b3223df05f82dae))
+4. add `Timeline` component ([e0b9338](https://github.com/imaginario27/air-ui/commit/e0b93387c482488e8e5e3058d4d4899962161905))
+5. add `NumberField` component ([5e0da85](https://github.com/imaginario27/air-ui/commit/5e0da85e0b8221ee6076b946a1cd5f05fc8403e4))
+6. add built-in `Toast` driver ([3f794a1](https://github.com/imaginario27/air-ui/commit/3f794a1d8e96c3ad250539a4f6dcb305fa3ca898))
+
+### Fixed
+
+1. use a relative import for `ToastContainer` in `vue3-toastify` plugin ([4209128](https://github.com/imaginario27/air-ui/commit/42091286db894f804c48e4165ba3474ecafd5e3f))
+
+### Changed
+
+1. wrap long class binding in `ToastItem` ([ba6d7dc](https://github.com/imaginario27/air-ui/commit/ba6d7dce1bbc9c650fade41a27590e97baf2335a))
+2. wrap long class bindings ([e837c32](https://github.com/imaginario27/air-ui/commit/e837c320f3f6910044b3625ba5688b3579d4034d))
+
+### Maintenance
+
+1. bump @imaginario27/air-ui-ds to v1.38.0 ([893d4cb](https://github.com/imaginario27/air-ui/commit/893d4cbf6cc917ff29a4a47cda3dd1302952ef24))
+
+- Package: @imaginario27/air-ui-ds.
+
 ## 1.37.0 - 2026-11-30
 
 Release type: minor.

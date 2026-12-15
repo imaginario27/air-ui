@@ -26,8 +26,9 @@ on:
                 required: true
             resume:
                 description: >-
-                    Resume a release whose version is already published and committed
-                    (e.g. after a wait timeout). Skips bump and publish.
+                    Resume a release whose version is already published (e.g. after a
+                    wait timeout or a failed push). Never publishes. Set `bump` to the
+                    same value used in the failed run.
                 type: boolean
                 default: false
 
@@ -53,6 +54,10 @@ jobs:
               with:
                   # Release from the branch the workflow was dispatched on.
                   fetch-depth: 0
+                  # The default GITHUB_TOKEN cannot push to the protected branches.
+                  # This admin-owned fine-grained PAT (Contents: write) can, and every
+                  # `git push` below reuses it from the checkout credentials.
+                  token: ${{ secrets.RELEASE_TOKEN }}
             - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
               with:
                   node-version: 22
@@ -61,18 +66,27 @@ jobs:
             - run: npm install -g npm@^11.5.1
             - run: npm ci
 
-            # `resume` skips the bump, so the checked-out version must already be the
-            # one on npm. Otherwise (e.g. the bump push failed) we would wait for and
-            # release an old version.
+            # `resume` never publishes. If the branch is already at the version on npm,
+            # the bump was committed and there is nothing to do. If it is behind (publish
+            # succeeded but the bump push failed), redo the bump locally and only accept
+            # it when `bump` produces exactly the version npm already has; the commit
+            # step below then pushes it. Anything else would release the wrong version.
             - name: Check resume state
               if: ${{ inputs.resume }}
               run: |
                   LOCAL=$(node -p "require('./packages/${PKG_DIR}/package.json').version")
                   PUBLISHED=$(npm view "${PKG_NAME}" version)
-                  if [ "$LOCAL" != "$PUBLISHED" ]; then
-                      echo "::error::Branch has v${LOCAL} but npm latest is v${PUBLISHED}. Commit the bump to package.json first, then resume."
+                  if [ "$LOCAL" = "$PUBLISHED" ]; then
+                      echo "Branch already at v${LOCAL}, the bump was committed."
+                      exit 0
+                  fi
+                  npm version ${{ inputs.bump }} --workspace="${PKG_NAME}" --no-git-tag-version
+                  BUMPED=$(node -p "require('./packages/${PKG_DIR}/package.json').version")
+                  if [ "$BUMPED" != "$PUBLISHED" ]; then
+                      echo "::error::Branch has v${LOCAL}; a ${{ inputs.bump }} bump gives v${BUMPED} but npm latest is v${PUBLISHED}. Pick the bump that matches v${PUBLISHED}."
                       exit 1
                   fi
+                  echo "Redoing the bump v${LOCAL} -> v${BUMPED} that was published but never pushed."
 
             - name: Bump version
               if: ${{ !inputs.resume }}
@@ -84,16 +98,20 @@ jobs:
 
             # Commit the bump right after publishing so the repo is never behind npm,
             # even if the registry wait below times out (then re-run with `resume`).
+            # Also runs on `resume`: it is a no-op unless the bump was redone above.
             - name: Commit and push version bump
-              if: ${{ !inputs.resume }}
               run: |
                   VERSION=$(node -p "require('./packages/${PKG_DIR}/package.json').version")
                   git config user.name "github-actions[bot]"
                   git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
                   git add -- package-lock.json packages/${PKG_DIR}/package.json
-                  git commit -m "chore(${{ inputs.package }}): bump ${PKG_NAME} to v${VERSION}"
-                  # Someone may have pushed meanwhile: rebase once and retry.
-                  git push || { git pull --rebase origin "${GITHUB_REF_NAME}" && git push; }
+                  if git diff --cached --quiet; then
+                      echo "Nothing to commit, the bump is already on the branch."
+                  else
+                      git commit -m "chore(${{ inputs.package }}): bump ${PKG_NAME} to v${VERSION}"
+                      # Someone may have pushed meanwhile: rebase once and retry.
+                      git push || { git pull --rebase origin "${GITHUB_REF_NAME}" && git push; }
+                  fi
 
             - name: Wait for the version on the registry
               run: npm run wait-for-npm-version -- ${{ env.PKG_NAME }}

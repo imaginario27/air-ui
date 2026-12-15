@@ -1,12 +1,620 @@
 {
-  "generatedAt": "2026-11-30T09:22:59.380Z",
+  "generatedAt": "2026-12-15T13:21:47.769Z",
   "source": "github-git-history+npm-publish-dates",
   "githubBaseUrl": "https://github.com/imaginario27/air-ui",
   "packages": [
     {
       "packageName": "@imaginario27/air-ui-ds",
-      "latestVersion": "1.37.0",
+      "latestVersion": "1.38.0",
       "entries": [
+        {
+          "packageName": "@imaginario27/air-ui-ds",
+          "version": "1.38.0",
+          "publishedAt": "2026-12-15",
+          "releaseType": "minor",
+          "notes": [
+            "add `virtualized` prop to `DropdownSelect` and `DropdownCombobox`",
+            "add `isSheet` prop to `Drawer`",
+            "add `Chip` and `ChipGroup` components",
+            "add `Timeline` component",
+            "add `NumberField` component",
+            "add built-in `Toast` driver",
+            "add `Tooltip` component",
+            "improve keyboard focus, reduced motion and axe checks",
+            "add `useFocusTrap` and trap focus in `Drawer`",
+            "use a relative import for `ToastContainer` in `vue3-toastify` plugin"
+          ],
+          "metadata": {
+            "commitCount": 29,
+            "commits": [
+              {
+                "sha": "893d4cbf6cc917ff29a4a47cda3dd1302952ef24",
+                "shortSha": "893d4cb",
+                "date": "2026-12-15",
+                "subject": "chore(ds): bump @imaginario27/air-ui-ds to v1.38.0",
+                "normalizedSubject": "bump @imaginario27/air-ui-ds to v1.38.0",
+                "type": "maintenance",
+                "body": [],
+                "affected": [],
+                "prNumber": null,
+                "url": "https://github.com/imaginario27/air-ui/commit/893d4cbf6cc917ff29a4a47cda3dd1302952ef24",
+                "prUrl": null
+              },
+              {
+                "sha": "42091286db894f804c48e4165ba3474ecafd5e3f",
+                "shortSha": "4209128",
+                "date": "2026-12-15",
+                "subject": "fix(ds): use a relative import for `ToastContainer` in `vue3-toastify` plugin",
+                "normalizedSubject": "use a relative import for `ToastContainer` in `vue3-toastify` plugin",
+                "type": "fixed",
+                "body": [
+                  "import `ToastContainer` with a relative path so `@/` resolving to the docs root cannot break it"
+                ],
+                "affected": [],
+                "prNumber": null,
+                "url": "https://github.com/imaginario27/air-ui/commit/42091286db894f804c48e4165ba3474ecafd5e3f",
+                "prUrl": null
+              },
+              {
+                "sha": "811aede0b8408e1235329242d0352a9b1a7f8aac",
+                "shortSha": "811aede",
+                "date": "2026-12-15",
+                "subject": "feat(ds): add `virtualized` prop to `DropdownSelect` and `DropdownCombobox`",
+                "normalizedSubject": "add `virtualized` prop to `DropdownSelect` and `DropdownCombobox`",
+                "type": "added",
+                "body": [
+                  "add `useVirtualWindow` composable to render only the rows near the scroll position",
+                  "add `virtualized` and `virtualItemHeight` props to `DropdownSelect` and `DropdownCombobox`",
+                  "forward both props from `SelectField` and `ComboboxField`",
+                  "scroll to the selected option on open and to the highlighted option with the keyboard",
+                  "move focus with arrow keys, `Home` and `End` over rows not rendered yet in `DropdownSelect`",
+                  "add `aria-setsize` and `aria-posinset` to the virtualized options",
+                  "add tests for `useVirtualWindow`, `DropdownSelect` and `DropdownCombobox`"
+                ],
+                "affected": [
+                  "DropdownCombobox",
+                  "DropdownSelect",
+                  "ComboboxField",
+                  "SelectField",
+                  "useVirtualWindow"
+                ],
+                "prNumber": null,
+                "url": "https://github.com/imaginario27/air-ui/commit/811aede0b8408e1235329242d0352a9b1a7f8aac",
+                "prUrl": null
+              },
+              {
+                "sha": "f4735cc96c4eec1aa0b6553bf5b4e9784f196069",
+                "shortSha": "f4735cc",
+                "date": "2026-12-15",
+                "subject": "feat(ds): add `isSheet` prop to `Drawer`",
+                "normalizedSubject": "add `isSheet` prop to `Drawer`",
+                "type": "added",
+                "body": [
+                  "add `isSheet` for bottom drawers: drag handle, rounded top and drag down to close",
+                  "change the panel from `aside` to `div` so `role=\"dialog\"` is valid",
+                  "add unit tests for the sheet gestures and update the role-based queries"
+                ],
+                "affected": [
+                  "Drawer"
+                ],
+                "prNumber": null,
+                "url": "https://github.com/imaginario27/air-ui/commit/f4735cc96c4eec1aa0b6553bf5b4e9784f196069",
+                "prUrl": null
+              },
+              {
+                "sha": "18702591894e7d7c2eedc2dc6b3223df05f82dae",
+                "shortSha": "1870259",
+                "date": "2026-12-15",
+                "subject": "feat(ds): add `Chip` and `ChipGroup` components",
+                "normalizedSubject": "add `Chip` and `ChipGroup` components",
+                "type": "added",
+                "body": [
+                  "add `Chip.vue`, an interactive toggle with `icon`, `removable` and `disabled`",
+                  "add `size` (`ChipSize`) and `activeStyle` (`ChipActiveStyle`) props",
+                  "add `ChipGroup.vue` to manage single or multiple selection with `v-model`",
+                  "add `ChipGroupItem` type",
+                  "add unit tests for `Chip` and `ChipGroup`"
+                ],
+                "affected": [
+                  "Chip",
+                  "ChipGroup"
+                ],
+                "prNumber": null,
+                "url": "https://github.com/imaginario27/air-ui/commit/18702591894e7d7c2eedc2dc6b3223df05f82dae",
+                "prUrl": null
+              },
+              {
+                "sha": "e0b93387c482488e8e5e3058d4d4899962161905",
+                "shortSha": "e0b9338",
+                "date": "2026-12-15",
+                "subject": "feat(ds): add `Timeline` component",
+                "normalizedSubject": "add `Timeline` component",
+                "type": "added",
+                "body": [
+                  "add `Timeline.vue` under `components/timelines`, rendered as an ordered list of `VerticalStep`",
+                  "add `TimelineItem` type",
+                  "add unit tests for `Timeline`"
+                ],
+                "affected": [
+                  "Timeline"
+                ],
+                "prNumber": null,
+                "url": "https://github.com/imaginario27/air-ui/commit/e0b93387c482488e8e5e3058d4d4899962161905",
+                "prUrl": null
+              },
+              {
+                "sha": "5e0da85e0b8221ee6076b946a1cd5f05fc8403e4",
+                "shortSha": "5e0da85",
+                "date": "2026-12-15",
+                "subject": "feat(ds): add `NumberField` component",
+                "normalizedSubject": "add `NumberField` component",
+                "type": "added",
+                "body": [
+                  "add `NumberField.vue` with step buttons, arrow key support and `role=\"spinbutton\"`",
+                  "support `min`, `max`, `step`, `locale` and `formatOptions` through `Intl.NumberFormat`",
+                  "add `numberIncrementText` and `numberDecrementText` to the `forms` DS config",
+                  "add unit tests for `NumberField`"
+                ],
+                "affected": [
+                  "NumberField",
+                  "useDSConfig"
+                ],
+                "prNumber": null,
+                "url": "https://github.com/imaginario27/air-ui/commit/5e0da85e0b8221ee6076b946a1cd5f05fc8403e4",
+                "prUrl": null
+              },
+              {
+                "sha": "ba6d7dce1bbc9c650fade41a27590e97baf2335a",
+                "shortSha": "ba6d7dc",
+                "date": "2026-12-15",
+                "subject": "style(ds): wrap long class binding in `ToastItem`",
+                "normalizedSubject": "wrap long class binding in `ToastItem`",
+                "type": "changed",
+                "body": [
+                  "wrap the `DARK` theme gradient `g()` call across lines"
+                ],
+                "affected": [
+                  "ToastItem"
+                ],
+                "prNumber": null,
+                "url": "https://github.com/imaginario27/air-ui/commit/ba6d7dce1bbc9c650fade41a27590e97baf2335a",
+                "prUrl": null
+              },
+              {
+                "sha": "e837c320f3f6910044b3625ba5688b3579d4034d",
+                "shortSha": "e837c32",
+                "date": "2026-12-15",
+                "subject": "style(ds): wrap long class bindings",
+                "normalizedSubject": "wrap long class bindings",
+                "type": "changed",
+                "body": [
+                  "wrap long `:class` arrays in `Badge` and `Skeleton`"
+                ],
+                "affected": [
+                  "Badge",
+                  "Skeleton"
+                ],
+                "prNumber": null,
+                "url": "https://github.com/imaginario27/air-ui/commit/e837c320f3f6910044b3625ba5688b3579d4034d",
+                "prUrl": null
+              },
+              {
+                "sha": "3f794a1d8e96c3ad250539a4f6dcb305fa3ca898",
+                "shortSha": "3f794a1",
+                "date": "2026-12-15",
+                "subject": "feat(ds): add built-in `Toast` driver",
+                "normalizedSubject": "add built-in `Toast` driver",
+                "type": "added",
+                "body": [
+                  "add `ToastContainer` and `ToastItem` components under `components/notifications`",
+                  "add `useToast`, `createToast` and `useDSToasts` composables",
+                  "add `ToastDriver` enum and `toast` types",
+                  "add `toast.driver` option to `useDSConfig` and `DesignSystemConfig`",
+                  "route `$toast` through the selected driver in the `vue3-toastify` plugin",
+                  "add `transition` default to `useToastifyConfig`",
+                  "style `Toastify__*` toasts with design system tokens in `defaults.css`",
+                  "add tests for `ToastContainer`, `createToast` and `useDSToasts`"
+                ],
+                "affected": [
+                  "ToastContainer",
+                  "ToastItem",
+                  "createToast",
+                  "useDSToasts",
+                  "useDSConfig",
+                  "useToast",
+                  "useToastifyConfig"
+                ],
+                "prNumber": null,
+                "url": "https://github.com/imaginario27/air-ui/commit/3f794a1d8e96c3ad250539a4f6dcb305fa3ca898",
+                "prUrl": null
+              },
+              {
+                "sha": "2570ae63ded8d17ea229f27901587e3faea3db74",
+                "shortSha": "2570ae6",
+                "date": "2026-12-14",
+                "subject": "feat(ds): add `Tooltip` component",
+                "normalizedSubject": "add `Tooltip` component",
+                "type": "added",
+                "body": [
+                  "add `Tooltip` under `components/popovers` reusing `useAutoFlip` for vertical flip",
+                  "open on hover and keyboard focus, close on `Escape`, link trigger with `aria-describedby`",
+                  "make the activator focusable when the `default` slot has no interactive element",
+                  "toggle on tap and close on outside tap for touch devices, ignoring emulated hover",
+                  "add `text`, `position`, `align`, `delay`, `autoFlip` and `tooltipClass` props",
+                  "add `content` slot to replace `text`",
+                  "add unit tests for hover, focus, touch, `Escape` and `aria-describedby`"
+                ],
+                "affected": [
+                  "Tooltip"
+                ],
+                "prNumber": null,
+                "url": "https://github.com/imaginario27/air-ui/commit/2570ae63ded8d17ea229f27901587e3faea3db74",
+                "prUrl": null
+              },
+              {
+                "sha": "71d8bc81029c842a797a0c826ab58b51cfffda1f",
+                "shortSha": "71d8bc8",
+                "date": "2026-12-14",
+                "subject": "fix(ds): clear ESLint errors in `vitest-axe.d.ts`",
+                "normalizedSubject": "clear ESLint errors in `vitest-axe.d.ts`",
+                "type": "fixed",
+                "body": [
+                  "disable `no-empty-object-type`, `no-explicit-any` and `no-unused-vars` for the matcher merge",
+                  "document why the interfaces stay empty and keep the `T` parameter name"
+                ],
+                "affected": [],
+                "prNumber": null,
+                "url": "https://github.com/imaginario27/air-ui/commit/71d8bc81029c842a797a0c826ab58b51cfffda1f",
+                "prUrl": null
+              },
+              {
+                "sha": "134e4c593392b3fa0885f078243fbaaa71efc599",
+                "shortSha": "134e4c5",
+                "date": "2026-12-14",
+                "subject": "feat(root): improve keyboard focus, reduced motion and axe checks",
+                "normalizedSubject": "improve keyboard focus, reduced motion and axe checks",
+                "type": "added",
+                "body": [
+                  "add `focus-visible` ring to `AccordionItem`, `Collapsible`, `ToggleButton`, `ToggleIconButton`",
+                  "add `focus-visible` ring to `PaginationButton`, `NavMenu`, `Rating` and `Badge` close button",
+                  "add `motion-reduce` to popover, dropdown, modal, drawer, calendar and picker transitions",
+                  "add `motion-reduce` to expansion transitions and `Skeleton`",
+                  "add `vitest-axe` with `toHaveNoViolations` matcher and Vitest 5 type declaration",
+                  "add axe tests for interactive components in `tests/a11y`"
+                ],
+                "affected": [
+                  "AccordionItem",
+                  "Badge",
+                  "PaginationButton",
+                  "ToggleButton",
+                  "ToggleIconButton",
+                  "Calendar",
+                  "FullCalendar",
+                  "Collapsible",
+                  "Drawer",
+                  "ContextMenuDropdown",
+                  "DropdownMenu",
+                  "DatePickerField",
+                  "TimePickerField",
+                  "Lightbox",
+                  "ModalDialog",
+                  "NavMenu",
+                  "Popover",
+                  "Rating",
+                  "Skeleton",
+                  "HorizontalExpansionTransition",
+                  "VerticalExpansionTransition"
+                ],
+                "prNumber": null,
+                "url": "https://github.com/imaginario27/air-ui/commit/134e4c593392b3fa0885f078243fbaaa71efc599",
+                "prUrl": null
+              },
+              {
+                "sha": "a2fbb19239b0866d6888348d51b38713e4391d61",
+                "shortSha": "a2fbb19",
+                "date": "2026-12-14",
+                "subject": "fix(ds): set page title in ErrorDisplay only on the client",
+                "normalizedSubject": "set page title in `ErrorDisplay` only on the client",
+                "type": "fixed",
+                "body": [
+                  "The watchEffect wrote document.title during setup, which threw a 500 when the component was rendered on the server."
+                ],
+                "affected": [
+                  "ErrorDisplay"
+                ],
+                "prNumber": null,
+                "url": "https://github.com/imaginario27/air-ui/commit/a2fbb19239b0866d6888348d51b38713e4391d61",
+                "prUrl": null
+              },
+              {
+                "sha": "a4408fc376f3024825296ad9f9608837865aee9f",
+                "shortSha": "a4408fc",
+                "date": "2026-12-14",
+                "subject": "fix(ds): clear ESLint errors in components, scripts and tests",
+                "normalizedSubject": "clear ESLint errors in components, scripts and tests",
+                "type": "fixed",
+                "body": [],
+                "affected": [
+                  "QRCode",
+                  "VerticalExpansionTransition"
+                ],
+                "prNumber": null,
+                "url": "https://github.com/imaginario27/air-ui/commit/a4408fc376f3024825296ad9f9608837865aee9f",
+                "prUrl": null
+              },
+              {
+                "sha": "31ed26d3c73fccebb7869a2b50a3b487be21310b",
+                "shortSha": "31ed26d",
+                "date": "2026-12-14",
+                "subject": "chore(root): add release workflow with npm provenance",
+                "normalizedSubject": "add release workflow with npm provenance",
+                "type": "maintenance",
+                "body": [],
+                "affected": [],
+                "prNumber": null,
+                "url": "https://github.com/imaginario27/air-ui/commit/31ed26d3c73fccebb7869a2b50a3b487be21310b",
+                "prUrl": null
+              },
+              {
+                "sha": "a692cdeea4dbf5af3a1a9ed252a578a99abba92f",
+                "shortSha": "a692cde",
+                "date": "2026-12-14",
+                "subject": "fix(ds): add ARIA state and `Escape` close to popovers",
+                "normalizedSubject": "add ARIA state and `Escape` close to popovers",
+                "type": "fixed",
+                "body": [
+                  "set `aria-haspopup`, `aria-expanded` and `aria-controls` on the `Popover` activator",
+                  "add `role=\"dialog\"` and a unique `id` to the `Popover` panel",
+                  "close `Popover` and `FullCalendarEventPopover` with `Escape`, restoring focus",
+                  "open and close a hover `Popover` on keyboard focus",
+                  "add accessibility specs for `Popover`, `NotificationsPopover` and `FullCalendarEventPopover`"
+                ],
+                "affected": [
+                  "FullCalendarEventPopover",
+                  "Popover"
+                ],
+                "prNumber": null,
+                "url": "https://github.com/imaginario27/air-ui/commit/a692cdeea4dbf5af3a1a9ed252a578a99abba92f",
+                "prUrl": null
+              },
+              {
+                "sha": "1ced2c1db75dba582e3ad05e71554099d6c5d13b",
+                "shortSha": "1ced2c1",
+                "date": "2026-12-14",
+                "subject": "test(ds): add specs for untested components",
+                "normalizedSubject": "add specs for untested components",
+                "type": "changed",
+                "body": [
+                  "add specs for `Checkbox`, `TriStateCheckbox`, `HelpText`, `Kbd` and `AppLogo`",
+                  "add specs for `OptionButton`, `OptionButtonSlider` and `Author`",
+                  "add specs for `ModalDescription`, `ModalHeaderGroup` and the expansion transitions",
+                  "add specs for `ContextMenuDropdown`, `DropdownMenuActions` and `DropdownMenuContextItemsTree`",
+                  "add specs for `BottomUserNavBar`, `NavSidebarMenuItemsTree` and the `FullCalendar` views"
+                ],
+                "affected": [],
+                "prNumber": null,
+                "url": "https://github.com/imaginario27/air-ui/commit/1ced2c1db75dba582e3ad05e71554099d6c5d13b",
+                "prUrl": null
+              },
+              {
+                "sha": "d3fe7dea97fa4c00afd6f7242f23994d9a1ec525",
+                "shortSha": "d3fe7de",
+                "date": "2026-12-14",
+                "subject": "fix(ds): use own Air UI asset as default `QRCode` middle image",
+                "normalizedSubject": "use own Air UI asset as default `QRCode` middle image",
+                "type": "fixed",
+                "body": [
+                  "replace `https://github.com/scopewu.png` with the Air UI favicon in `QRCode.vue`",
+                  "update default `imageSettings` expectation in `QRCode.test.ts`"
+                ],
+                "affected": [
+                  "QRCode"
+                ],
+                "prNumber": null,
+                "url": "https://github.com/imaginario27/air-ui/commit/d3fe7dea97fa4c00afd6f7242f23994d9a1ec525",
+                "prUrl": null
+              },
+              {
+                "sha": "71c7a9e346cef403adfe5fc9977e76c36516b95a",
+                "shortSha": "71c7a9e",
+                "date": "2026-12-14",
+                "subject": "chore(root): declare `nuxt`, `vue` and `vue-router` as peer dependencies",
+                "normalizedSubject": "declare `nuxt`, `vue` and `vue-router` as peer dependencies",
+                "type": "maintenance",
+                "body": [
+                  "move `nuxt`, `vue` and `vue-router` to `peerDependencies` in `air-ui-ds` and `air-ui-utils`",
+                  "keep the exact versions in `devDependencies` for the monorepo",
+                  "update `package-lock.json`"
+                ],
+                "affected": [],
+                "prNumber": null,
+                "url": "https://github.com/imaginario27/air-ui/commit/71c7a9e346cef403adfe5fc9977e76c36516b95a",
+                "prUrl": null
+              },
+              {
+                "sha": "06e89c1ff5fc4f8d5b1033d9faa22bfd059e44b6",
+                "shortSha": "06e89c1",
+                "date": "2026-12-14",
+                "subject": "chore(root): restrict published files and add `check:pack` verification",
+                "normalizedSubject": "restrict published files and add `check:pack` verification",
+                "type": "maintenance",
+                "body": [
+                  "add `files` whitelist to `air-ui-ds` and `air-ui-utils` `package.json`",
+                  "keep `scripts/` and `CHANGELOG.md` published so install docs keep working",
+                  "add `scripts/check-pack.mjs` to verify `npm pack --dry-run` contents",
+                  "add `check:pack` to `preflight` and every `publish:*` script",
+                  "document the requirement in `GUARDRAILS.md` (#23) and the `CLAUDE.md` files"
+                ],
+                "affected": [],
+                "prNumber": null,
+                "url": "https://github.com/imaginario27/air-ui/commit/06e89c1ff5fc4f8d5b1033d9faa22bfd059e44b6",
+                "prUrl": null
+              },
+              {
+                "sha": "5ef5ed70e04040ac9df7d7de41acc1ff93f3fe1b",
+                "shortSha": "5ef5ed7",
+                "date": "2026-12-14",
+                "subject": "fix(ds): render `SVGImage` as an image instead of using `v-html`",
+                "normalizedSubject": "render `SVGImage` as an image instead of using `v-html`",
+                "type": "fixed",
+                "body": [
+                  "load the `SVG` through a data URI `<img>` so scripts and `on*` handlers cannot run",
+                  "paint the `SVG` with a `CSS` mask over `currentColor` when `color` is set",
+                  "add `role=\"img\"` and `aria-label` to the container",
+                  "add `SVGImage` tests"
+                ],
+                "affected": [
+                  "SVGImage"
+                ],
+                "prNumber": null,
+                "url": "https://github.com/imaginario27/air-ui/commit/5ef5ed70e04040ac9df7d7de41acc1ff93f3fe1b",
+                "prUrl": null
+              },
+              {
+                "sha": "05de5462d5444391585753c948d6c937a6745c6d",
+                "shortSha": "05de546",
+                "date": "2026-12-14",
+                "subject": "fix(ds): remove hardcoded English `aria-label` fallback in `StepSwitchField`",
+                "normalizedSubject": "remove hardcoded English `aria-label` fallback in `StepSwitchField`",
+                "type": "fixed",
+                "body": [
+                  "stop falling back to `'Select step'` when no label is provided"
+                ],
+                "affected": [
+                  "StepSwitchField"
+                ],
+                "prNumber": null,
+                "url": "https://github.com/imaginario27/air-ui/commit/05de5462d5444391585753c948d6c937a6745c6d",
+                "prUrl": null
+              },
+              {
+                "sha": "435a79c5348c656bdef1790560fbb288b7e8e391",
+                "shortSha": "435a79c",
+                "date": "2026-12-14",
+                "subject": "chore(ds): remove `any` casts from `SelectableCard` and `DropdownSelect`",
+                "normalizedSubject": "remove `any` casts from `SelectableCard` and `DropdownSelect`",
+                "type": "maintenance",
+                "body": [
+                  "type `handleSelectBoxClick` as `MouseEvent | KeyboardEvent` in `DropdownSelect`",
+                  "drop the `as any` casts in the keydown handlers of `SelectableCard` and `DropdownSelect`",
+                  "format `DropdownMenu` and `DropdownSelect` with Prettier"
+                ],
+                "affected": [
+                  "SelectableCard",
+                  "DropdownMenu",
+                  "DropdownSelect"
+                ],
+                "prNumber": null,
+                "url": "https://github.com/imaginario27/air-ui/commit/435a79c5348c656bdef1790560fbb288b7e8e391",
+                "prUrl": null
+              },
+              {
+                "sha": "4e0a7d1fb88c6b4a78eb6782243a8f33395b00cc",
+                "shortSha": "4e0a7d1",
+                "date": "2026-12-14",
+                "subject": "fix(ds): use theme tokens for text on the `Dropzone` dark overlay",
+                "normalizedSubject": "use theme tokens for text on the `Dropzone` dark overlay",
+                "type": "fixed",
+                "body": [
+                  "replace `text-white` with `text-text-neutral-on-filled` in `Dropzone`",
+                  "spy on `URL` static methods in the `Dropzone` test instead of stubbing the global"
+                ],
+                "affected": [
+                  "Dropzone"
+                ],
+                "prNumber": null,
+                "url": "https://github.com/imaginario27/air-ui/commit/4e0a7d1fb88c6b4a78eb6782243a8f33395b00cc",
+                "prUrl": null
+              },
+              {
+                "sha": "65273ea141a983360263cdec37730e84dbc02757",
+                "shortSha": "65273ea",
+                "date": "2026-12-14",
+                "subject": "feat(ds): add `useFocusTrap` and trap focus in `Drawer`",
+                "normalizedSubject": "add `useFocusTrap` and trap focus in `Drawer`",
+                "type": "added",
+                "body": [
+                  "add `useFocusTrap` composable with `handleTabKey` and `getFocusableElements`",
+                  "use `useFocusTrap` in `ModalDialog` instead of its own focus trap",
+                  "add `role=\"dialog\"`, `aria-modal` and a labelled title to `Drawer`",
+                  "register `Drawer` in `useModalStack` so `Escape` closes only the topmost one",
+                  "focus the first element on open and restore focus on close in `Drawer`",
+                  "add tests for `useFocusTrap` and the new `Drawer` behavior"
+                ],
+                "affected": [
+                  "Drawer",
+                  "ModalDialog",
+                  "useFocusTrap"
+                ],
+                "prNumber": null,
+                "url": "https://github.com/imaginario27/air-ui/commit/65273ea141a983360263cdec37730e84dbc02757",
+                "prUrl": null
+              },
+              {
+                "sha": "5db736654ead976220163a37ed14e86b9d4b74ff",
+                "shortSha": "5db7366",
+                "date": "2026-12-14",
+                "subject": "refactor(root): render the Nuxt layers on the server",
+                "normalizedSubject": "render the Nuxt layers on the server",
+                "type": "changed",
+                "body": [
+                  "remove `ssr: false` from `air-ui-ds` and `air-ui-utils`"
+                ],
+                "affected": [],
+                "prNumber": null,
+                "url": "https://github.com/imaginario27/air-ui/commit/5db736654ead976220163a37ed14e86b9d4b74ff",
+                "prUrl": null
+              },
+              {
+                "sha": "ed26f809cdc10bd0dfcbe01c4b398d3667939ec8",
+                "shortSha": "ed26f80",
+                "date": "2026-12-14",
+                "subject": "chore(ds): move component `<style>` blocks to `defaults.css`",
+                "normalizedSubject": "move component `<style>` blocks to `defaults.css`",
+                "type": "maintenance",
+                "body": [
+                  "move the scrollbar styles of `OptionButtonSlider` and `ScrollArea` to `defaults.css`",
+                  "move the indeterminate animation of `ProgressBar` to `defaults.css`",
+                  "move the keyframes of `Marquee` to `defaults.css`"
+                ],
+                "affected": [
+                  "OptionButtonSlider",
+                  "ProgressBar",
+                  "ScrollArea",
+                  "Marquee"
+                ],
+                "prNumber": null,
+                "url": "https://github.com/imaginario27/air-ui/commit/ed26f809cdc10bd0dfcbe01c4b398d3667939ec8",
+                "prUrl": null
+              },
+              {
+                "sha": "a0bcce44a9b4f6cfe992f81e8d77ec1f15e2c84e",
+                "shortSha": "a0bcce4",
+                "date": "2026-12-14",
+                "subject": "chore(root): update dependencies and declare `shiki` in `air-ui-ds`",
+                "normalizedSubject": "update dependencies and declare `shiki` in `air-ui-ds`",
+                "type": "maintenance",
+                "body": [
+                  "bump `nuxt`, `vue`, `tailwindcss`, `@nuxt/content` and the rest of the dependencies",
+                  "bump dev tooling: `vitest`, `prettier`, `vue-tsc`, `commitlint`, `@changesets/cli`",
+                  "declare `shiki` as a dependency of `air-ui-ds` for `useShiki`",
+                  "refresh `package-lock.json`"
+                ],
+                "affected": [],
+                "prNumber": null,
+                "url": "https://github.com/imaginario27/air-ui/commit/a0bcce44a9b4f6cfe992f81e8d77ec1f15e2c84e",
+                "prUrl": null
+              }
+            ],
+            "groups": {
+              "added": 9,
+              "fixed": 9,
+              "changed": 4,
+              "maintenance": 7,
+              "breaking": 0
+            }
+          }
+        },
         {
           "packageName": "@imaginario27/air-ui-ds",
           "version": "1.37.0",
