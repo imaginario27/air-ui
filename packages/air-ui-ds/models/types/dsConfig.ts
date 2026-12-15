@@ -15,6 +15,8 @@ export interface DesignSystemConfig {
         signHereText: () => string
         clearSignatureText: () => string
         tagsPlaceholderText: () => string
+        numberIncrementText: () => string
+        numberDecrementText: () => string
         fileUpload: {
             dragDropText: () => string
             selectFilesText: () => string
