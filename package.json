@@ -12,6 +12,7 @@
         "utils": "npm run dev --workspace=@imaginario27/air-ui-utils",
         "changeset": "changeset",
         "wait-for-npm-version": "node scripts/wait-for-npm-version.mjs",
+        "verify-release": "node scripts/verify-release.mjs",
         "rebuild-release-history": "node scripts/rebuild-release-history.mjs",
         "version-packages": "changeset version",
         "release": "changeset publish",

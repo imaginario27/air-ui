@@ -40,6 +40,7 @@ permissions:
 jobs:
     release:
         runs-on: ubuntu-latest
+        timeout-minutes: 45
         env:
             HUSKY: "0"
             PKG_DIR: ${{ inputs.package == 'ds' && 'air-ui-ds' || 'air-ui-utils' }}
@@ -64,6 +65,19 @@ jobs:
                   npm run test:${{ inputs.package }} -- run
                   npm run check:pack -- ${{ inputs.package }}
 
+            # `resume` skips the bump, so the checked-out version must already be the
+            # one on npm. Otherwise (e.g. the bump push failed) we would wait for and
+            # release an old version.
+            - name: Check resume state
+              if: ${{ inputs.resume }}
+              run: |
+                  LOCAL=$(node -p "require('./packages/${PKG_DIR}/package.json').version")
+                  PUBLISHED=$(npm view "${PKG_NAME}" version)
+                  if [ "$LOCAL" != "$PUBLISHED" ]; then
+                      echo "::error::Branch has v${LOCAL} but npm latest is v${PUBLISHED}. Commit the bump to package.json first, then resume."
+                      exit 1
+                  fi
+
             - name: Bump version
               if: ${{ !inputs.resume }}
               run: npm version ${{ inputs.bump }} --workspace=${{ env.PKG_NAME }} --no-git-tag-version
@@ -82,7 +96,8 @@ jobs:
                   git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
                   git add -- package-lock.json packages/${PKG_DIR}/package.json
                   git commit -m "chore(${{ inputs.package }}): bump ${PKG_NAME} to v${VERSION}"
-                  git push
+                  # Someone may have pushed meanwhile: rebase once and retry.
+                  git push || { git pull --rebase origin "${GITHUB_REF_NAME}" && git push; }
 
             - name: Wait for the version on the registry
               run: npm run wait-for-npm-version -- ${{ env.PKG_NAME }}
@@ -101,5 +116,15 @@ jobs:
                       docs/data/releases/published-changes.json \
                       packages/${PKG_DIR}/package.json \
                       packages/${PKG_DIR}/CHANGELOG.md
-                  git commit -m "chore(${{ inputs.package }}): release ${PKG_NAME} v${VERSION}"
-                  git push
+                  # Idempotent: a re-run with nothing new to commit still reaches verification.
+                  if git diff --cached --quiet; then
+                      echo "Nothing to commit."
+                  else
+                      git commit -m "chore(${{ inputs.package }}): release ${PKG_NAME} v${VERSION}"
+                  fi
+                  git push || { git pull --rebase origin "${GITHUB_REF_NAME}" && git push; }
+
+            # The run only goes green if npm, the changelog, the release history and the
+            # pushed branch all agree on the new version.
+            - name: Verify release is published, committed and pushed
+              run: npm run verify-release -- ${{ env.PKG_NAME }} ${{ github.ref_name }}
