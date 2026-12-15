@@ -124,3 +124,22 @@ jobs:
             # pushed branch all agree on the new version.
             - name: Verify release is published, committed and pushed
               run: npm run verify-release -- ${{ env.PKG_NAME }} ${{ github.ref_name }}
+
+            # Release commits only exist on the branch we released from. Merge them back
+            # into develop so it never falls behind (version, changelog, release history).
+            # Idempotent: a re-run with nothing to merge is a no-op.
+            - name: Sync release commits back to develop
+              if: ${{ github.ref_name == 'main' }}
+              run: |
+                  VERSION=$(node -p "require('./packages/${PKG_DIR}/package.json').version")
+                  git config user.name "github-actions[bot]"
+                  git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+                  git fetch origin develop main
+                  git checkout -B develop origin/develop
+                  if ! git merge --no-ff origin/main -m "chore(${{ inputs.package }}): merge main into develop after release v${VERSION}"; then
+                      echo "::error::Merge conflict merging main into develop. The release is published and pushed to main; resolve the merge into develop by hand."
+                      exit 1
+                  fi
+                  git push origin develop
+                  git fetch origin develop
+                  git merge-base --is-ancestor origin/main origin/develop
