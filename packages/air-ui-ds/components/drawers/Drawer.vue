@@ -24,8 +24,9 @@
             :leave-active-class="transitionClasses.leaveActive"
             :leave-from-class="transitionClasses.leaveFrom"
             :leave-to-class="transitionClasses.leaveTo"
+            @after-leave="resetDrag"
         >
-            <aside
+            <div
                 v-if="isOpen"
                 ref="drawerRef"
                 role="dialog"
@@ -47,9 +48,22 @@
                     sizeClasses,
                     drawerClass,
                     borderClass,
+                    isSheetActive && 'rounded-t-2xl',
                 ]"
-                :style="drawerInlineStyle"
+                :style="[drawerInlineStyle, dragStyle]"
+                @transitionend.self="handleTransitionEnd"
             >
+                <!-- Sheet handle -->
+                <div
+                    v-if="isSheetActive"
+                    aria-hidden="true"
+                    data-sheet-handle
+                    :class="['flex', 'justify-center', '-mt-2', 'py-2', 'cursor-grab', 'touch-none', 'select-none']"
+                    @pointerdown="startDrag"
+                >
+                    <span :class="['h-1', 'w-10', 'rounded-full', 'bg-icon-neutral-subtler']" />
+                </div>
+
                 <!-- Header -->
                 <div v-if="hasHeader" :class="['flex', 'items-center', 'justify-between', 'gap-3', headerClass]">
                     <component :is="titleHeadingTag" :id="titleId" :class="['text-lg', 'font-semibold', titleClass]">
@@ -69,7 +83,7 @@
                 <div :class="['flex-1', 'overflow-y-auto', drawerContentClass]">
                     <slot />
                 </div>
-            </aside>
+            </div>
         </Transition>
     </Teleport>
 </template>
@@ -126,6 +140,10 @@ const props = defineProps({
         type: Boolean as PropType<boolean>,
         default: true,
     },
+    isSheet: {
+        type: Boolean as PropType<boolean>,
+        default: false,
+    },
     drawerClass: String as PropType<string>,
     drawerContentClass: String as PropType<string>,
     overlayClass: String as PropType<string>,
@@ -144,7 +162,15 @@ const modalStack = useModalStack()
 const { handleTabKey, getFocusableElements } = useFocusTrap(drawerRef, () => modalStack.isTop())
 const titleId = useId()
 
+// Sheet (bottom drawer that can be dragged down to close)
+const SHEET_CLOSE_THRESHOLD = 100
+const dragOffset = ref(0)
+const isDragging = ref(false)
+const isSnapping = ref(false)
+let dragStartY = 0
+
 // Computed
+const isSheetActive = computed(() => props.isSheet && props.direction === Direction.BOTTOM)
 const resolvedCloseAriaLabel = computed(() => props.closeAriaLabel ?? dsConfig.actions.closeText())
 
 // Emits
@@ -178,6 +204,14 @@ const drawerInlineStyle = computed(() => {
     }
 
     return { maxHeight: props.maxSize + 'px' }
+})
+
+const dragStyle = computed(() => {
+    if (isDragging.value) return { transform: `translateY(${dragOffset.value}px)`, transition: 'none' }
+    if (isSnapping.value) return { transform: 'translateY(0px)', transition: 'transform 200ms ease-out' }
+    if (dragOffset.value > 0) return { transform: `translateY(${dragOffset.value}px)` }
+
+    return {}
 })
 
 const transitionClasses = computed(() => {
@@ -262,6 +296,61 @@ const handleEscKey = (event: KeyboardEvent) => {
     }
 }
 
+// Sheet drag handlers
+const moveDrag = (event: PointerEvent) => {
+    dragOffset.value = Math.max(0, event.clientY - dragStartY)
+}
+
+const stopDragListeners = () => {
+    globalThis.removeEventListener('pointermove', moveDrag)
+    globalThis.removeEventListener('pointerup', endDrag)
+    globalThis.removeEventListener('pointercancel', endDrag)
+}
+
+const snapBack = () => {
+    if (dragOffset.value === 0) return
+
+    isSnapping.value = true
+    dragOffset.value = 0
+}
+
+const endDrag = () => {
+    stopDragListeners()
+    isDragging.value = false
+
+    if (dragOffset.value < SHEET_CLOSE_THRESHOLD) {
+        snapBack()
+        return
+    }
+
+    close()
+    // If the parent keeps the drawer open, return it to its place
+    nextTick(() => {
+        if (props.modelValue) snapBack()
+    })
+}
+
+const startDrag = (event: PointerEvent) => {
+    if (!isSheetActive.value) return
+
+    dragStartY = event.clientY
+    isDragging.value = true
+    isSnapping.value = false
+    globalThis.addEventListener('pointermove', moveDrag)
+    globalThis.addEventListener('pointerup', endDrag)
+    globalThis.addEventListener('pointercancel', endDrag)
+}
+
+const resetDrag = () => {
+    isDragging.value = false
+    isSnapping.value = false
+    dragOffset.value = 0
+}
+
+const handleTransitionEnd = () => {
+    isSnapping.value = false
+}
+
 // Event listeners
 const addEscListener = () => {
     modalStack.push()
@@ -301,6 +390,7 @@ watch(
 )
 
 onUnmounted(() => {
+    stopDragListeners()
     removeEscListener()
 })
 
