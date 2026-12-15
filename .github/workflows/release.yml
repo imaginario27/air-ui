@@ -53,6 +53,10 @@ jobs:
               with:
                   # Release from the branch the workflow was dispatched on.
                   fetch-depth: 0
+                  # The default GITHUB_TOKEN cannot push to the protected branches.
+                  # This admin-owned fine-grained PAT (Contents: write) can, and every
+                  # `git push` below reuses it from the checkout credentials.
+                  token: ${{ secrets.RELEASE_TOKEN }}
             - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
               with:
                   node-version: 22
