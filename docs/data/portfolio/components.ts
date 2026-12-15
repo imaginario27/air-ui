@@ -76,6 +76,11 @@ export const componentList: ComponentPortfolioItem[] = [
         imgUrl: `/images/thumbnails/components/carousel.png`,
     },
     {
+        title: 'Chip',
+        to: `/${DocsAppSlug.DOCS}/${DocsAppSlug.COMPONENTS}/chip`,
+        imgUrl: `/images/thumbnails/components/chip.png`,
+    },
+    {
         title: 'Collapsible',
         to: `/${DocsAppSlug.DOCS}/${DocsAppSlug.COMPONENTS}/collapsible`,
         imgUrl: `/images/thumbnails/components/collapsible.png`,
