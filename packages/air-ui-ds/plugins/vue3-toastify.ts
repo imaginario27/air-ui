@@ -1,7 +1,8 @@
 import { createVNode, render } from 'vue'
 import Vue3Toastify, { toast as toastify } from 'vue3-toastify'
 import 'vue3-toastify/dist/index.css'
-import ToastContainer from '@/components/notifications/ToastContainer.vue'
+// Relative on purpose: when `docs` extends this layer, `@/` resolves to the docs root, not this package
+import ToastContainer from '../components/notifications/ToastContainer.vue'
 
 export default defineNuxtPlugin((nuxtApp) => {
     const config = useToastifyConfig()
