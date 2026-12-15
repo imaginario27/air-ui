@@ -189,6 +189,9 @@ const dsConfig = reactive<DesignSystemConfig>({
         allText: () => 'All',
         unreadText: () => 'Unread',
     },
+    toast: {
+        driver: ToastDriver.NATIVE,
+    },
     treeView: {
         responsiveSize: false,
         loadErrorText: () => 'Failed to load. Click to retry.',

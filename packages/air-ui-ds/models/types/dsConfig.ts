@@ -180,6 +180,10 @@ export interface DesignSystemConfig {
         allText: () => string
         unreadText: () => string
     }
+    toast: {
+        // `native` keeps vue3-toastify (default); `design-system` uses the built-in toast
+        driver: ToastDriver
+    }
     treeView: {
         responsiveSize: boolean
         loadErrorText: () => string

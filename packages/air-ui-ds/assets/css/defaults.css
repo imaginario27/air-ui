@@ -60,6 +60,96 @@ button:disabled {
     z-index: 99999 !important; 
 }
 
+/* Small screens: keep a gutter around the toasts instead of vue3-toastify's edge-to-edge, square layout */
+@media only screen and (max-width: 480px) {
+    .Toastify__toast-container {
+        box-sizing: border-box;
+        padding: 1rem;
+    }
+
+    .Toastify__toast {
+        border-radius: 0.5rem;
+        margin-bottom: 0.5rem;
+    }
+}
+
+.Toastify__toast-theme--light {
+    --toastify-toast-background: var(--color-background-neutral-subtler);
+    --toastify-color-progress-light: var(--color-background-neutral-bold);
+    background: var(--color-background-neutral-subtler) !important;
+    border: 1px solid var(--color-border-default) !important;
+    color: var(--color-text-default) !important;
+}
+
+.Toastify__toast-theme--light.Toastify__toast--success {
+    --toastify-toast-background: var(--color-background-success-subtler);
+    --toastify-color-progress-light: var(--color-background-success-bold);
+    --toastify-icon-color-success: var(--color-icon-success);
+    background: var(--color-background-success-subtler) !important;
+    border-color: var(--color-border-success) !important;
+    color: var(--color-text-success) !important;
+}
+
+.Toastify__toast-theme--light.Toastify__toast--error {
+    --toastify-toast-background: var(--color-background-danger-subtler);
+    --toastify-color-progress-light: var(--color-background-danger-bold);
+    --toastify-icon-color-error: var(--color-icon-danger);
+    background: var(--color-background-danger-subtler) !important;
+    border-color: var(--color-border-danger) !important;
+    color: var(--color-text-danger) !important;
+}
+
+.Toastify__toast-theme--light.Toastify__toast--warning {
+    --toastify-toast-background: var(--color-background-warning-subtler);
+    --toastify-color-progress-light: var(--color-background-warning-bold);
+    --toastify-icon-color-warning: var(--color-icon-warning-on-bg);
+    background: var(--color-background-warning-subtler) !important;
+    border-color: var(--color-border-warning) !important;
+    color: var(--color-text-warning-on-bg) !important;
+}
+
+.Toastify__toast-theme--light.Toastify__toast--info {
+    --toastify-toast-background: var(--color-background-info-subtler);
+    --toastify-color-progress-light: var(--color-background-info-bold);
+    --toastify-icon-color-info: var(--color-icon-info);
+    background: var(--color-background-info-subtler) !important;
+    border-color: var(--color-border-info) !important;
+    color: var(--color-text-info) !important;
+}
+
+/* Bold (`colored`) default type: solid dark surface instead of the light one */
+.Toastify__toast-theme--colored.Toastify__toast--default {
+    --toastify-toast-background: var(--color-background-neutral-filled-hover);
+    --toastify-color-progress-colored: var(--color-text-neutral-on-filled);
+    background: var(--color-background-neutral-filled-hover) !important;
+    border: 1px solid var(--color-background-neutral-filled-hover) !important;
+    color: var(--color-text-neutral-on-filled) !important;
+}
+
+.Toastify__toast-theme--colored.Toastify__toast--default .Toastify__close-button--colored {
+    color: inherit !important;
+    opacity: 0.7;
+}
+
+.Toastify__toast-theme--light .Toastify__close-button--light {
+    color: inherit !important;
+    opacity: 0.7;
+}
+
+/* Dark toast: fixed softened dark surface, independent of the app's light/dark mode */
+.Toastify__toast-theme--dark {
+    --toastify-color-dark: var(--wild-blue-yonder-950);
+    --toastify-toast-background: var(--wild-blue-yonder-950);
+    background: var(--wild-blue-yonder-950) !important;
+    border: 1px solid var(--wild-blue-yonder-900) !important;
+    color: var(--wild-blue-yonder-50) !important;
+}
+
+.Toastify__toast-theme--dark .Toastify__close-button--dark {
+    color: inherit !important;
+    opacity: 0.7;
+}
+
 /* OptionButtonSlider: hide the native scrollbar */
 .no-scrollbar::-webkit-scrollbar {
     display: none;
