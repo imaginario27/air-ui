@@ -1,0 +1,130 @@
+name: Release
+
+# Manual release: replaces `npm run publish:<pkg>:<bump>` run from a laptop.
+# Publishes with npm provenance (Sigstore attestation) via Trusted Publishing
+# (OIDC), so no long-lived NPM_TOKEN is stored in the repo.
+#
+# One-time setup, per package on npmjs.com:
+#   Settings -> Trusted Publisher -> GitHub Actions
+#   Repository: imaginario27/air-ui, Workflow: release.yml
+
+on:
+    workflow_dispatch:
+        inputs:
+            package:
+                description: Package to release
+                type: choice
+                options: [ds, utils]
+                required: true
+            bump:
+                description: Version bump
+                type: choice
+                options: [patch, minor, major]
+                required: true
+            resume:
+                description: >-
+                    Resume a release whose version is already published and committed
+                    (e.g. after a wait timeout). Skips preflight, bump and publish.
+                type: boolean
+                default: false
+
+# One release at a time; never cancel one that is mid-publish.
+concurrency:
+    group: release
+    cancel-in-progress: false
+
+permissions:
+    contents: write # push the release commit (changelog, history, version)
+    id-token: write # OIDC token for npm Trusted Publishing + provenance
+
+jobs:
+    release:
+        runs-on: ubuntu-latest
+        timeout-minutes: 45
+        env:
+            HUSKY: "0"
+            PKG_DIR: ${{ inputs.package == 'ds' && 'air-ui-ds' || 'air-ui-utils' }}
+            PKG_NAME: ${{ inputs.package == 'ds' && '@imaginario27/air-ui-ds' || '@imaginario27/air-ui-utils' }}
+        steps:
+            - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+              with:
+                  # Release from the branch the workflow was dispatched on.
+                  fetch-depth: 0
+            - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+              with:
+                  node-version: 22
+                  cache: npm
+            # Trusted Publishing needs npm >= 11.5.1 (Node 22 ships npm 10).
+            - run: npm install -g npm@^11.5.1
+            - run: npm ci
+
+            - name: Preflight
+              if: ${{ !inputs.resume }}
+              run: |
+                  npm run typecheck:${{ inputs.package }}
+                  npm run test:${{ inputs.package }} -- run
+                  npm run check:pack -- ${{ inputs.package }}
+
+            # `resume` skips the bump, so the checked-out version must already be the
+            # one on npm. Otherwise (e.g. the bump push failed) we would wait for and
+            # release an old version.
+            - name: Check resume state
+              if: ${{ inputs.resume }}
+              run: |
+                  LOCAL=$(node -p "require('./packages/${PKG_DIR}/package.json').version")
+                  PUBLISHED=$(npm view "${PKG_NAME}" version)
+                  if [ "$LOCAL" != "$PUBLISHED" ]; then
+                      echo "::error::Branch has v${LOCAL} but npm latest is v${PUBLISHED}. Commit the bump to package.json first, then resume."
+                      exit 1
+                  fi
+
+            - name: Bump version
+              if: ${{ !inputs.resume }}
+              run: npm version ${{ inputs.bump }} --workspace=${{ env.PKG_NAME }} --no-git-tag-version
+
+            - name: Publish with provenance
+              if: ${{ !inputs.resume }}
+              run: npm publish --workspace=${{ env.PKG_NAME }} --access public --provenance
+
+            # Commit the bump right after publishing so the repo is never behind npm,
+            # even if the registry wait below times out (then re-run with `resume`).
+            - name: Commit and push version bump
+              if: ${{ !inputs.resume }}
+              run: |
+                  VERSION=$(node -p "require('./packages/${PKG_DIR}/package.json').version")
+                  git config user.name "github-actions[bot]"
+                  git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+                  git add -- package-lock.json packages/${PKG_DIR}/package.json
+                  git commit -m "chore(${{ inputs.package }}): bump ${PKG_NAME} to v${VERSION}"
+                  # Someone may have pushed meanwhile: rebase once and retry.
+                  git push || { git pull --rebase origin "${GITHUB_REF_NAME}" && git push; }
+
+            - name: Wait for the version on the registry
+              run: npm run wait-for-npm-version -- ${{ env.PKG_NAME }}
+
+            - name: Rebuild changelog and release history
+              run: npm run rebuild-release-history -- ${{ env.PKG_NAME }}
+
+            # Non-interactive equivalent of scripts/finalize-release.mjs.
+            - name: Commit and push release files
+              run: |
+                  VERSION=$(node -p "require('./packages/${PKG_DIR}/package.json').version")
+                  git config user.name "github-actions[bot]"
+                  git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+                  git add -- package-lock.json \
+                      docs/data/releases/release-history.json \
+                      docs/data/releases/published-changes.json \
+                      packages/${PKG_DIR}/package.json \
+                      packages/${PKG_DIR}/CHANGELOG.md
+                  # Idempotent: a re-run with nothing new to commit still reaches verification.
+                  if git diff --cached --quiet; then
+                      echo "Nothing to commit."
+                  else
+                      git commit -m "chore(${{ inputs.package }}): release ${PKG_NAME} v${VERSION}"
+                  fi
+                  git push || { git pull --rebase origin "${GITHUB_REF_NAME}" && git push; }
+
+            # The run only goes green if npm, the changelog, the release history and the
+            # pushed branch all agree on the new version.
+            - name: Verify release is published, committed and pushed
+              run: npm run verify-release -- ${{ env.PKG_NAME }} ${{ github.ref_name }}

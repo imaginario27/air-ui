@@ -15,6 +15,8 @@ export interface DesignSystemConfig {
         signHereText: () => string
         clearSignatureText: () => string
         tagsPlaceholderText: () => string
+        numberIncrementText: () => string
+        numberDecrementText: () => string
         fileUpload: {
             dragDropText: () => string
             selectFilesText: () => string
@@ -179,6 +181,10 @@ export interface DesignSystemConfig {
         markAllAsReadText: () => string
         allText: () => string
         unreadText: () => string
+    }
+    toast: {
+        // `native` keeps vue3-toastify (default); `design-system` uses the built-in toast
+        driver: ToastDriver
     }
     treeView: {
         responsiveSize: boolean

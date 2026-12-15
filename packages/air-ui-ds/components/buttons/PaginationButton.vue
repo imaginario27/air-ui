@@ -12,6 +12,7 @@
             'text-text-default',
             'font-semibold',
             'transition-colors duration-200 ease-out',
+            'outline-none focus-visible:ring-2 focus-visible:ring-border-primary-brand-default focus-visible:ring-inset',
             'hover:bg-background-neutral-hover',
             props.disabled ? 'opacity-50 hover:cursor-not-allowed hover:bg-transparent' : 'hover:cursor-pointer',
         ]"

@@ -32,14 +32,14 @@ describe('Drawer.vue', () => {
     it('renders drawer when modelValue is true', () => {
         const wrapper = factory()
 
-        expect(wrapper.find('aside').exists()).toBe(true)
+        expect(wrapper.find('[role="dialog"]').exists()).toBe(true)
         expect(wrapper.find('[data-test="content"]').exists()).toBe(true)
     })
 
     it('does not render drawer when modelValue is false', () => {
         const wrapper = factory({ modelValue: false })
 
-        expect(wrapper.find('aside').exists()).toBe(false)
+        expect(wrapper.find('[role="dialog"]').exists()).toBe(false)
     })
 
     it('renders overlay when open and hasOverlay is true', () => {
@@ -119,7 +119,7 @@ describe('Drawer.vue', () => {
     it('applies correct position classes for RIGHT direction', () => {
         const wrapper = factory({ direction: Direction.RIGHT })
 
-        const classes = wrapper.find('aside').classes()
+        const classes = wrapper.find('[role="dialog"]').classes()
 
         expect(classes).toContain('right-0')
         expect(classes).toContain('top-0')
@@ -129,13 +129,13 @@ describe('Drawer.vue', () => {
     it('applies correct position classes for LEFT direction', () => {
         const wrapper = factory({ direction: Direction.LEFT })
 
-        expect(wrapper.find('aside').classes()).toContain('left-0')
+        expect(wrapper.find('[role="dialog"]').classes()).toContain('left-0')
     })
 
     it('applies correct position classes for TOP direction', () => {
         const wrapper = factory({ direction: Direction.TOP })
 
-        const classes = wrapper.find('aside').classes()
+        const classes = wrapper.find('[role="dialog"]').classes()
 
         expect(classes).toContain('top-0')
         expect(classes).toContain('w-full')
@@ -147,7 +147,7 @@ describe('Drawer.vue', () => {
             maxSize: 500,
         })
 
-        const aside = wrapper.find('aside').element as HTMLElement
+        const aside = wrapper.find('[role="dialog"]').element as HTMLElement
 
         expect(aside.style.maxWidth).toBe('500px')
     })
@@ -158,16 +158,16 @@ describe('Drawer.vue', () => {
             maxSize: 400,
         })
 
-        const aside = wrapper.find('aside').element as HTMLElement
+        const aside = wrapper.find('[role="dialog"]').element as HTMLElement
 
         expect(aside.style.maxHeight).toBe('400px')
     })
 
     it('applies correct border class per direction', () => {
-        expect(factory({ direction: Direction.RIGHT }).find('aside').classes()).toContain('border-l')
-        expect(factory({ direction: Direction.LEFT }).find('aside').classes()).toContain('border-r')
-        expect(factory({ direction: Direction.TOP }).find('aside').classes()).toContain('border-b')
-        expect(factory({ direction: Direction.BOTTOM }).find('aside').classes()).toContain('border-t')
+        expect(factory({ direction: Direction.RIGHT }).find('[role="dialog"]').classes()).toContain('border-l')
+        expect(factory({ direction: Direction.LEFT }).find('[role="dialog"]').classes()).toContain('border-r')
+        expect(factory({ direction: Direction.TOP }).find('[role="dialog"]').classes()).toContain('border-b')
+        expect(factory({ direction: Direction.BOTTOM }).find('[role="dialog"]').classes()).toContain('border-t')
     })
 
     it('does not apply border classes when hasBorder is false', () => {
@@ -176,7 +176,7 @@ describe('Drawer.vue', () => {
             hasBorder: false,
         })
 
-        const classes = wrapper.find('aside').classes()
+        const classes = wrapper.find('[role="dialog"]').classes()
 
         expect(classes).not.toContain('border-l')
         expect(classes).not.toContain('border-r')
@@ -202,7 +202,7 @@ describe('Drawer.vue', () => {
             overlayClass: 'custom-overlay',
         })
 
-        expect(wrapper.find('aside').classes()).toContain('custom-drawer')
+        expect(wrapper.find('[role="dialog"]').classes()).toContain('custom-drawer')
         expect(wrapper.find('.bg-background-overlay').classes()).toContain('custom-overlay')
     })
 
@@ -244,5 +244,124 @@ describe('Drawer.vue', () => {
         wrapper.unmount()
 
         expect(removeSpy).toHaveBeenCalledWith('keydown', expect.any(Function))
+    })
+
+    it('exposes dialog semantics labelled by the title', () => {
+        const wrapper = factory({ title: 'Settings' })
+        const aside = wrapper.find('[role="dialog"]')
+        const title = wrapper.find('h2')
+
+        expect(aside.attributes('role')).toBe('dialog')
+        expect(aside.attributes('aria-modal')).toBe('true')
+        expect(title.attributes('id')).toBeTruthy()
+        expect(aside.attributes('aria-labelledby')).toBe(title.attributes('id'))
+    })
+
+    it('uses the title as aria-label when there is no header', () => {
+        const wrapper = factory({ title: 'Settings', hasHeader: false })
+        const aside = wrapper.find('[role="dialog"]')
+
+        expect(aside.attributes('aria-label')).toBe('Settings')
+        expect(aside.attributes('aria-labelledby')).toBeUndefined()
+    })
+
+    it('closes only the topmost drawer when Escape is pressed', async () => {
+        const first = factory()
+        const second = factory()
+
+        globalThis.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
+
+        expect(second.emitted('update:modelValue')).toEqual([[false]])
+        expect(first.emitted('update:modelValue')).toBeUndefined()
+
+        first.unmount()
+        second.unmount()
+    })
+
+    describe('isSheet', () => {
+        const handle = (wrapper: ReturnType<typeof factory>) => wrapper.find('[data-sheet-handle]')
+        const pointer = (type: string, clientY: number) => globalThis.dispatchEvent(new MouseEvent(type, { clientY }))
+
+        it('does not render a handle by default', () => {
+            expect(handle(factory({ direction: Direction.BOTTOM })).exists()).toBe(false)
+        })
+
+        it('renders a handle and rounded top corners for a bottom sheet', () => {
+            const wrapper = factory({ direction: Direction.BOTTOM, isSheet: true })
+
+            expect(handle(wrapper).exists()).toBe(true)
+            expect(wrapper.find('[role="dialog"]').classes()).toContain('rounded-t-2xl')
+        })
+
+        it.each([[Direction.LEFT], [Direction.RIGHT], [Direction.TOP]])(
+            'is ignored when direction is %s',
+            (direction) => {
+                const wrapper = factory({ direction, isSheet: true })
+
+                expect(handle(wrapper).exists()).toBe(false)
+                expect(wrapper.find('[role="dialog"]').classes()).not.toContain('rounded-t-2xl')
+            },
+        )
+
+        it('follows the pointer while dragging down', async () => {
+            const wrapper = factory({ direction: Direction.BOTTOM, isSheet: true })
+
+            await handle(wrapper).trigger('pointerdown', { clientY: 100 })
+            pointer('pointermove', 140)
+            await nextTick()
+
+            const aside = wrapper.find('[role="dialog"]').element as HTMLElement
+            expect(aside.style.transform).toBe('translateY(40px)')
+
+            pointer('pointerup', 140)
+        })
+
+        it('does not move above its resting position', async () => {
+            const wrapper = factory({ direction: Direction.BOTTOM, isSheet: true })
+
+            await handle(wrapper).trigger('pointerdown', { clientY: 100 })
+            pointer('pointermove', 60)
+            await nextTick()
+
+            expect((wrapper.find('[role="dialog"]').element as HTMLElement).style.transform).toBe('translateY(0px)')
+
+            pointer('pointerup', 60)
+        })
+
+        it('closes when dragged past the threshold', async () => {
+            const wrapper = factory({ direction: Direction.BOTTOM, isSheet: true })
+
+            await handle(wrapper).trigger('pointerdown', { clientY: 100 })
+            pointer('pointermove', 220)
+            pointer('pointerup', 220)
+            await nextTick()
+
+            expect(wrapper.emitted('update:modelValue')?.[0]).toEqual([false])
+        })
+
+        it('snaps back without closing when released before the threshold', async () => {
+            const wrapper = factory({ direction: Direction.BOTTOM, isSheet: true })
+
+            await handle(wrapper).trigger('pointerdown', { clientY: 100 })
+            pointer('pointermove', 150)
+            pointer('pointerup', 150)
+            await nextTick()
+
+            expect(wrapper.emitted('update:modelValue')).toBeFalsy()
+            expect((wrapper.find('[role="dialog"]').element as HTMLElement).style.transform).toBe('translateY(0px)')
+        })
+
+        it('stops listening to the pointer after release', async () => {
+            const wrapper = factory({ direction: Direction.BOTTOM, isSheet: true })
+
+            await handle(wrapper).trigger('pointerdown', { clientY: 100 })
+            pointer('pointerup', 100)
+            pointer('pointermove', 400)
+            await nextTick()
+
+            expect((wrapper.find('[role="dialog"]').element as HTMLElement).style.transform).not.toBe(
+                'translateY(300px)',
+            )
+        })
     })
 })

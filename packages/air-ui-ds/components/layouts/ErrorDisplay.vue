@@ -239,7 +239,7 @@ const resolvedErrorMapping = computed(() => {
 const pageTitleText = computed(() => resolvedErrorMapping.value.title)
 
 watchEffect(() => {
-    if (props.setPageTitle) {
+    if (import.meta.client && props.setPageTitle) {
         document.title = pageTitle(pageTitleText.value, appName as string)
     }
 })

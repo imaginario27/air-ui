@@ -1,8 +1,8 @@
 <template>
     <Teleport to="body">
         <Transition
-            enter-active-class="transition-opacity duration-300 motion-reduce:transition-none"
-            leave-active-class="transition-opacity duration-200 motion-reduce:transition-none"
+            enter-active-class="transition-opacity duration-300 motion-reduce:transition-none motion-reduce:transition-none"
+            leave-active-class="transition-opacity duration-200 motion-reduce:transition-none motion-reduce:transition-none"
             enter-from-class="opacity-0"
             leave-to-class="opacity-0"
         >

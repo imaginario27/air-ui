@@ -105,6 +105,11 @@ props: [
         "type": "boolean",
     },
     {
+        "name": "isSheet",
+        "default": "false",
+        "type": "boolean",
+    },
+    {
         "name": "drawerClass",
         "type": "string",
     },
@@ -300,6 +305,27 @@ Determines whether the drawer should have a border. If set to `false`, the drawe
 
 - **Type:** `boolean`
 - **Default:** `true`
+
+### isSheet
+Turns a drawer that opens from the bottom into a mobile-style sheet. It shows a drag handle at the top and rounds the top corners. The user can drag the handle down to close the sheet: releasing it after 100px or more closes it, and releasing it earlier returns it to its place. The `Escape` key, the close button and the overlay keep working as usual.
+
+The prop only has an effect when `direction` is `Direction.BOTTOM`.
+
+```vue
+<template>
+    <Drawer
+        v-model="showSheet"
+        :direction="Direction.BOTTOM"
+        :maxSize="480"
+        isSheet
+    >
+        ...
+    </Drawer>
+</template>
+```
+
+- **Type:** `boolean`
+- **Default:** `false`
 
 ### drawerClass
 Allows you to pass custom CSS classes to the drawer element for additional styling.

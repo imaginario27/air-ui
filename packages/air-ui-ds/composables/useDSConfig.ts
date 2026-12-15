@@ -24,6 +24,8 @@ const dsConfig = reactive<DesignSystemConfig>({
         signHereText: () => 'Sign here',
         clearSignatureText: () => 'Clear signature',
         tagsPlaceholderText: () => 'Enter values separated by commas',
+        numberIncrementText: () => 'Increase value',
+        numberDecrementText: () => 'Decrease value',
         fileUpload: {
             dragDropText: () => 'Drag and drop files here',
             selectFilesText: () => 'Select files',
@@ -188,6 +190,9 @@ const dsConfig = reactive<DesignSystemConfig>({
         markAllAsReadText: () => 'Mark all as read',
         allText: () => 'All',
         unreadText: () => 'Unread',
+    },
+    toast: {
+        driver: ToastDriver.NATIVE,
     },
     treeView: {
         responsiveSize: false,

@@ -177,3 +177,8 @@ props:
 ---
 ::
 
+## Content Security Policy
+
+To avoid a flash of the wrong theme, AirUI inlines a small `<script>` in the `<head>` (`scripts/theme-init.js`). It reads the saved `color-mode` from `localStorage` inside a `try/catch` and only adds the `dark` class to `<html>`.
+
+If your app uses a strict Content Security Policy that blocks inline scripts, allow this script with a nonce or a hash in `script-src`. Otherwise the browser will block it and the theme will be applied only after the page hydrates.

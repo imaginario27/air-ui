@@ -50,6 +50,7 @@ props:
     clearSelectionAriaLabel: "Clear selection"
     shouldTeleport: false
     teleportTo: "body"
+    virtualized: false
 items:
     size:
         - value: lg
@@ -221,6 +222,16 @@ props: [
         "name": "teleportTo",
         "default": "'body'",
         "type": "string",
+    },
+    {
+        "name": "virtualized",
+        "default": "false",
+        "type": "boolean",
+    },
+    {
+        "name": "virtualItemHeight",
+        "default": "null",
+        "type": "number | null",
     },
 ]
 ---
@@ -704,4 +715,37 @@ Sets the teleport target selector used when `shouldTeleport` is `true`.
 
 - **Type:** `string`
 - **Default:** `'body'`
+
+### virtualized
+Renders only the options near the scroll position instead of all of them. Use it when the list has thousands of options, where rendering every row makes the list slow to open and to filter. It is `false` by default.
+
+All the rows must have the same height. A row with `helpText` or other content taller than `virtualItemHeight` is cut to that height, and the section titles also take the row height. Arrow Up, Arrow Down, Home and End move through all the options, also the ones that are not rendered yet.
+
+```vue
+<template>
+    <DropdownSelect
+        virtualized
+        :options="countries"
+    />
+</template>
+```
+
+- **Type:** `boolean`
+- **Default:** `false`
+
+### virtualItemHeight
+Sets the height in pixels of every row when `virtualized` is `true`. When it is `null`, the height follows the size: `36` for `SelectSize.MD` and `44` for `SelectSize.LG` or when the responsive size is on. Set it when the rows are taller, for example with `helpText`.
+
+```vue
+<template>
+    <DropdownSelect
+        virtualized
+        :virtualItemHeight="48"
+        :options="countries"
+    />
+</template>
+```
+
+- **Type:** `number | null`
+- **Default:** `null`
 

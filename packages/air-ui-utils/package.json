@@ -6,8 +6,16 @@
     "homepage": "https://air-ui.netlify.app/",
     "repository": {
         "type": "git",
-        "url": "git+https://github.com/imaginario27/air-ui.git"
+        "url": "git+https://github.com/imaginario27/air-ui.git",
+        "directory": "packages/air-ui-utils"
     },
+    "files": [
+        "composables",
+        "models",
+        "utils",
+        "nuxt.config.ts",
+        "CHANGELOG.md"
+    ],
     "publishConfig": {
         "access": "public"
     },
@@ -20,18 +28,21 @@
         "test": "vitest",
         "typecheck": "vue-tsc --noEmit -p tsconfig.typecheck.json"
     },
-    "dependencies": {
-        "nuxt": "4.6.3",
-        "vue": "3.5.44",
-        "vue-router": "5.4.0"
+    "peerDependencies": {
+        "nuxt": "^4.0.0",
+        "vue": "^3.5.0",
+        "vue-router": "^4.5.0 || ^5.0.0"
     },
     "devDependencies": {
-        "@nuxt/test-utils": "4.3.3",
-        "@vitest/coverage-v8": "5.0.5",
+        "@nuxt/test-utils": "4.5.0",
+        "@vitest/coverage-v8": "5.1.2",
         "happy-dom": "21.0.4",
-        "prettier": "3.9.10",
+        "nuxt": "4.7.1",
+        "prettier": "3.10.3",
         "ts-node": "10.9.2",
         "typescript": "6.0.3",
-        "vitest": "5.0.5"
+        "vitest": "5.1.2",
+        "vue": "3.5.47",
+        "vue-router": "5.7.1"
     }
 }

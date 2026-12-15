@@ -8,7 +8,6 @@ const themeInitScript = readFileSync(resolve(__dirname, 'scripts/theme-init.js')
 export default defineNuxtConfig({
     compatibilityDate: '2024-11-01',
     devtools: { enabled: false },
-    ssr: false,
 
     extends: ['../air-ui-utils'],
 

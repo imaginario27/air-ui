@@ -2,9 +2,9 @@
     <Teleport to="body">
         <Transition
             appear
-            enter-active-class="transition-opacity duration-300 ease-out"
+            enter-active-class="transition-opacity duration-300 ease-out motion-reduce:transition-none"
             enter-from-class="opacity-0"
-            leave-active-class="transition-opacity duration-200 ease-in"
+            leave-active-class="transition-opacity duration-200 ease-in motion-reduce:transition-none"
             leave-to-class="opacity-0"
         >
             <div
@@ -35,9 +35,9 @@
                 >
                     <Transition
                         appear
-                        enter-active-class="transition-all duration-300 ease-out"
+                        enter-active-class="transition-all duration-300 ease-out motion-reduce:transition-none"
                         enter-from-class="opacity-0 scale-95"
-                        leave-active-class="transition-all duration-200 ease-in"
+                        leave-active-class="transition-all duration-200 ease-in motion-reduce:transition-none"
                         leave-to-class="opacity-0 scale-95"
                     >
                         <div
@@ -146,6 +146,7 @@ const emit = defineEmits(['update:modelValue', 'close'])
 // Composables
 const dsConfig = useDSConfig()
 const modalStack = useModalStack()
+const { handleTabKey, getFocusableElements } = useFocusTrap(dialogRef, () => modalStack.isTop())
 const glowSettings = useGlowSettings('modal', props)
 const { glowClass } = useGlow(glowSettings.colorMode, {
     trigger: glowSettings.trigger,
@@ -178,41 +179,17 @@ const handleEscKey = (event: KeyboardEvent) => {
     }
 }
 
-const handleFocusTrap = (event: KeyboardEvent) => {
-    if (event.key !== 'Tab' || !dialogRef.value || !modalStack.isTop()) return
-
-    const focusableElements = dialogRef.value.querySelectorAll<HTMLElement>(
-        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
-    )
-    if (focusableElements.length === 0) return
-
-    const first = focusableElements[0]!
-    const last = focusableElements[focusableElements.length - 1]!
-
-    if (event.shiftKey) {
-        if (document.activeElement === first) {
-            event.preventDefault()
-            last.focus()
-        }
-    } else {
-        if (document.activeElement === last) {
-            event.preventDefault()
-            first.focus()
-        }
-    }
-}
-
 // Event listeners
 const addEscListener = () => {
     modalStack.push()
     globalThis.addEventListener('keydown', handleEscKey)
-    globalThis.addEventListener('keydown', handleFocusTrap)
+    globalThis.addEventListener('keydown', handleTabKey)
 }
 
 const removeEscListener = () => {
     modalStack.remove()
     globalThis.removeEventListener('keydown', handleEscKey)
-    globalThis.removeEventListener('keydown', handleFocusTrap)
+    globalThis.removeEventListener('keydown', handleTabKey)
 }
 
 const lockScroll = () => {
@@ -256,9 +233,7 @@ watch(
             addEscListener()
             lockScroll()
             nextTick(() => {
-                const firstFocusable = contentRef.value?.querySelector<HTMLElement>(
-                    'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
-                )
+                const firstFocusable = getFocusableElements(contentRef.value)[0]
                 if (firstFocusable) {
                     firstFocusable.focus()
                 } else {

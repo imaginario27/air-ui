@@ -17,9 +17,9 @@
             <teleport :to="teleportTo">
                 <Transition
                     appear
-                    enter-active-class="transition-opacity duration-200 ease-out"
+                    enter-active-class="transition-opacity duration-200 ease-out motion-reduce:transition-none"
                     enter-from-class="opacity-0"
-                    leave-active-class="transition-opacity duration-150 ease-in"
+                    leave-active-class="transition-opacity duration-150 ease-in motion-reduce:transition-none"
                     leave-to-class="opacity-0"
                 >
                     <div
@@ -115,9 +115,9 @@
         <template v-else>
             <Transition
                 appear
-                enter-active-class="transition-all duration-200 ease-out"
+                enter-active-class="transition-all duration-200 ease-out motion-reduce:transition-none"
                 enter-from-class="opacity-0 scale-95"
-                leave-active-class="transition-all duration-150 ease-in"
+                leave-active-class="transition-all duration-150 ease-in motion-reduce:transition-none"
                 leave-to-class="opacity-0 scale-95"
             >
                 <div
@@ -484,7 +484,9 @@ const handleKeydown = (event: KeyboardEvent) => {
 
     if (event.key === 'Escape') {
         const activeElement = document.activeElement
-        const hadFocus = !!activeElement && (dropdown.value?.contains(activeElement) || activatorWrapper.value?.contains(activeElement))
+        const hadFocus =
+            !!activeElement &&
+            (dropdown.value?.contains(activeElement) || activatorWrapper.value?.contains(activeElement))
 
         close()
 

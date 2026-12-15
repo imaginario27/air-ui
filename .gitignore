@@ -30,3 +30,6 @@ logs
 # Others
 copilot/*
 
+
+# Test coverage
+**/tests/.coverage/

@@ -138,7 +138,7 @@ describe('QRCode', () => {
 
         const qr = wrapper.findComponent(QrcodeVue)
         expect(qr.props('imageSettings')).toEqual({
-            src: 'https://github.com/scopewu.png',
+            src: 'https://air-ui.netlify.app/images/favicon/android-chrome-192x192.png',
             width: 30,
             height: 30,
             excavate: true,

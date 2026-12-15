@@ -21,7 +21,7 @@
                           'aria-hidden': 'true',
                       }
             "
-            class="inline-flex"
+            class="inline-flex rounded outline-none focus-visible:ring-2 focus-visible:ring-border-primary-brand-default"
             @click="isInteractive && handleClick(index)"
             @mouseenter="isInteractive && onMouseEnter(index)"
         >

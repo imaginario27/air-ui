@@ -77,6 +77,9 @@ export const formatLocalizedDate = (dateString: string, locale: string = 'en'): 
 
         // Construct UTC date from parts
         date = new Date(Date.UTC(year, month - 1, day))
+
+        // Date.UTC rolls out-of-range parts over (month 13, day 45, Feb 30), so reject them
+        if (date.getUTCMonth() !== month - 1 || date.getUTCDate() !== day) return ''
     } else {
         // Try standard ISO string parsing
         date = new Date(dateString)

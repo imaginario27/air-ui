@@ -1188,9 +1188,12 @@ const generateCode = async () => {
         })
 
         // Wrap all lines in a <script setup> block
+        // `<\/script>` must stay escaped: a literal closing tag would end this SFC script block
+        /* eslint-disable no-useless-escape */
         scriptBlock = `<script setup lang="ts">
 ${scriptLines.join('\n')}
 <\/script>`
+        /* eslint-enable no-useless-escape */
     }
 
     // 2. Generate <template> block

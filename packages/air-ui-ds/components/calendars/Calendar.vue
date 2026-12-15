@@ -169,9 +169,9 @@
                         </button>
 
                         <Transition
-                            enter-active-class="transition duration-150 ease-out"
+                            enter-active-class="transition duration-150 ease-out motion-reduce:transition-none"
                             enter-from-class="opacity-0"
-                            leave-active-class="transition duration-100 ease-in"
+                            leave-active-class="transition duration-100 ease-in motion-reduce:transition-none"
                             leave-to-class="opacity-0"
                         >
                             <div

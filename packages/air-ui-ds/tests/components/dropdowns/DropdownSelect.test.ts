@@ -435,3 +435,85 @@ describe('DropdownSelect.vue size', () => {
         expect(factory({ responsiveSize: true }).find('.stubbed-item').attributes('responsivesize')).toBe('true')
     })
 })
+
+describe('DropdownSelect.vue virtualized', () => {
+    const manyOptions = Array.from({ length: 5000 }, (_, index) => ({ text: `Option ${index}`, value: `v-${index}` }))
+
+    const scrollTo = async (wrapper: ReturnType<typeof factory>, top: number) => {
+        const scroller = wrapper.find('[role="listbox"]').element.parentElement as HTMLElement
+        scroller.scrollTop = top
+        await wrapper.find('[role="listbox"]').element.parentElement!.dispatchEvent(new Event('scroll'))
+        await nextTick()
+    }
+
+    it('renders every option by default', () => {
+        const wrapper = factory({ options: manyOptions.slice(0, 200) })
+
+        expect(wrapper.findAll('.stubbed-item')).toHaveLength(200)
+        expect(wrapper.find('[role="listbox"]').attributes('style')).toBeUndefined()
+    })
+
+    it('renders only a window of the options when virtualized', () => {
+        const wrapper = factory({ options: manyOptions, virtualized: true })
+        const rendered = wrapper.findAll('.stubbed-item')
+
+        expect(rendered.length).toBeGreaterThan(0)
+        expect(rendered.length).toBeLessThan(30)
+        expect(rendered[0]!.text()).toBe('Option 0')
+        expect(wrapper.find('[role="listbox"]').attributes('style')).toContain(`height: ${5000 * 36}px`)
+    })
+
+    it('uses the LG row height and lets virtualItemHeight override it', () => {
+        const lg = factory({ options: manyOptions, virtualized: true, size: SelectSize.LG })
+        expect(lg.find('[role="listbox"]').attributes('style')).toContain(`height: ${5000 * 44}px`)
+
+        const custom = factory({ options: manyOptions, virtualized: true, virtualItemHeight: 60 })
+        expect(custom.find('[role="listbox"]').attributes('style')).toContain(`height: ${5000 * 60}px`)
+        expect(custom.find('.stubbed-item').attributes('style')).toContain('height: 60px')
+    })
+
+    it('renders the rows of the scrolled position and keeps absolute indexes in aria', async () => {
+        const wrapper = factory({ options: manyOptions, virtualized: true })
+
+        await scrollTo(wrapper, 36 * 2000)
+
+        const rendered = wrapper.findAll('.stubbed-item')
+        expect(rendered.map((row) => row.text())).toContain('Option 2000')
+        expect(rendered.map((row) => row.text())).not.toContain('Option 0')
+
+        const row = rendered.find((item) => item.text() === 'Option 2000')!
+        expect(row.attributes('aria-posinset')).toBe('2001')
+        expect(row.attributes('aria-setsize')).toBe('5000')
+    })
+
+    it('emits the value of a row rendered after scrolling', async () => {
+        const wrapper = factory({ options: manyOptions, virtualized: true })
+
+        await scrollTo(wrapper, 36 * 3000)
+        await wrapper
+            .findAll('.stubbed-item')
+            .find((item) => item.text() === 'Option 3000')!
+            .trigger('click')
+
+        expect(wrapper.emitted('update:modelValue')?.[0]).toEqual(['v-3000'])
+    })
+
+    it('filters the whole list and goes back to the top', async () => {
+        const wrapper = factory({ options: manyOptions, virtualized: true, filterable: true })
+
+        await scrollTo(wrapper, 36 * 2000)
+        await wrapper.find('input[type="text"]').setValue('Option 4999')
+
+        expect(wrapper.findAll('.stubbed-item').map((row) => row.text())).toEqual(['Option 4999'])
+    })
+
+    it('moves the focus with the arrow keys across rows that are not rendered yet', async () => {
+        const wrapper = factory({ options: manyOptions, virtualized: true })
+        const firstRow = wrapper.find('.stubbed-item')
+
+        await firstRow.trigger('keydown', { key: 'End' })
+        await nextTick()
+
+        expect(wrapper.findAll('.stubbed-item').map((row) => row.text())).toContain('Option 4999')
+    })
+})

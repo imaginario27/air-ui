@@ -76,6 +76,11 @@ export const componentList: ComponentPortfolioItem[] = [
         imgUrl: `/images/thumbnails/components/carousel.png`,
     },
     {
+        title: 'Chip',
+        to: `/${DocsAppSlug.DOCS}/${DocsAppSlug.COMPONENTS}/chip`,
+        imgUrl: `/images/thumbnails/components/chip.png`,
+    },
+    {
         title: 'Collapsible',
         to: `/${DocsAppSlug.DOCS}/${DocsAppSlug.COMPONENTS}/collapsible`,
         imgUrl: `/images/thumbnails/components/collapsible.png`,
@@ -164,6 +169,11 @@ export const componentList: ComponentPortfolioItem[] = [
         title: 'Rating',
         to: `/${DocsAppSlug.DOCS}/${DocsAppSlug.COMPONENTS}/rating`,
         imgUrl: `/images/thumbnails/components/rating.png`,
+    },
+    {
+        title: 'Timeline',
+        to: `/${DocsAppSlug.DOCS}/${DocsAppSlug.COMPONENTS}/timeline`,
+        imgUrl: `/images/thumbnails/components/timeline.png`,
     },
     {
         title: 'TimePicker',
@@ -276,6 +286,11 @@ export const componentList: ComponentPortfolioItem[] = [
         title: 'InputField',
         to: `/${DocsAppSlug.DOCS}/${DocsAppSlug.COMPONENTS}/input-field`,
         imgUrl: `/images/thumbnails/components/input-field.png`,
+    },
+    {
+        title: 'NumberField',
+        to: `/${DocsAppSlug.DOCS}/${DocsAppSlug.COMPONENTS}/number-field`,
+        imgUrl: `/images/thumbnails/components/number-field.png`,
     },
     {
         title: 'OptionButtonsGroupField',
@@ -427,6 +442,16 @@ export const componentList: ComponentPortfolioItem[] = [
         title: 'Popover',
         to: `/${DocsAppSlug.DOCS}/${DocsAppSlug.COMPONENTS}/popover`,
         imgUrl: `/images/thumbnails/components/popover.png`,
+    },
+    {
+        title: 'Toast',
+        to: `/${DocsAppSlug.DOCS}/${DocsAppSlug.COMPONENTS}/toast`,
+        imgUrl: `/images/thumbnails/components/toast.png`,
+    },
+    {
+        title: 'Tooltip',
+        to: `/${DocsAppSlug.DOCS}/${DocsAppSlug.COMPONENTS}/tooltip`,
+        imgUrl: `/images/thumbnails/components/tooltip.png`,
     },
 
     // LOADING

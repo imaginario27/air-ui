@@ -4,7 +4,7 @@ AirUI exposes a small set of behaviors as shared, reactive configuration instead
 
 There are two config composables, one per package:
 
-- `useDSConfig` (from `@imaginario27/air-ui-ds`): the text, the glow, the spinner and the mobile sizes used by the components.
+- `useDSConfig` (from `@imaginario27/air-ui-ds`): the text, the glow, the spinner, the toast driver and the mobile sizes used by the components.
 - `useUtilsConfig` (from `@imaginario27/air-ui-utils`): the messages and texts used by the validators and helpers in `air-ui-utils`.
 
 <br/>
@@ -57,6 +57,8 @@ export default defineNuxtPlugin(() => {
         signHereText: () => 'Sign here',
         clearSignatureText: () => 'Clear signature',
         tagsPlaceholderText: () => 'Enter values separated by commas',
+        numberIncrementText: () => 'Increase value',
+        numberDecrementText: () => 'Decrease value',
     })
 
     Object.assign(dsConfig.forms.fileUpload, {
@@ -326,6 +328,9 @@ export default defineNuxtPlugin(() => {
     dsConfig.spinner.variant = SpinnerVariant.RING
     dsConfig.spinner.useOpacity = true
 
+    /* Toast driver: ToastDriver.NATIVE (vue3-toastify) or ToastDriver.DESIGN_SYSTEM (built into AirUI) */
+    dsConfig.toast.driver = ToastDriver.NATIVE
+
     /* Global responsive resizing */
     dsConfig.buttons.responsiveSize = false
     dsConfig.forms.responsiveSize = false
@@ -431,6 +436,19 @@ A `variant` or `useOpacity` prop passed to a `Spinner` always wins over the conf
 |---|---|---|
 | `variant` | `SpinnerVariant` | `SpinnerVariant.RING` |
 | `useOpacity` | `boolean` | `true` |
+
+#### Toast options
+
+`toast.driver` chooses what shows the toasts you launch with `$toast` or `useToast()`. Your calls don't change, so you can switch the driver at any time and go back by changing one line.
+
+| Option | Type | Default |
+|---|---|---|
+| `driver` | `ToastDriver` | `ToastDriver.NATIVE` |
+
+- `ToastDriver.NATIVE` uses `vue3-toastify`. It is the default, so nothing changes in existing projects.
+- `ToastDriver.DESIGN_SYSTEM` uses the toast built into AirUI. It styles toasts with the design system tokens, announces them to assistive technologies, and mounts itself the first time it is used, so you don't add anything to your layouts.
+
+The default `autoClose`, `position` and `theme` are shared by both drivers and set with `useToastifyConfig()`. If you restyle toasts with `.Toastify__*` classes, those styles only apply to the `native` driver. See the [Toast](/docs/components/toast) page for every option and for accessibility details.
 
 #### Utils config options
 

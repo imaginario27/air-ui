@@ -121,11 +121,11 @@
                                 'to-transparent',
                             ]"
                         >
-                            <p :class="['text-sm text-white truncate', fileNameClass]">
+                            <p :class="['text-sm text-text-neutral-on-filled truncate', fileNameClass]">
                                 {{ file.name }}
                             </p>
 
-                            <p :class="['text-xs text-white/80', fileMetaClass]">
+                            <p :class="['text-xs text-text-neutral-on-filled/80', fileMetaClass]">
                                 {{ getFileLabel(file) }} · {{ formatFileSize(file.size) }}
                             </p>
 
@@ -664,18 +664,18 @@ const getUploadStatusClass = (file: File, isOnDarkOverlay: boolean) => {
     const status = getUploadStatus(file)
 
     if (status === 'uploading') {
-        return isOnDarkOverlay ? 'text-white/90' : 'text-text-info'
+        return isOnDarkOverlay ? 'text-text-neutral-on-filled/90' : 'text-text-info'
     }
 
     if (status === 'success') {
-        return isOnDarkOverlay ? 'text-white/90' : 'text-text-success'
+        return isOnDarkOverlay ? 'text-text-neutral-on-filled/90' : 'text-text-success'
     }
 
     if (status === 'error') {
-        return isOnDarkOverlay ? 'text-white' : 'text-text-error'
+        return isOnDarkOverlay ? 'text-text-neutral-on-filled' : 'text-text-error'
     }
 
-    return isOnDarkOverlay ? 'text-white/80' : 'text-text-neutral-subtle'
+    return isOnDarkOverlay ? 'text-text-neutral-on-filled/80' : 'text-text-neutral-subtle'
 }
 
 const canRetry = (file: File) => {

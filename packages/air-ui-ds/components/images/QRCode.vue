@@ -35,7 +35,7 @@
 <script setup lang="ts">
 // Imports
 import QrcodeVue from 'qrcode.vue'
-import type { Level, RenderAs, GradientType, ImageSettings } from 'qrcode.vue'
+import type { ImageSettings } from 'qrcode.vue'
 
 // Props
 const props = defineProps({
@@ -128,7 +128,7 @@ const computedImageSettings = computed(() => {
         return props.imageSettings
     } else {
         return {
-            src: 'https://github.com/scopewu.png',
+            src: 'https://air-ui.netlify.app/images/favicon/android-chrome-192x192.png',
             width: 30,
             height: 30,
             excavate: true,

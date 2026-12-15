@@ -73,6 +73,36 @@ props: [
 ::
 
 
+## Slots
+
+::slots-table
+---
+slots: [
+    {
+        name: "activator",
+        description: "Element that opens the popover, usually a button. Its first interactive element receives the ARIA state (`aria-haspopup`, `aria-expanded`, `aria-controls`).",
+    },
+    {
+        name: "content",
+        description: "Content of the popover panel. It exposes `onClose`, a function that closes the popover.",
+    },
+]
+---
+::
+
+```vue
+<template>
+    <Popover trigger="click">
+        <template #content="{ onClose }">
+            <ActionButton text="Close" @click="onClose" />
+        </template>
+        <template #activator>
+            <ActionButton text="Open" />
+        </template>
+    </Popover>
+</template>
+```
+
 ## Usage
 ### position
 
@@ -211,3 +241,22 @@ Can be used to override the popover's card class.
 
 - **Type:** `string | string[]`
 - **Default:** `'min-w-[300px]'`
+
+## Accessibility
+
+The popover panel uses `role="dialog"` and a unique `id`. The first interactive element of the `activator` slot gets `aria-haspopup="dialog"` and `aria-expanded`, plus `aria-controls` pointing to the panel while it is open, so use a focusable element such as a button as the activator.
+
+When `trigger` is `Trigger.HOVER`, the popover also opens when the activator receives keyboard focus and closes when focus leaves it, so it is reachable without a mouse.
+
+It is keyboard operable:
+
+::options-table
+---
+options: [
+    { value: "Escape", description: "Closes the popover and returns the focus to the activator." },
+    { value: "Enter / Space", description: "Toggles the popover when `trigger` is `Trigger.CLICK` and the activator is a button." },
+]
+---
+::
+
+`NotificationsPopover` is built on `Popover`, so it behaves the same way.

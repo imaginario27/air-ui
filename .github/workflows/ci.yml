@@ -7,6 +7,10 @@ on:
         # required status check without getting stuck on a stale SHA.
         types: [opened, ready_for_review, synchronize]
 
+# Least privilege: the jobs only need to read the repository.
+permissions:
+    contents: read
+
 concurrency:
     # Only the latest push on a given PR needs to finish; cancel older,
     # superseded runs so rapid pushes don't burn extra Actions minutes.
@@ -19,11 +23,54 @@ jobs:
         if: github.event.pull_request.draft == false
         runs-on: ubuntu-latest
         steps:
-            - uses: actions/checkout@v4
-            - uses: actions/setup-node@v4
+            - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+            - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
               with:
                   node-version: 22
                   cache: npm
             - run: npm ci
+            - run: npm run format:check
             # Typechecks + tests for all workspaces (docs, ds, utils).
             - run: npm run preflight
+            # Coverage report (printed in the job log) for the libraries.
+            - run: npm run coverage:ds
+            - run: npm run coverage:utils
+
+    # Blocking: ESLint has no errors (warnings don't fail the job).
+    lint:
+        if: github.event.pull_request.draft == false
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+            - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+              with:
+                  node-version: 22
+                  cache: npm
+            - run: npm ci
+            - run: npm run lint:all
+
+    # Informational on purpose: a new advisory in a transitive dependency must not
+    # block unrelated PRs. Known open findings: `@nuxt/content` -> `zod` (docs only,
+    # needs an upstream bump) and `tar` (`npm audit fix`). Dependabot covers updates.
+    audit:
+        if: github.event.pull_request.draft == false
+        runs-on: ubuntu-latest
+        continue-on-error: true
+        steps:
+            - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+            - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+              with:
+                  node-version: 22
+                  cache: npm
+            - run: npm ci
+            # Never fails the run: some advisories have no fix available yet. Findings
+            # show as a warning annotation and in the job summary instead.
+            - name: Audit production dependencies
+              run: |
+                  if npm audit --omit=dev --audit-level=high > audit.txt 2>&1; then
+                      echo "No high or critical advisories." >> "$GITHUB_STEP_SUMMARY"
+                  else
+                      echo "::warning title=npm audit::High or critical advisories found. Informational only, see the job summary."
+                      { echo '### npm audit (informational)'; echo '```'; cat audit.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+                  fi
+                  cat audit.txt

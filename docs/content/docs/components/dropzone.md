@@ -384,6 +384,14 @@ Sets accepted file types using MIME values and/or extensions.
 - **Type:** `string | string[]`
 - **Default:** `'*'`
 
+::content-alert
+---
+props:
+    title: "Validate on the server too"
+    description: "`accept`, `maxFileSize` and `maxFiles` are checked in the browser to give quick feedback, but they can be bypassed. Always validate the type, size and content of uploaded files on your server."
+---
+::
+
 ### maxFileSize
 
 Sets max file size in MB per file.

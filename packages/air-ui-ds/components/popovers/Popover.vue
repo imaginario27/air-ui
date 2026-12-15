@@ -1,15 +1,17 @@
 <template>
-    <div ref="popoverContainer" class="relative popover-container">
+    <div ref="popoverContainer" class="relative popover-container" @focusout="handleFocusOut">
         <Transition
             :enter-from-class="transitionEnterFromClass"
             :leave-to-class="transitionLeaveToClass"
-            enter-active-class="transition ease-out duration-200"
-            leave-active-class="transition ease-in duration-150"
+            enter-active-class="transition ease-out duration-200 motion-reduce:transition-none"
+            leave-active-class="transition ease-in duration-150 motion-reduce:transition-none"
             enter-to-class="opacity-100 translate-y-0"
             leave-from-class="opacity-100 translate-y-0"
         >
             <Card
                 v-if="isOpen"
+                :id="panelId"
+                role="dialog"
                 :class="[
                     'absolute',
                     'z-10',
@@ -31,6 +33,7 @@
             @click="handleClick"
             @mouseenter="handleMouseEnter"
             @mouseleave="handleMouseLeave"
+            @focusin="handleFocusIn"
         >
             <slot name="activator" :onClick="toggle" />
         </div>
@@ -81,7 +84,8 @@ const transitionLeaveToClass = computed(() => {
 })
 
 // Refs
-const popoverContainer = ref(null)
+const popoverContainer = ref<HTMLElement | null>(null)
+const panelId = `popover-${useId()}`
 
 // Composables
 const [isOpen, toggle] = useToggle(false)
@@ -91,7 +95,54 @@ onClickOutside(popoverContainer, () => {
     isOpen.value = false
 })
 
+// The activator is consumer content, so the ARIA state goes on its first interactive element
+const getTriggerElement = () =>
+    popoverContainer.value?.querySelector<HTMLElement>(
+        '.popover-activator :is(button, a[href], input, select, textarea, [tabindex]:not([tabindex="-1"]))',
+    ) ?? null
+
+const syncTriggerAria = () => {
+    const trigger = getTriggerElement()
+    if (!trigger) return
+
+    trigger.setAttribute('aria-haspopup', 'dialog')
+    trigger.setAttribute('aria-expanded', String(isOpen.value))
+
+    if (isOpen.value) {
+        trigger.setAttribute('aria-controls', panelId)
+    } else {
+        trigger.removeAttribute('aria-controls')
+    }
+}
+
+onMounted(syncTriggerAria)
+watch(isOpen, () => nextTick(syncTriggerAria))
+
+useEventListener(document, 'keydown', (event: KeyboardEvent) => {
+    if (event.key !== 'Escape' || !isOpen.value) return
+
+    isOpen.value = false
+    getTriggerElement()?.focus()
+})
+
 // Handlers
+const handleFocusIn = () => {
+    // Keyboard users have no hover, so focusing the activator opens it too
+    if (props.trigger === Trigger.HOVER) {
+        clearTimeout(hoverTimeout)
+        isOpen.value = true
+    }
+}
+
+const handleFocusOut = (event: FocusEvent) => {
+    if (props.trigger !== Trigger.HOVER) return
+
+    const next = event.relatedTarget as Node | null
+    if (next && popoverContainer.value?.contains(next)) return
+
+    isOpen.value = false
+}
+
 const handleClick = () => {
     if (props.trigger === Trigger.CLICK) {
         toggle()

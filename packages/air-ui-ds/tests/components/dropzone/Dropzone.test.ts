@@ -71,11 +71,10 @@ const factory = (props: Record<string, unknown> = {}) => {
 }
 
 describe('Dropzone.vue', () => {
+    // Spy on the static methods only: replacing the whole URL global breaks Nuxt, which calls `new URL()`
     beforeAll(() => {
-        vi.stubGlobal('URL', {
-            createObjectURL: vi.fn(() => 'blob:preview'),
-            revokeObjectURL: vi.fn(),
-        })
+        URL.createObjectURL = vi.fn(() => 'blob:preview')
+        URL.revokeObjectURL = vi.fn()
     })
 
     it('renders default title and description', () => {

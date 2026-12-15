@@ -2,7 +2,7 @@
 
 ## Project
 
-AirUI is a Vue 3 + Nuxt 4 + Tailwind CSS v4 design system published as two npm packages (`@imaginario27/air-ui-ds`, `@imaginario27/air-ui-utils`) with a Nuxt Content documentation site. It is a mature, actively-released library (DS at v1.13.1, utils at v1.2.3) using npm workspaces, Conventional Commits with scope validation (`ds` / `utils` / `docs` / `root`), Changesets, Vitest + `@vue/test-utils`, and ESLint via Nuxt. Vue 3.5.34, Nuxt 4.4.6, Tailwind 4.3.0, TypeScript 6.0.3.
+AirUI is a Vue 3 + Nuxt 4 + Tailwind CSS v4 design system published as two npm packages (`@imaginario27/air-ui-ds`, `@imaginario27/air-ui-utils`) with a Nuxt Content documentation site. It is a mature, actively-released library using npm workspaces, Conventional Commits with scope validation (`ds` / `utils` / `docs` / `root`), Changesets, Vitest + `@vue/test-utils`, and ESLint via Nuxt. Package and dependency versions (Vue, Nuxt, Tailwind, TypeScript) are not repeated here so they cannot go stale: read them from each workspace's `package.json` ([packages/air-ui-ds/package.json](packages/air-ui-ds/package.json), [packages/air-ui-utils/package.json](packages/air-ui-utils/package.json), [docs/package.json](docs/package.json)).
 
 Companion docs live in [guidelines/](guidelines/): [ARCHITECTURE.md](guidelines/ARCHITECTURE.md), [GUARDRAILS.md](guidelines/GUARDRAILS.md), [STYLE.md](guidelines/STYLE.md).
 
@@ -23,7 +23,8 @@ Run from repo root:
 - `npm run docs` / `npm run ds` / `npm run utils` — dev server per workspace
 - `npm run test:ds` / `npm run test:utils` / `npm run test:docs` — vitest
 - `npm run typecheck:ds` / `npm run typecheck:utils` / `npm run typecheck:all` — `vue-tsc --noEmit -p tsconfig.typecheck.json`
-- `npm run publish:ds:patch|minor|major` / `npm run publish:utils:*` — full release pipeline (typecheck → version → publish → rebuild changelog → finalize)
+- `npm run publish:ds:patch|minor|major` / `npm run publish:utils:*` — full release pipeline (typecheck → check:pack → version → publish → rebuild changelog → finalize)
+- `npm run check:pack` — `npm pack --dry-run` on both packages; fails if a file consumers need is missing from the tarball or a dev-only file leaks in (see GUARDRAILS #23)
 - `npm run changeset` / `npm run version-packages` / `npm run release`
 
 Commits: Conventional Commits enforced by commitlint + husky. Scope must be `ds`, `utils`, `docs`, or `root`. Example: `feat(ds): add ContextMenu`.
