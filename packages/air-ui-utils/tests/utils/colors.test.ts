@@ -1,12 +1,4 @@
-import {
-    formatColor,
-    hslaToRgba,
-    hsvaToRgba,
-    parseColor,
-    rgbaToHex,
-    rgbaToHsla,
-    rgbaToHsva,
-} from '../../utils/colors'
+import { formatColor, hslaToRgba, hsvaToRgba, parseColor, rgbaToHex, rgbaToHsla, rgbaToHsva } from '../../utils/colors'
 
 describe('parseColor', () => {
     it.each([
@@ -52,11 +44,26 @@ describe('rgbaToHex', () => {
 
 describe('conversions', () => {
     it.each([
-        [{ r: 255, g: 0, b: 0, a: 1 }, { h: 0, s: 100, v: 100, a: 1 }],
-        [{ r: 0, g: 255, b: 0, a: 1 }, { h: 120, s: 100, v: 100, a: 1 }],
-        [{ r: 0, g: 0, b: 255, a: 1 }, { h: 240, s: 100, v: 100, a: 1 }],
-        [{ r: 128, g: 128, b: 128, a: 1 }, { h: 0, s: 0, v: 50.2, a: 1 }],
-        [{ r: 0, g: 0, b: 0, a: 1 }, { h: 0, s: 0, v: 0, a: 1 }],
+        [
+            { r: 255, g: 0, b: 0, a: 1 },
+            { h: 0, s: 100, v: 100, a: 1 },
+        ],
+        [
+            { r: 0, g: 255, b: 0, a: 1 },
+            { h: 120, s: 100, v: 100, a: 1 },
+        ],
+        [
+            { r: 0, g: 0, b: 255, a: 1 },
+            { h: 240, s: 100, v: 100, a: 1 },
+        ],
+        [
+            { r: 128, g: 128, b: 128, a: 1 },
+            { h: 0, s: 0, v: 50.2, a: 1 },
+        ],
+        [
+            { r: 0, g: 0, b: 0, a: 1 },
+            { h: 0, s: 0, v: 0, a: 1 },
+        ],
     ])('converts %j to HSV', (rgba, hsva) => {
         expect(rgbaToHsva(rgba)).toEqual(hsva)
     })

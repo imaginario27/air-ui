@@ -6,7 +6,10 @@ const roundTo = (value: number, decimals: number) => {
     return Math.round(value * factor) / factor
 }
 
-const toHexPair = (value: number) => Math.round(clamp(value, 0, 255)).toString(16).padStart(2, '0')
+const toHexPair = (value: number) =>
+    Math.round(clamp(value, 0, 255))
+        .toString(16)
+        .padStart(2, '0')
 
 /**
  * Converts an RGB color into HSV. The hue of a gray is 0, since it has none.
@@ -76,7 +79,8 @@ export const rgbaToHsla = (color: RgbaColor): HslaColor => {
     const value = v / 100
     const saturation = s / 100
     const lightness = value * (1 - saturation / 2)
-    const hslSaturation = lightness === 0 || lightness === 1 ? 0 : (value - lightness) / Math.min(lightness, 1 - lightness)
+    const hslSaturation =
+        lightness === 0 || lightness === 1 ? 0 : (value - lightness) / Math.min(lightness, 1 - lightness)
 
     return { h, s: Math.round(hslSaturation * 100), l: Math.round(lightness * 100), a }
 }
@@ -95,7 +99,7 @@ export const hslaToRgba = ({ h, s, l, a }: HslaColor): RgbaColor => {
     const lightness = clamp(l, 0, 100) / 100
     const value = lightness + saturation * Math.min(lightness, 1 - lightness)
 
-    return hsvaToRgba({ h, s: value === 0 ? 0 : (2 * (1 - lightness / value)) * 100, v: value * 100, a })
+    return hsvaToRgba({ h, s: value === 0 ? 0 : 2 * (1 - lightness / value) * 100, v: value * 100, a })
 }
 
 /**
