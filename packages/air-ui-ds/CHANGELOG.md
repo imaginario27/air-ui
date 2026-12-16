@@ -5,6 +5,17 @@ All notable changes to this package are documented in this file.
 Historical releases were reconstructed from git history (GitHub repository) and npm publish dates.
 Future releases will include detailed entries generated with Changesets.
 
+## 1.39.0 - 2026-12-16
+
+Release type: minor.
+Commits found in range: 1.
+
+### Maintenance
+
+1. bump @imaginario27/air-ui-ds to v1.39.0 ([a472d87](https://github.com/imaginario27/air-ui/commit/a472d87a3f0939d8493700eb02969fd3b75b9393))
+
+- Package: @imaginario27/air-ui-ds.
+
 ## 1.38.0 - 2026-12-15
 
 Release type: minor.
