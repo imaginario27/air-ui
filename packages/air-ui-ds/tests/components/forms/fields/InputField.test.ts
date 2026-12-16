@@ -248,13 +248,154 @@ describe('InputField.vue', () => {
         expect(navLink.props('to')).toBe('/forgot')
     })
 
-    it('displays color swatch and value when type is "color"', () => {
-        const wrapper = factory({
-            type: 'color',
-            modelValue: '#ff0000',
+    describe('type color', () => {
+        const colorFactory = (props: Record<string, any> = {}) => factory({ type: 'color', ...props })
+        const textInput = (wrapper: ReturnType<typeof colorFactory>) => wrapper.findAll('input')[1]!
+        const resetButton = (wrapper: ReturnType<typeof colorFactory>) => wrapper.find('button')
+
+        beforeEach(() => {
+            vi.useFakeTimers()
         })
-        const span = wrapper.findAll('span').find((el) => el.text() === '#ff0000')
-        expect(span).toBeTruthy()
+
+        afterEach(() => {
+            vi.useRealTimers()
+        })
+
+        it('shows the color value in an editable text input', () => {
+            const wrapper = colorFactory({ modelValue: '#ff0000' })
+
+            expect(wrapper.find('input').attributes('type')).toBe('color')
+            expect((textInput(wrapper).element as HTMLInputElement).value).toBe('#ff0000')
+        })
+
+        it('keeps the same container padding with or without a color', () => {
+            const empty = colorFactory({ modelValue: '' }).find('div.border')
+            const filled = colorFactory({ modelValue: '#ff0000' }).find('div.border')
+
+            expect(empty.classes()).toContain('px-1.5')
+            expect(filled.classes()).toContain('px-1.5')
+        })
+
+        it('emits the color picked with the native input', async () => {
+            const wrapper = colorFactory({ modelValue: '#ff0000' })
+
+            await wrapper.find('input').setValue('#00ff00')
+
+            expect(wrapper.emitted('update:modelValue')![0]).toEqual(['#00ff00'])
+        })
+
+        it('waits before emitting a typed color', async () => {
+            const wrapper = colorFactory({ modelValue: '' })
+
+            await textInput(wrapper).setValue('#1d40aa')
+            expect(wrapper.emitted('update:modelValue')).toBeUndefined()
+
+            vi.advanceTimersByTime(600)
+            expect(wrapper.emitted('update:modelValue')![0]).toEqual(['#1d40aa'])
+        })
+
+        it('emits only the last value while the user keeps typing', async () => {
+            const wrapper = colorFactory({ modelValue: '' })
+
+            await textInput(wrapper).setValue('#fff')
+            vi.advanceTimersByTime(300)
+            await textInput(wrapper).setValue('#ffffff')
+            vi.advanceTimersByTime(600)
+
+            expect(wrapper.emitted('update:modelValue')).toEqual([['#ffffff']])
+        })
+
+        it.each([
+            ['#FFF', '#ffffff'],
+            ['1D40AA', '#1d40aa'],
+            ['#abc', '#aabbcc'],
+        ])('normalizes %s to %s', async (typed, expected) => {
+            const wrapper = colorFactory({ modelValue: '' })
+
+            await textInput(wrapper).setValue(typed)
+            vi.advanceTimersByTime(600)
+
+            expect(wrapper.emitted('update:modelValue')![0]).toEqual([expected])
+        })
+
+        it('does not emit an invalid color and restores the last valid one on blur', async () => {
+            const wrapper = colorFactory({ modelValue: '#ff0000' })
+            const input = textInput(wrapper)
+
+            await input.trigger('focus')
+            await input.setValue('#12')
+            vi.advanceTimersByTime(600)
+            await input.trigger('blur')
+
+            expect(wrapper.emitted('update:modelValue')).toBeUndefined()
+            expect((input.element as HTMLInputElement).value).toBe('#ff0000')
+        })
+
+        it('emits immediately on blur without waiting for the delay', async () => {
+            const wrapper = colorFactory({ modelValue: '' })
+            const input = textInput(wrapper)
+
+            await input.trigger('focus')
+            await input.setValue('#00ff00')
+            await input.trigger('blur')
+
+            expect(wrapper.emitted('update:modelValue')![0]).toEqual(['#00ff00'])
+        })
+
+        it('clears the value when the text is emptied', async () => {
+            const wrapper = colorFactory({ modelValue: '#ff0000' })
+
+            await textInput(wrapper).setValue('')
+            vi.advanceTimersByTime(600)
+
+            expect(wrapper.emitted('update:modelValue')![0]).toEqual([''])
+        })
+
+        it('does not overwrite the text while the user is editing it', async () => {
+            const wrapper = colorFactory({ modelValue: '#ff0000' })
+            const input = textInput(wrapper)
+
+            await input.trigger('focus')
+            await input.setValue('#1d4')
+            await wrapper.setProps({ modelValue: '#11dd44' })
+
+            expect((input.element as HTMLInputElement).value).toBe('#1d4')
+        })
+
+        it('syncs the text when the value changes from outside', async () => {
+            const wrapper = colorFactory({ modelValue: '#ff0000' })
+
+            await wrapper.setProps({ modelValue: '#00ff00' })
+
+            expect((textInput(wrapper).element as HTMLInputElement).value).toBe('#00ff00')
+        })
+
+        it('shows the reset button only when a color is set', async () => {
+            const wrapper = colorFactory({ modelValue: '' })
+            expect(resetButton(wrapper).exists()).toBe(false)
+
+            await wrapper.setProps({ modelValue: '#ff0000' })
+            expect(resetButton(wrapper).exists()).toBe(true)
+        })
+
+        it('resets the color and emits click:suffix when the reset button is clicked', async () => {
+            const wrapper = colorFactory({ modelValue: '#ff0000' })
+
+            await resetButton(wrapper).trigger('click')
+
+            expect(wrapper.emitted('update:modelValue')![0]).toEqual([''])
+            expect(wrapper.emitted('click:suffix')).toBeTruthy()
+        })
+
+        it('uses suffixIcon as the reset icon', () => {
+            const wrapper = colorFactory({ modelValue: '#ff0000', suffixIcon: 'mdi:refresh' })
+
+            expect(resetButton(wrapper).findComponent({ name: 'Icon' }).props('name')).toBe('mdi:refresh')
+        })
+
+        it.each([{ disabled: true }, { readonly: true }])('hides the reset button when %j', (props) => {
+            expect(resetButton(colorFactory({ modelValue: '#ff0000', ...props })).exists()).toBe(false)
+        })
     })
 
     it('applies autofocus and readonly props correctly', () => {
