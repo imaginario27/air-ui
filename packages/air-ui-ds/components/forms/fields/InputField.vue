@@ -499,7 +499,8 @@ const handleInput = (event: Event) => {
 const normalizeHex = (text: string) => {
     const match = /^#?([\da-f]{3}|[\da-f]{6})$/i.exec(text.trim())
     if (!match) return null
-    const digits = match[1].length === 3 ? [...match[1]].map((char) => char + char).join('') : match[1]
+    const raw = match[1] ?? ''
+    const digits = raw.length === 3 ? [...raw].map((char) => char + char).join('') : raw
     return `#${digits.toLowerCase()}`
 }
 
