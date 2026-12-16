@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T11:08:09.805Z",
+  "generatedAt": "2026-12-16T11:14:37.249Z",
   "source": "github-git-history+npm-publish-dates",
   "githubBaseUrl": "https://github.com/imaginario27/air-ui",
   "packages": [
@@ -9755,8 +9755,239 @@
     },
     {
       "packageName": "@imaginario27/air-ui-utils",
-      "latestVersion": "1.5.0",
+      "latestVersion": "1.6.0",
       "entries": [
+        {
+          "packageName": "@imaginario27/air-ui-utils",
+          "version": "1.6.0",
+          "publishedAt": "2026-12-16",
+          "releaseType": "minor",
+          "notes": [
+            "add color conversion and parsing utils",
+            "reject out-of-range dates in `formatLocalizedDate`",
+            "encode the address in `openEmailApp`",
+            "format color utils and their tests",
+            "add specs for untested utils and composables",
+            "render the Nuxt layers on the server",
+            "bump @imaginario27/air-ui-utils to v1.6.0",
+            "add release workflow with npm provenance",
+            "declare `nuxt`, `vue` and `vue-router` as peer dependencies",
+            "restrict published files and add `check:pack` verification"
+          ],
+          "metadata": {
+            "commitCount": 12,
+            "commits": [
+              {
+                "sha": "e2d13e57f95dc5867bee87a749eda7f0698c88b7",
+                "shortSha": "e2d13e5",
+                "date": "2026-12-16",
+                "subject": "chore(utils): bump @imaginario27/air-ui-utils to v1.6.0",
+                "normalizedSubject": "bump @imaginario27/air-ui-utils to v1.6.0",
+                "type": "maintenance",
+                "body": [],
+                "affected": [],
+                "prNumber": null,
+                "url": "https://github.com/imaginario27/air-ui/commit/e2d13e57f95dc5867bee87a749eda7f0698c88b7",
+                "prUrl": null
+              },
+              {
+                "sha": "81f0e70df616e55bbd55f9810ea1dccf988cc9a1",
+                "shortSha": "81f0e70",
+                "date": "2026-12-16",
+                "subject": "style(utils): format color utils and their tests",
+                "normalizedSubject": "format color utils and their tests",
+                "type": "changed",
+                "body": [],
+                "affected": [
+                  "colors"
+                ],
+                "prNumber": null,
+                "url": "https://github.com/imaginario27/air-ui/commit/81f0e70df616e55bbd55f9810ea1dccf988cc9a1",
+                "prUrl": null
+              },
+              {
+                "sha": "c25694c7d1d6bde58ec80f7770fd5c06435ebad2",
+                "shortSha": "c25694c",
+                "date": "2026-12-16",
+                "subject": "feat(utils): add color conversion and parsing utils",
+                "normalizedSubject": "add color conversion and parsing utils",
+                "type": "added",
+                "body": [
+                  "add `parseColor` to read hex, `rgb()` and `hsl()` text",
+                  "add `formatColor` to write a color as hex, rgb or hsl",
+                  "add `rgbaToHsva`, `hsvaToRgba`, `rgbaToHsla`, `hslaToRgba` and `rgbaToHex`",
+                  "add `RgbaColor`, `HsvaColor` and `HslaColor` types",
+                  "add unit tests for the color utils"
+                ],
+                "affected": [
+                  "colors"
+                ],
+                "prNumber": null,
+                "url": "https://github.com/imaginario27/air-ui/commit/c25694c7d1d6bde58ec80f7770fd5c06435ebad2",
+                "prUrl": null
+              },
+              {
+                "sha": "31ed26d3c73fccebb7869a2b50a3b487be21310b",
+                "shortSha": "31ed26d",
+                "date": "2026-12-14",
+                "subject": "chore(root): add release workflow with npm provenance",
+                "normalizedSubject": "add release workflow with npm provenance",
+                "type": "maintenance",
+                "body": [],
+                "affected": [],
+                "prNumber": null,
+                "url": "https://github.com/imaginario27/air-ui/commit/31ed26d3c73fccebb7869a2b50a3b487be21310b",
+                "prUrl": null
+              },
+              {
+                "sha": "11f902124a5e152c3b2d8a9c80e210a1d8d69796",
+                "shortSha": "11f9021",
+                "date": "2026-12-14",
+                "subject": "test(utils): add specs for untested utils and composables",
+                "normalizedSubject": "add specs for untested utils and composables",
+                "type": "changed",
+                "body": [
+                  "add specs for `counters`, `data`, `encoding`, `errors`, `formFilters` and `grids`",
+                  "add specs for `numbers`, `pages`, `passwords`, `rating` and `users`",
+                  "add specs for `useTable` and `useNavigation`"
+                ],
+                "affected": [],
+                "prNumber": null,
+                "url": "https://github.com/imaginario27/air-ui/commit/11f902124a5e152c3b2d8a9c80e210a1d8d69796",
+                "prUrl": null
+              },
+              {
+                "sha": "9f197f329762c2456824786186e65ba0fc169b83",
+                "shortSha": "9f197f3",
+                "date": "2026-12-14",
+                "subject": "fix(utils): reject out-of-range dates in `formatLocalizedDate`",
+                "normalizedSubject": "reject out-of-range dates in `formatLocalizedDate`",
+                "type": "fixed",
+                "body": [
+                  "return `''` when the month or day rolls over, e.g. `2025-13-45` or `2025-02-30`",
+                  "add `dates.test.ts` covering both date formatters"
+                ],
+                "affected": [
+                  "dates"
+                ],
+                "prNumber": null,
+                "url": "https://github.com/imaginario27/air-ui/commit/9f197f329762c2456824786186e65ba0fc169b83",
+                "prUrl": null
+              },
+              {
+                "sha": "71c7a9e346cef403adfe5fc9977e76c36516b95a",
+                "shortSha": "71c7a9e",
+                "date": "2026-12-14",
+                "subject": "chore(root): declare `nuxt`, `vue` and `vue-router` as peer dependencies",
+                "normalizedSubject": "declare `nuxt`, `vue` and `vue-router` as peer dependencies",
+                "type": "maintenance",
+                "body": [
+                  "move `nuxt`, `vue` and `vue-router` to `peerDependencies` in `air-ui-ds` and `air-ui-utils`",
+                  "keep the exact versions in `devDependencies` for the monorepo",
+                  "update `package-lock.json`"
+                ],
+                "affected": [],
+                "prNumber": null,
+                "url": "https://github.com/imaginario27/air-ui/commit/71c7a9e346cef403adfe5fc9977e76c36516b95a",
+                "prUrl": null
+              },
+              {
+                "sha": "06e89c1ff5fc4f8d5b1033d9faa22bfd059e44b6",
+                "shortSha": "06e89c1",
+                "date": "2026-12-14",
+                "subject": "chore(root): restrict published files and add `check:pack` verification",
+                "normalizedSubject": "restrict published files and add `check:pack` verification",
+                "type": "maintenance",
+                "body": [
+                  "add `files` whitelist to `air-ui-ds` and `air-ui-utils` `package.json`",
+                  "keep `scripts/` and `CHANGELOG.md` published so install docs keep working",
+                  "add `scripts/check-pack.mjs` to verify `npm pack --dry-run` contents",
+                  "add `check:pack` to `preflight` and every `publish:*` script",
+                  "document the requirement in `GUARDRAILS.md` (#23) and the `CLAUDE.md` files"
+                ],
+                "affected": [],
+                "prNumber": null,
+                "url": "https://github.com/imaginario27/air-ui/commit/06e89c1ff5fc4f8d5b1033d9faa22bfd059e44b6",
+                "prUrl": null
+              },
+              {
+                "sha": "61791e7fff557f257638e04b872daee05b02614b",
+                "shortSha": "61791e7",
+                "date": "2026-12-14",
+                "subject": "fix(utils): encode the address in `openEmailApp`",
+                "normalizedSubject": "encode the address in `openEmailApp`",
+                "type": "fixed",
+                "body": [
+                  "apply `encodeURIComponent` to the address, keeping `@`",
+                  "add `events` tests"
+                ],
+                "affected": [
+                  "events"
+                ],
+                "prNumber": null,
+                "url": "https://github.com/imaginario27/air-ui/commit/61791e7fff557f257638e04b872daee05b02614b",
+                "prUrl": null
+              },
+              {
+                "sha": "5db736654ead976220163a37ed14e86b9d4b74ff",
+                "shortSha": "5db7366",
+                "date": "2026-12-14",
+                "subject": "refactor(root): render the Nuxt layers on the server",
+                "normalizedSubject": "render the Nuxt layers on the server",
+                "type": "changed",
+                "body": [
+                  "remove `ssr: false` from `air-ui-ds` and `air-ui-utils`"
+                ],
+                "affected": [],
+                "prNumber": null,
+                "url": "https://github.com/imaginario27/air-ui/commit/5db736654ead976220163a37ed14e86b9d4b74ff",
+                "prUrl": null
+              },
+              {
+                "sha": "a0bcce44a9b4f6cfe992f81e8d77ec1f15e2c84e",
+                "shortSha": "a0bcce4",
+                "date": "2026-12-14",
+                "subject": "chore(root): update dependencies and declare `shiki` in `air-ui-ds`",
+                "normalizedSubject": "update dependencies and declare `shiki` in `air-ui-ds`",
+                "type": "maintenance",
+                "body": [
+                  "bump `nuxt`, `vue`, `tailwindcss`, `@nuxt/content` and the rest of the dependencies",
+                  "bump dev tooling: `vitest`, `prettier`, `vue-tsc`, `commitlint`, `@changesets/cli`",
+                  "declare `shiki` as a dependency of `air-ui-ds` for `useShiki`",
+                  "refresh `package-lock.json`"
+                ],
+                "affected": [],
+                "prNumber": null,
+                "url": "https://github.com/imaginario27/air-ui/commit/a0bcce44a9b4f6cfe992f81e8d77ec1f15e2c84e",
+                "prUrl": null
+              },
+              {
+                "sha": "c2e421a72e5d1157c1e51613ef42e5d83f9ca1de",
+                "shortSha": "c2e421a",
+                "date": "2026-10-29",
+                "subject": "chore(root): update `nuxt` to 4.6.3 and `happy-dom` to 21.0.4",
+                "normalizedSubject": "update `nuxt` to 4.6.3 and `happy-dom` to 21.0.4",
+                "type": "maintenance",
+                "body": [
+                  "bump `nuxt` to `4.6.3` in `docs`, `air-ui-ds` and `air-ui-utils`",
+                  "bump `happy-dom` to `21.0.4` in `docs`, `air-ui-ds` and `air-ui-utils`",
+                  "apply `npm audit fix` to `package-lock.json`"
+                ],
+                "affected": [],
+                "prNumber": null,
+                "url": "https://github.com/imaginario27/air-ui/commit/c2e421a72e5d1157c1e51613ef42e5d83f9ca1de",
+                "prUrl": null
+              }
+            ],
+            "groups": {
+              "added": 1,
+              "fixed": 2,
+              "changed": 3,
+              "maintenance": 6,
+              "breaking": 0
+            }
+          }
+        },
         {
           "packageName": "@imaginario27/air-ui-utils",
           "version": "1.5.0",
