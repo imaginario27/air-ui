@@ -143,6 +143,25 @@ export interface DesignSystemConfig {
         secondsSegmentText: () => string
         periodSegmentText: () => string
     }
+    colorPicker: {
+        placeholderText: () => string
+        openText: () => string
+        areaText: () => string
+        hueText: () => string
+        alphaText: () => string
+        eyeDropperText: () => string
+        formatText: () => string
+        swatchesText: () => string
+        addSwatchText: () => string
+        hexText: () => string
+        redText: () => string
+        greenText: () => string
+        blueText: () => string
+        hueShortText: () => string
+        saturationShortText: () => string
+        lightnessShortText: () => string
+        alphaShortText: () => string
+    }
     slides: {
         previousText: () => string
         nextText: () => string
