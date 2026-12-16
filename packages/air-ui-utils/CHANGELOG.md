@@ -5,6 +5,35 @@ All notable changes to this package are documented in this file.
 Historical releases were reconstructed from git history (GitHub repository) and npm publish dates.
 Future releases will include detailed entries generated with Changesets.
 
+## 1.6.0 - 2026-12-16
+
+Release type: minor.
+Commits found in range: 12.
+
+### Added
+
+1. add color conversion and parsing utils ([c25694c](https://github.com/imaginario27/air-ui/commit/c25694c7d1d6bde58ec80f7770fd5c06435ebad2))
+
+### Fixed
+
+1. reject out-of-range dates in `formatLocalizedDate` ([9f197f3](https://github.com/imaginario27/air-ui/commit/9f197f329762c2456824786186e65ba0fc169b83))
+2. encode the address in `openEmailApp` ([61791e7](https://github.com/imaginario27/air-ui/commit/61791e7fff557f257638e04b872daee05b02614b))
+
+### Changed
+
+1. format color utils and their tests ([81f0e70](https://github.com/imaginario27/air-ui/commit/81f0e70df616e55bbd55f9810ea1dccf988cc9a1))
+2. add specs for untested utils and composables ([11f9021](https://github.com/imaginario27/air-ui/commit/11f902124a5e152c3b2d8a9c80e210a1d8d69796))
+3. render the Nuxt layers on the server ([5db7366](https://github.com/imaginario27/air-ui/commit/5db736654ead976220163a37ed14e86b9d4b74ff))
+
+### Maintenance
+
+1. bump @imaginario27/air-ui-utils to v1.6.0 ([e2d13e5](https://github.com/imaginario27/air-ui/commit/e2d13e57f95dc5867bee87a749eda7f0698c88b7))
+2. add release workflow with npm provenance ([31ed26d](https://github.com/imaginario27/air-ui/commit/31ed26d3c73fccebb7869a2b50a3b487be21310b))
+3. declare `nuxt`, `vue` and `vue-router` as peer dependencies ([71c7a9e](https://github.com/imaginario27/air-ui/commit/71c7a9e346cef403adfe5fc9977e76c36516b95a))
+4. restrict published files and add `check:pack` verification ([06e89c1](https://github.com/imaginario27/air-ui/commit/06e89c1ff5fc4f8d5b1033d9faa22bfd059e44b6))
+
+- Package: @imaginario27/air-ui-utils.
+
 ## 1.5.0 - 2026-10-20
 
 Release type: minor.

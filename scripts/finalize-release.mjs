@@ -64,6 +64,45 @@ const askConfirmation = async (message) => {
     })
 }
 
+const RELEASES_HEADING = "Releases:"
+
+// Adds (or replaces) a "<package> vX.Y.Z" bullet under a "Releases:" group in the
+// body of the open PR for the current branch. Non-fatal: the release is already
+// published and pushed, so any failure here (no PR, gh missing) only warns.
+const updatePullRequestBody = (pkgName, version) => {
+    try {
+        const body = execFileSync("gh", ["pr", "view", "--json", "body", "--jq", ".body"], {
+            cwd: repoRoot,
+            encoding: "utf8",
+            stdio: ["ignore", "pipe", "ignore"],
+        }).replace(/\r\n/g, "\n").trimEnd()
+
+        const bullet = `- ${pkgName} v${version}`
+        const lines = body.split("\n")
+        const existing = lines.findIndex((line) => line.startsWith(`- ${pkgName} v`))
+
+        let nextBody
+        if (existing !== -1) {
+            lines[existing] = bullet
+            nextBody = lines.join("\n")
+        } else if (lines.includes(RELEASES_HEADING)) {
+            nextBody = `${body}\n${bullet}`
+        } else {
+            nextBody = `${body}\n\n${RELEASES_HEADING}\n${bullet}`
+        }
+
+        execFileSync("gh", ["pr", "edit", "--body-file", "-"], {
+            cwd: repoRoot,
+            input: `${nextBody}\n`,
+            stdio: ["pipe", "ignore", "inherit"],
+        })
+
+        console.log(`✅ PR description updated: ${pkgName} v${version}`)
+    } catch {
+        console.warn("⚠️  Could not update the PR description (no open PR for this branch, or gh unavailable).")
+    }
+}
+
 const main = async () => {
     try {
         // Mostrar cambios pendientes
@@ -110,6 +149,8 @@ const main = async () => {
         execFileSync("git", ["-C", repoRoot, "push"], { stdio: "inherit" })
 
         console.log("✅ Changes pushed successfully!")
+
+        updatePullRequestBody(packageName, version)
     } catch (error) {
         console.error("Error:", error.message)
         process.exit(1)

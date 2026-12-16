@@ -99,8 +99,7 @@
                 'rounded-md',
                 'transition-all',
                 'text-text-default',
-                icon ? 'pl-3' : 'pl-4',
-                suffixIcon ? 'pr-3' : 'pr-4',
+                type === 'color' ? 'px-1.5' : [icon ? 'pl-3' : 'pl-4', resolvedSuffixIcon ? 'pr-3' : 'pr-4'],
                 inputSizeClass,
                 type === 'color' && 'w-fit',
                 hasError ? 'border-border-error text-text-error' : 'border-border-default',
@@ -133,7 +132,12 @@
                     'bg-transparent',
                     'text-sm',
                     'placeholder-text-neutral-subtler',
-                    type === 'color' && '!w-[40px] rounded-full border-0 hover:cursor-pointer',
+                    type === 'color' && [
+                        '!w-[28px] !h-[24px] border-0 hover:cursor-pointer',
+                        '[&::-webkit-color-swatch-wrapper]:p-0',
+                        '[&::-webkit-color-swatch]:rounded-md [&::-webkit-color-swatch]:border-0',
+                        '[&::-moz-color-swatch]:rounded-md [&::-moz-color-swatch]:border-0',
+                    ],
                     disabled && 'cursor-not-allowed',
                     inputClass,
                 ]"
@@ -146,13 +150,31 @@
             />
 
             <!-- Color info -->
-            <span v-if="type === 'color'" class="text-sm">
-                {{ modelValue }}
-            </span>
+            <input
+                v-if="type === 'color'"
+                :value="colorText"
+                type="text"
+                maxlength="7"
+                placeholder="#000000"
+                :aria-label="label ?? ariaLabel"
+                :readonly
+                :disabled
+                :class="[
+                    'w-18',
+                    'outline-none',
+                    'bg-transparent',
+                    'text-sm',
+                    'placeholder-text-neutral-subtler',
+                    disabled && 'cursor-not-allowed',
+                ]"
+                @focus="handleColorTextFocus"
+                @blur="handleColorTextBlur"
+                @input="handleColorTextInput"
+            />
 
             <!-- Suffix Icon (clickable) -->
             <button
-                v-if="suffixIcon"
+                v-if="resolvedSuffixIcon"
                 type="button"
                 :aria-label="resolvedSuffixActionAriaLabel"
                 :class="[
@@ -165,12 +187,12 @@
                 ]"
                 @click="handleSuffixClick"
             >
-                <Icon v-if="suffixIcon" :name="suffixIcon" />
+                <Icon :name="resolvedSuffixIcon" />
             </button>
 
             <!-- Show / Hide password -->
             <button
-                v-if="!suffixIcon && type === 'password' && hasShowPasswordButton"
+                v-if="!resolvedSuffixIcon && type === 'password' && hasShowPasswordButton"
                 type="button"
                 :aria-label="resolvedTogglePasswordAriaLabel"
                 :class="[
@@ -187,7 +209,7 @@
             </button>
 
             <!-- Error Icon -->
-            <Icon v-if="hasError && !suffixIcon" name="mdi:alert-circle-outline" iconClass="text-icon-error" />
+            <Icon v-if="hasError && !resolvedSuffixIcon" name="mdi:alert-circle-outline" iconClass="text-icon-error" />
         </div>
 
         <!-- Help Text (bottom) -->
@@ -344,6 +366,8 @@ const emit = defineEmits(['update:modelValue', 'update:error', 'click:suffix'])
 // States
 const isFocused = ref(false)
 const showPassword = ref(false)
+const colorText = ref(String(props.modelValue ?? ''))
+const isEditingColorText = ref(false)
 
 // Composables
 const validationMode = useInjectedValidationMode()
@@ -361,6 +385,11 @@ const optionalLabelText = computed(() => props.optionalLabel ?? dsConfig.forms.o
 const passwordInputType = computed(() => {
     if (props.type !== 'password') return props.type
     return showPassword.value ? 'text' : 'password'
+})
+
+const resolvedSuffixIcon = computed(() => {
+    if (props.type !== 'color') return props.suffixIcon
+    return props.modelValue && !props.disabled && !props.readonly ? (props.suffixIcon ?? 'mdi:close') : undefined
 })
 
 // Date, month, week and date and time types are delegated to DatePickerField, and time to TimePickerField
@@ -467,7 +496,46 @@ const handleInput = (event: Event) => {
     emit('update:modelValue', value)
 }
 
+const normalizeHex = (text: string) => {
+    const match = /^#?([\da-f]{3}|[\da-f]{6})$/i.exec(text.trim())
+    if (!match) return null
+    const raw = match[1] ?? ''
+    const digits = raw.length === 3 ? [...raw].map((char) => char + char).join('') : raw
+    return `#${digits.toLowerCase()}`
+}
+
+const COLOR_TEXT_DEBOUNCE_MS = 600
+let colorTextTimer: ReturnType<typeof setTimeout> | undefined
+
+const commitColorText = () => {
+    clearTimeout(colorTextTimer)
+    const hex = normalizeHex(colorText.value)
+    if (hex) emit('update:modelValue', hex)
+    else if (colorText.value.trim() === '') emit('update:modelValue', '')
+}
+
+const handleColorTextInput = (event: Event) => {
+    colorText.value = (event.target as HTMLInputElement).value
+    clearTimeout(colorTextTimer)
+    colorTextTimer = setTimeout(commitColorText, COLOR_TEXT_DEBOUNCE_MS)
+}
+
+const handleColorTextBlur = () => {
+    commitColorText()
+    isEditingColorText.value = false
+    colorText.value = String(props.modelValue ?? '')
+    handleBlur()
+}
+
+const handleColorTextFocus = () => {
+    isEditingColorText.value = true
+    handleFocus()
+}
+
+onBeforeUnmount(() => clearTimeout(colorTextTimer))
+
 const handleSuffixClick = () => {
+    if (props.type === 'color') emit('update:modelValue', '')
     emit('click:suffix')
 }
 
@@ -483,6 +551,7 @@ const runValidation = () => {
 watch(
     () => props.modelValue,
     (value) => {
+        if (!isEditingColorText.value) colorText.value = String(value ?? '')
         if (validationMode.value === FormValidationMode.BLUR && props.validator) {
             const result = props.validator(value)
             emit('update:error', result ?? '')
