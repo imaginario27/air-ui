@@ -62,7 +62,11 @@ describe('ColorPickerField.vue', () => {
         })
 
         it('leaves the swatch transparent without a color', () => {
-            expect(swatchButton(factory({ modelValue: '' })).find('span').attributes('style')).toContain('transparent')
+            expect(
+                swatchButton(factory({ modelValue: '' }))
+                    .find('span')
+                    .attributes('style'),
+            ).toContain('transparent')
         })
 
         it.each([

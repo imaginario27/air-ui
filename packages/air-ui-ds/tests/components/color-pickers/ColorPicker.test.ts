@@ -47,9 +47,18 @@ describe('ColorPicker.vue', () => {
         })
 
         it('keeps every input of the channels with alpha', () => {
-            const wrapper = factory({ hasAlpha: true, format: ColorPickerFormat.RGB, modelValue: 'rgba(10, 20, 30, 0.5)' })
+            const wrapper = factory({
+                hasAlpha: true,
+                format: ColorPickerFormat.RGB,
+                modelValue: 'rgba(10, 20, 30, 0.5)',
+            })
 
-            expect(['r', 'g', 'b', 'a'].map((key) => input(wrapper, key).element.value)).toEqual(['10', '20', '30', '50'])
+            expect(['r', 'g', 'b', 'a'].map((key) => input(wrapper, key).element.value)).toEqual([
+                '10',
+                '20',
+                '30',
+                '50',
+            ])
         })
 
         it('removes the border and padding when not boxed', () => {
@@ -70,9 +79,9 @@ describe('ColorPicker.vue', () => {
             await wrapper.vm.$nextTick()
 
             expect(wrapper.find('[data-testid="color-picker-eye-dropper"]').exists()).toBe(true)
-            expect(
-                factory({ hasEyeDropper: false }).find('[data-testid="color-picker-eye-dropper"]').exists(),
-            ).toBe(false)
+            expect(factory({ hasEyeDropper: false }).find('[data-testid="color-picker-eye-dropper"]').exists()).toBe(
+                false,
+            )
 
             delete (globalThis as any).EyeDropper
         })
@@ -298,9 +307,9 @@ describe('ColorPicker.vue', () => {
                 const swatchesOf = (length: number) =>
                     Array.from({ length }, (_, index) => `#${String(index).padStart(6, '0')}`)
                 const disabledWith = (list: string[], props: Record<string, any> = {}) =>
-                    addButton(factory({ hasAddSwatch: true, modelValue: '#123456', swatches: list, ...props })).attributes(
-                        'disabled',
-                    )
+                    addButton(
+                        factory({ hasAddSwatch: true, modelValue: '#123456', swatches: list, ...props }),
+                    ).attributes('disabled')
 
                 expect(disabledWith(swatchesOf(7))).toBeUndefined()
                 expect(disabledWith(swatchesOf(8))).toBeDefined()

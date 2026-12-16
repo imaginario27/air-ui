@@ -82,7 +82,7 @@
                     @blur="handleBlur"
                     @input="handleInput"
                     @keydown="handleKeydown"
-                >
+                />
 
                 <!-- Clear -->
                 <button
