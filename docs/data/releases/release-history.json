@@ -1,12 +1,131 @@
 {
-  "generatedAt": "2026-12-16T11:14:37.249Z",
+  "generatedAt": "2026-12-16T11:23:12.957Z",
   "source": "github-git-history+npm-publish-dates",
   "githubBaseUrl": "https://github.com/imaginario27/air-ui",
   "packages": [
     {
       "packageName": "@imaginario27/air-ui-ds",
-      "latestVersion": "1.39.0",
+      "latestVersion": "1.40.0",
       "entries": [
+        {
+          "packageName": "@imaginario27/air-ui-ds",
+          "version": "1.40.0",
+          "publishedAt": "2026-12-16",
+          "releaseType": "minor",
+          "notes": [
+            "add `ColorPicker` and `ColorPickerField`",
+            "improve `color` type of `InputField`",
+            "fix typecheck in `InputField` hex normalization",
+            "format `ColorPickerField`, `ColorPicker` and `ColorPickerField` tests",
+            "bump @imaginario27/air-ui-ds to v1.40.0"
+          ],
+          "metadata": {
+            "commitCount": 5,
+            "commits": [
+              {
+                "sha": "76f3f7117a7558b34ce390873cda3fcd14059755",
+                "shortSha": "76f3f71",
+                "date": "2026-12-16",
+                "subject": "chore(ds): bump @imaginario27/air-ui-ds to v1.40.0",
+                "normalizedSubject": "bump @imaginario27/air-ui-ds to v1.40.0",
+                "type": "maintenance",
+                "body": [],
+                "affected": [],
+                "prNumber": null,
+                "url": "https://github.com/imaginario27/air-ui/commit/76f3f7117a7558b34ce390873cda3fcd14059755",
+                "prUrl": null
+              },
+              {
+                "sha": "92648a4c7e4847358c82f26c82375710ddecb6b6",
+                "shortSha": "92648a4",
+                "date": "2026-12-16",
+                "subject": "style(ds): format ColorPickerField, ColorPicker and ColorPickerField tests",
+                "normalizedSubject": "format `ColorPickerField`, `ColorPicker` and `ColorPickerField` tests",
+                "type": "changed",
+                "body": [],
+                "affected": [
+                  "ColorPickerField"
+                ],
+                "prNumber": null,
+                "url": "https://github.com/imaginario27/air-ui/commit/92648a4c7e4847358c82f26c82375710ddecb6b6",
+                "prUrl": null
+              },
+              {
+                "sha": "809a0482f860be047df289c886dd9bc81f2e5e7a",
+                "shortSha": "809a048",
+                "date": "2026-12-16",
+                "subject": "fix(ds): fix typecheck in InputField hex normalization",
+                "normalizedSubject": "fix typecheck in `InputField` hex normalization",
+                "type": "fixed",
+                "body": [],
+                "affected": [
+                  "InputField"
+                ],
+                "prNumber": null,
+                "url": "https://github.com/imaginario27/air-ui/commit/809a0482f860be047df289c886dd9bc81f2e5e7a",
+                "prUrl": null
+              },
+              {
+                "sha": "1450d87d2783d474145ee714dfb671f98e56fc65",
+                "shortSha": "1450d87",
+                "date": "2026-12-16",
+                "subject": "feat(ds): add `ColorPicker` and `ColorPickerField`",
+                "normalizedSubject": "add `ColorPicker` and `ColorPickerField`",
+                "type": "added",
+                "body": [
+                  "add `ColorPicker` with color area, hue and opacity sliders, format inputs and eye dropper",
+                  "add `ColorPickerSlider` used by the hue and opacity sliders",
+                  "add `ColorPickerField` with input and popup or inline variants, validation and glow",
+                  "add `swatches` with `v-model:swatches`, `hasAddSwatch` and `maxSwatches`",
+                  "add `ColorPickerFormat` enum and `colorPicker` texts to `useDSConfig`",
+                  "add `useColorPickerChecker` for the transparency checkerboard",
+                  "add unit tests for the three components"
+                ],
+                "affected": [
+                  "ColorPicker",
+                  "ColorPickerSlider",
+                  "ColorPickerField",
+                  "useColorPickerChecker",
+                  "useDSConfig"
+                ],
+                "prNumber": null,
+                "url": "https://github.com/imaginario27/air-ui/commit/1450d87d2783d474145ee714dfb671f98e56fc65",
+                "prUrl": null
+              },
+              {
+                "sha": "612c2dfd7f6093c35cace59283052dee87e0003e",
+                "shortSha": "612c2df",
+                "date": "2026-12-16",
+                "subject": "feat(ds): improve `color` type of `InputField`",
+                "normalizedSubject": "improve `color` type of `InputField`",
+                "type": "added",
+                "body": [
+                  "round the native swatch with `rounded-md` and shrink it to 28x24px",
+                  "use `px-1.5` container padding for `type=\"color\"`",
+                  "add editable hex text input next to the swatch, normalized to `#rrggbb`",
+                  "debounce typed colors by 600 ms and commit them on blur",
+                  "keep typed text while editing and restore the last valid color on blur",
+                  "show reset button using `suffixIcon` only when a color is set, default `mdi:close`",
+                  "hide reset button when `disabled` or `readonly`",
+                  "add tests for the `color` type"
+                ],
+                "affected": [
+                  "InputField"
+                ],
+                "prNumber": null,
+                "url": "https://github.com/imaginario27/air-ui/commit/612c2dfd7f6093c35cace59283052dee87e0003e",
+                "prUrl": null
+              }
+            ],
+            "groups": {
+              "added": 2,
+              "fixed": 1,
+              "changed": 1,
+              "maintenance": 1,
+              "breaking": 0
+            }
+          }
+        },
         {
           "packageName": "@imaginario27/air-ui-ds",
           "version": "1.39.0",

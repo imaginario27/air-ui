@@ -5,6 +5,30 @@ All notable changes to this package are documented in this file.
 Historical releases were reconstructed from git history (GitHub repository) and npm publish dates.
 Future releases will include detailed entries generated with Changesets.
 
+## 1.40.0 - 2026-12-16
+
+Release type: minor.
+Commits found in range: 5.
+
+### Added
+
+1. add `ColorPicker` and `ColorPickerField` ([1450d87](https://github.com/imaginario27/air-ui/commit/1450d87d2783d474145ee714dfb671f98e56fc65))
+2. improve `color` type of `InputField` ([612c2df](https://github.com/imaginario27/air-ui/commit/612c2dfd7f6093c35cace59283052dee87e0003e))
+
+### Fixed
+
+1. fix typecheck in `InputField` hex normalization ([809a048](https://github.com/imaginario27/air-ui/commit/809a0482f860be047df289c886dd9bc81f2e5e7a))
+
+### Changed
+
+1. format `ColorPickerField`, `ColorPicker` and `ColorPickerField` tests ([92648a4](https://github.com/imaginario27/air-ui/commit/92648a4c7e4847358c82f26c82375710ddecb6b6))
+
+### Maintenance
+
+1. bump @imaginario27/air-ui-ds to v1.40.0 ([76f3f71](https://github.com/imaginario27/air-ui/commit/76f3f7117a7558b34ce390873cda3fcd14059755))
+
+- Package: @imaginario27/air-ui-ds.
+
 ## 1.39.0 - 2026-12-16
 
 Release type: minor.
