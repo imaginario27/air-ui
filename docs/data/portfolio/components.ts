@@ -86,6 +86,11 @@ export const componentList: ComponentPortfolioItem[] = [
         imgUrl: `/images/thumbnails/components/collapsible.png`,
     },
     {
+        title: 'ColorPicker',
+        to: `/${DocsAppSlug.DOCS}/${DocsAppSlug.COMPONENTS}/color-picker`,
+        imgUrl: `/images/thumbnails/components/color-picker.png`,
+    },
+    {
         title: 'DateTimeSegments',
         to: `/${DocsAppSlug.DOCS}/${DocsAppSlug.COMPONENTS}/date-time-segments`,
         imgUrl: `/images/thumbnails/components/date-time-segments.png`,
@@ -261,6 +266,11 @@ export const componentList: ComponentPortfolioItem[] = [
         title: 'CheckboxGroupField',
         to: `/${DocsAppSlug.DOCS}/${DocsAppSlug.COMPONENTS}/checkbox-group-field`,
         imgUrl: `/images/thumbnails/components/checkbox-group-field.png`,
+    },
+    {
+        title: 'ColorPickerField',
+        to: `/${DocsAppSlug.DOCS}/${DocsAppSlug.COMPONENTS}/color-picker-field`,
+        imgUrl: `/images/thumbnails/components/color-picker-field.png`,
     },
     {
         title: 'ComboboxField',

@@ -265,6 +265,27 @@ export default defineNuxtPlugin(() => {
         periodSegmentText: () => '--',
     })
 
+    /* Text used by the ColorPicker and the ColorPickerField */
+    Object.assign(dsConfig.colorPicker, {
+        placeholderText: () => 'Select a color',
+        openText: () => 'Open color picker',
+        areaText: () => 'Color area',
+        hueText: () => 'Hue',
+        alphaText: () => 'Opacity',
+        eyeDropperText: () => 'Pick a color from the screen',
+        formatText: () => 'Color format',
+        swatchesText: () => 'Color swatches',
+        addSwatchText: () => 'Add color to swatches',
+        hexText: () => 'Hex',
+        redText: () => 'R',
+        greenText: () => 'G',
+        blueText: () => 'B',
+        hueShortText: () => 'H',
+        saturationShortText: () => 'S',
+        lightnessShortText: () => 'L',
+        alphaShortText: () => 'A',
+    })
+
     /* Navigation text shared by the Carousel and the Lightbox */
     Object.assign(dsConfig.slides, {
         previousText: () => 'Previous slide',

@@ -1,4 +1,20 @@
 export const utilList: UtilPortfolioItem[] = [
+    // COLORS
+    {
+        isSectionTitle: true,
+        title: 'Colors',
+    },
+    {
+        title: 'formatColor',
+        to: `/${DocsAppSlug.DOCS}/${DocsAppSlug.UTILS}/format-color`,
+        description: 'Writes a color as hex, rgb or hsl text.',
+    },
+    {
+        title: 'parseColor',
+        to: `/${DocsAppSlug.DOCS}/${DocsAppSlug.UTILS}/parse-color`,
+        description: 'Reads a color written as hex, rgb() or hsl() text.',
+    },
+
     // COUNTERS
     {
         isSectionTitle: true,
