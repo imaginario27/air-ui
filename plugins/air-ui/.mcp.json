@@ -1,0 +1,8 @@
+{
+    "mcpServers": {
+        "airui": {
+            "type": "http",
+            "url": "https://air-ui.netlify.app/mcp"
+        }
+    }
+}
