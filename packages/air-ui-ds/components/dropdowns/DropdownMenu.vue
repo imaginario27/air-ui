@@ -29,6 +29,7 @@
                         v-bind="$attrs"
                         :class="[
                             'bg-background-surface',
+                            'min-w-48',
                             'py-1',
                             'rounded',
                             hasShadow && 'shadow-lg',
@@ -127,6 +128,7 @@
                     v-bind="$attrs"
                     :class="[
                         'bg-background-surface',
+                        'min-w-48',
                         'py-1',
                         'rounded',
                         hasShadow && 'shadow-lg',
