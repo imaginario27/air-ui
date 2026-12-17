@@ -1,13 +1,13 @@
 <template>
     <Section :spacing="SectionSpacing.MD">
-        <SectionBody class="grid items-center gap-12 md:grid-cols-2 md:px-12">
-            <div :class="['flex', 'flex-col', 'gap-6']">
+        <SectionBody :class="['grid', 'items-center', 'gap-12', 'md:grid-cols-2', 'md:px-12']">
+            <div class="flex flex-col gap-6">
                 <h1 :class="['text-5xl', 'sm:text-6xl', 'tracking-tight', 'font-bold']">
                     Build scalable Nuxt interfaces with
                     <span class="text-text-primary-brand-default">AirUI</span>
                 </h1>
 
-                <p :class="['text-text-neutral-subtle', 'text-lg', 'sm:text-xl/8']">
+                <p class="text-text-neutral-subtle text-lg sm:text-xl/8">
                     A modern UI toolkit powered by Tailwind CSS. Flexible, fast, and designed for real-world apps.
                 </p>
 
@@ -32,7 +32,7 @@
                 </div>
             </div>
 
-            <ContentPlaceholder text="Replace" :class="['aspect-16/10']" />
+            <ContentPlaceholder text="Replace" class="aspect-16/10" />
         </SectionBody>
     </Section>
 </template>

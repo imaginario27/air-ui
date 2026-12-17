@@ -6,7 +6,7 @@
                 <span class="text-text-primary-brand-default">AirUI</span>
             </h1>
 
-            <p :class="['text-text-neutral-subtle', 'text-lg', 'sm:text-xl/8']">
+            <p class="text-text-neutral-subtle text-lg sm:text-xl/8">
                 A modern UI toolkit powered by Tailwind CSS. Flexible, fast, and designed for real-world apps.
             </p>
 

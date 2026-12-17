@@ -1,6 +1,6 @@
 <template>
     <Section :spacing="SectionSpacing.MD" :bottomSpacing="SectionSpacing.NONE" :hasSidePadding="false">
-        <div :class="['grid', 'items-end', 'gap-12', 'w-full', 'md:grid-cols-2']">
+        <SectionBody :class="['grid', 'items-end', 'gap-12', 'w-full', 'md:grid-cols-2']">
             <div
                 :class="['flex', 'flex-col', 'gap-6', 'pb-6', 'px-content-side-padding-mobile', 'md:pl-16', 'md:pr-0']"
             >
@@ -9,7 +9,7 @@
                     <span class="text-text-primary-brand-default">AirUI</span>
                 </h1>
 
-                <p :class="['text-text-neutral-subtle', 'text-lg', 'sm:text-xl/8']">
+                <p class="text-text-neutral-subtle text-lg sm:text-xl/8">
                     A modern UI toolkit powered by Tailwind CSS. Flexible, fast, and designed for real-world apps.
                 </p>
 
@@ -34,8 +34,8 @@
                 </div>
             </div>
 
-            <ContentPlaceholder text="Replace" :class="['aspect-video']" />
-        </div>
+            <ContentPlaceholder text="Replace" class="aspect-video" />
+        </SectionBody>
     </Section>
 </template>
 <script setup lang="ts">

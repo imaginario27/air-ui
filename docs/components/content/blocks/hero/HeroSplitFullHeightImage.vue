@@ -1,6 +1,6 @@
 <template>
     <Section :spacing="SectionSpacing.NONE" :hasSidePadding="false">
-        <div :class="['grid', 'w-full', 'md:grid-cols-2']">
+        <SectionBody class="grid w-full md:grid-cols-2">
             <div
                 :class="[
                     'flex',
@@ -18,7 +18,7 @@
                     <span class="text-text-primary-brand-default">AirUI</span>
                 </h1>
 
-                <p :class="['text-text-neutral-subtle', 'text-lg', 'sm:text-xl/8']">
+                <p class="text-text-neutral-subtle text-lg sm:text-xl/8">
                     A modern UI toolkit powered by Tailwind CSS. Flexible, fast, and designed for real-world apps.
                 </p>
 
@@ -43,8 +43,8 @@
                 </div>
             </div>
 
-            <ContentPlaceholder text="Replace" :class="['min-h-80', 'rounded-none']" />
-        </div>
+            <ContentPlaceholder text="Replace" class="min-h-80 rounded-none" />
+        </SectionBody>
     </Section>
 </template>
 <script setup lang="ts">

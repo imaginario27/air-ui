@@ -11,7 +11,7 @@
             />
 
             <div :class="['grid', 'gap-x-8', 'gap-y-8', 'sm:grid-cols-2']">
-                <div v-for="feature in features" :key="feature.title" :class="['flex', 'flex-col', 'gap-3']">
+                <div v-for="feature in features" :key="feature.title" class="flex flex-col gap-3">
                     <ContainedIcon
                         :icon="feature.icon"
                         :shape="IconContainerShape.SQUARE"
@@ -20,11 +20,11 @@
                         :size="IconContainerSize.SM"
                     />
 
-                    <div :class="['flex', 'flex-col', 'gap-1']">
-                        <h3 :class="['text-base', 'font-semibold']">
+                    <div class="flex flex-col gap-1">
+                        <h3 class="text-base font-semibold">
                             {{ feature.title }}
                         </h3>
-                        <p :class="['text-base', 'text-text-neutral-subtle']">
+                        <p class="text-base text-text-neutral-subtle">
                             {{ feature.description }}
                         </p>
                     </div>
@@ -37,7 +37,7 @@
                         icon="mdi:arrow-right"
                         :iconPosition="IconPosition.RIGHT"
                         to="#"
-                        :class="['px-0!']"
+                        class="px-0!"
                     />
                 </div>
             </div>

@@ -1,6 +1,6 @@
 <template>
     <Section :spacing="SectionSpacing.LG">
-        <SectionBody :class="['items-center', 'gap-10']">
+        <SectionBody class="items-center gap-10">
             <Heading
                 overtitle="Overtitle"
                 title="Everything you need to ship"
@@ -8,11 +8,11 @@
                 headingTag="h2"
                 :size="HeadingSize.LG"
                 :align="Align.CENTER"
-                :class="['max-w-3xl']"
+                class="max-w-3xl"
             />
 
             <div :class="['grid', 'gap-x-12', 'gap-y-8', 'w-full', 'max-w-2xl', 'sm:grid-cols-2']">
-                <div v-for="feature in features" :key="feature.title" :class="['flex', 'flex-col', 'gap-1']">
+                <div v-for="feature in features" :key="feature.title" class="flex flex-col gap-1">
                     <Feature :icon="feature.icon" :title="feature.title" :description="feature.description" />
                     <ActionButton
                         :actionType="ButtonActionType.LINK"

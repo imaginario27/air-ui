@@ -1,6 +1,6 @@
 <template>
     <Section :spacing="SectionSpacing.MD" :hasSidePadding="false">
-        <div :class="['grid', 'items-stretch', 'gap-12', 'w-full', 'md:grid-cols-2']">
+        <SectionBody :class="['grid', 'items-stretch', 'gap-12', 'w-full', 'md:grid-cols-2']">
             <div
                 :class="[
                     'flex',
@@ -21,8 +21,8 @@
                     :align="Align.LEFT"
                 />
 
-                <div :class="['flex', 'flex-col', 'gap-6']">
-                    <div v-for="feature in features" :key="feature.title" :class="['flex', 'flex-col', 'gap-1']">
+                <div class="flex flex-col gap-6">
+                    <div v-for="feature in features" :key="feature.title" class="flex flex-col gap-1">
                         <Feature :icon="feature.icon" :title="feature.title" :description="feature.description" />
                         <ActionButton
                             :actionType="ButtonActionType.LINK"
@@ -38,8 +38,8 @@
                 </div>
             </div>
 
-            <ContentPlaceholder text="Replace" :class="['h-full', 'min-h-80']" />
-        </div>
+            <ContentPlaceholder text="Replace" class="h-full min-h-80" />
+        </SectionBody>
     </Section>
 </template>
 <script setup lang="ts">
