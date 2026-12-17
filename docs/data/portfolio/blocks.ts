@@ -7,7 +7,7 @@ export const blockList: BlockPortfolioItem[] = [
     {
         title: 'CTA',
         to: `/${DocsAppSlug.DOCS}/${DocsAppSlug.BLOCKS}/cta`,
-        imgUrl: `/images/thumbnails/blocks/hero-section-centered.png`,
+        imgUrl: `/images/thumbnails/blocks/cta-section-left.png`,
     },
     {
         title: 'Features',
@@ -18,5 +18,10 @@ export const blockList: BlockPortfolioItem[] = [
         title: 'Hero',
         to: `/${DocsAppSlug.DOCS}/${DocsAppSlug.BLOCKS}/hero`,
         imgUrl: `/images/thumbnails/blocks/hero-section-centered.png`,
+    },
+    {
+        title: 'Pricing',
+        to: `/${DocsAppSlug.DOCS}/${DocsAppSlug.BLOCKS}/pricing`,
+        imgUrl: `/images/thumbnails/blocks/pricing-section-left-vertically-centered.png`,
     },
 ]
