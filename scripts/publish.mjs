@@ -23,6 +23,7 @@ const steps = [
     "node scripts/check-git-clean.mjs",
     "node scripts/check-npm-auth.mjs",
     `npm run typecheck:${pkg}`,
+    "npm run check:plugin",
     `npm run check:pack -- ${pkg}`,
     `npm version ${bump} --workspace=${name} --no-git-tag-version`,
     `npm publish --workspace=${name} --access public`,
