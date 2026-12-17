@@ -1,15 +1,16 @@
 {
     "name": "air-ui",
-    "version": "0.1.0",
-    "description": "Build Nuxt apps with the AirUI design system: docs MCP server, usage and setup skills, and a check for hardcoded colors.",
+    "version": "0.2.0",
+    "description": "Build Nuxt apps with the AirUI design system: docs and installed-version MCP servers, usage, forms, migration, upgrade and audit skills, and checks for hardcoded colors and enum strings.",
     "author": {
         "name": "imaginario27"
     },
     "homepage": "https://air-ui.netlify.app/docs/getting-started/agents/claude-code-plugin",
     "repository": "https://github.com/imaginario27/air-ui",
     "license": "MIT",
+    "privacyPolicyUrl": "https://air-ui.netlify.app/privacy",
     "keywords": ["airui", "design-system", "nuxt", "vue", "tailwind"],
     "network": {
-        "hosts": ["air-ui.netlify.app"]
+        "hosts": ["air-ui.netlify.app", "unpkg.com", "registry.npmjs.org"]
     }
 }

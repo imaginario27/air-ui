@@ -3,6 +3,10 @@
         "airui": {
             "type": "http",
             "url": "https://air-ui.netlify.app/mcp"
+        },
+        "airui-local": {
+            "command": "node",
+            "args": ["${CLAUDE_PLUGIN_ROOT}/servers/local/server.mjs"]
         }
     }
 }
