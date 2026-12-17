@@ -2,7 +2,7 @@ export const blockList: BlockPortfolioItem[] = [
     // HERO
     {
         isSectionTitle: true,
-        title: 'Sections',
+        title: 'Landing page',
     },
     {
         title: 'Contact',
