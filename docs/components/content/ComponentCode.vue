@@ -2,33 +2,60 @@
     <div>
         <!-- Switchers -->
         <div 
-            v-if="isCodePreviewEnabled || isPlaygroundEnabled"
+            v-if="isCodePreviewEnabled || isPlaygroundEnabled || enableExport"
             :class="[
                 'w-full',
                 'flex',
+                'items-center',
                 'gap-6',
                 'mb-2',
-                'justify-end',
+                'justify-between',
             ]"
         >
-            <SwitchField 
-                v-if="isCodePreviewEnabled"
-                id="show-code"
-                v-model="showCode"
-                label="View code"
-                checkboxWrapperClass="!w-fit"
-                labelClass="font-semibold"
-                class="!w-fit"
-            />
-            <SwitchField 
-                v-if="options.length && isPlaygroundEnabled"
-                id="show-playground"
-                v-model="showPlayground"
-                label="Show playground"
-                checkboxWrapperClass="!w-fit"
-                labelClass="font-semibold"
-                class="!w-fit"
-            />
+            <div class="flex items-center gap-6">
+                <SwitchField
+                    v-if="isCodePreviewEnabled"
+                    id="show-code"
+                    v-model="showCode"
+                    label="View code"
+                    checkboxWrapperClass="!w-fit"
+                    labelClass="font-semibold"
+                    class="!w-fit"
+                />
+                <SwitchField
+                    v-if="options.length && isPlaygroundEnabled"
+                    id="show-playground"
+                    v-model="showPlayground"
+                    label="Show playground"
+                    checkboxWrapperClass="!w-fit"
+                    labelClass="font-semibold"
+                    class="!w-fit"
+                />
+            </div>
+
+            <div
+                v-if="enableExport && !showCode"
+                class="flex gap-2 ml-auto"
+            >
+                <ActionIconButton
+                    :styleType="ButtonStyleType.NEUTRAL_OUTLINED"
+                    :size="ButtonSize.SM"
+                    :responsiveSize="true"
+                    icon="mdi:content-copy"
+                    ariaLabel="Copy component as image"
+                    :disabled="isExporting"
+                    @click="copyAsImage"
+                />
+                <ActionIconButton
+                    :styleType="ButtonStyleType.NEUTRAL_OUTLINED"
+                    :size="ButtonSize.SM"
+                    :responsiveSize="true"
+                    icon="mdi:download"
+                    ariaLabel="Download component as PNG"
+                    :disabled="isExporting"
+                    @click="downloadAsPng"
+                />
+            </div>
         </div>
         
         <!-- Main container wrapper -->
@@ -127,31 +154,6 @@
                     'rounded',
                 ]"
             >
-                <!-- Export actions -->
-                <div
-                    v-if="enableExport"
-                    class="absolute right-0 top-0 z-10 m-2 flex gap-2"
-                >
-                    <ActionIconButton
-                        :styleType="ButtonStyleType.NEUTRAL_OUTLINED"
-                        :size="ButtonSize.SM"
-                        :responsiveSize="true"
-                        icon="mdi:content-copy"
-                        ariaLabel="Copy component as image"
-                        :disabled="isExporting"
-                        @click="copyAsImage"
-                    />
-                    <ActionIconButton
-                        :styleType="ButtonStyleType.NEUTRAL_OUTLINED"
-                        :size="ButtonSize.SM"
-                        :responsiveSize="true"
-                        icon="mdi:download"
-                        ariaLabel="Download component as PNG"
-                        :disabled="isExporting"
-                        @click="downloadAsPng"
-                    />
-                </div>
-
                 <template v-if="props.hasResizeHandler">
                     <iframe
                         ref="previewIframeRef"
@@ -455,6 +457,10 @@ const previewIframeSrcDoc = `<!doctype html>
             background: transparent;
         }
 
+        html {
+            scrollbar-gutter: auto !important;
+        }
+
         #component-code-iframe-root {
             width: 100%;
         }
@@ -722,6 +728,10 @@ const syncPreviewToIframe = async () => {
 const onPreviewIframeLoad = () => {
     void syncPreviewToIframe()
 }
+
+onMounted(() => {
+    void syncPreviewToIframe()
+})
 
 onBeforeUnmount(() => {
     stopResize()
