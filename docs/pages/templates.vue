@@ -1,10 +1,10 @@
 <template>
     <PageHero
         :title="title"
-        description="Explore full-page templates such as error pages, ready to copy and adapt to your project."
+        description="Explore full-page templates such as login, sign up and error pages, ready to copy and adapt to your project."
         badge="Template library"
         badgeIcon="mdi:file-document-outline"
-        backgroundImage="/images/components-hero-bg.webp"
+        backgroundImage="/images/templates-hero-bg.webp"
     >
         <!-- Category chips -->
         <div v-if="categories.length" class="flex flex-wrap gap-2">

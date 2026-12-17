@@ -4,7 +4,7 @@
         description="Explore responsive, ready-to-use UI blocks such as heroes, pricing, testimonials and more."
         badge="Block library"
         badgeIcon="mdi:application-parentheses-outline"
-        backgroundImage="/images/components-hero-bg.webp"
+        backgroundImage="/images/blocks-hero-bg.webp"
     >
         <!-- Category chips -->
         <div v-if="categories.length" class="flex flex-wrap gap-2">
