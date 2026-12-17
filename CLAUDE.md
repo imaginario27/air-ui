@@ -56,6 +56,23 @@ Before writing any new util, composable, store, component, enum, or type, **sear
 6. Register the page in [docs/data/portfolio/components.ts](docs/data/portfolio/components.ts) (the sidebar in [docs/data/menu-items/sidebar/](docs/data/menu-items/sidebar/) derives from it). Keep entries in alphabetical order by `title` within their section (same for [docs/data/portfolio/utils.ts](docs/data/portfolio/utils.ts) when adding utils). Use the `docs-page` skill for steps 4–6.
 7. Do NOT add a changeset: it is generated automatically on publish (see GUARDRAILS #22).
 
+## Required composition architectures
+
+Some components only work with a fixed parent/child structure. Before writing or editing any of them, invoke the matching skill and follow it exactly:
+
+- `Section` (pages, docs blocks, heroes, features) → `section-architecture`
+- `Form` / `DataDetails` and any `*Field` usage → `form-architecture`
+- `Table` → `table-architecture`
+- `Card` and card grids → `card-architecture`
+- `ModalDialog` and modal variants → `modal-architecture`
+- `TabsContainer` / `TabBar` → `tabs-architecture`
+- `DropdownMenu`, `ContextMenu`, `DropdownSelect` → `dropdown-architecture`
+- `NavSidebar` → `nav-sidebar-architecture`
+- `List`, `VerticalStepper`, `Timeline` → `list-architecture`
+- `Accordion` / `AccordionGroup` → `accordion-architecture`
+
+Tailwind classes: up to 3 classes go in a plain `class="…"` string; more than 3 go in a `:class="[…]"` array.
+
 ## Common Claude mistakes to avoid
 
 1. Writing `<script setup lang="ts">` with TS-generic `defineProps<{…}>()`. This repo uses runtime `defineProps({ key: { type: …, default: …, validator: … } })` with `PropType<T>` casts. Match the existing style.
