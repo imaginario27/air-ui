@@ -26,10 +26,13 @@ items:
     what-it-does: "Lists available docs pages with title, path, and description."
 
   - tool: "search_docs"
-    what-it-does: "Searches docs pages by keyword."
+    what-it-does: "Searches docs pages by keywords. Every word must appear in the page, and title matches rank first."
 
   - tool: "get_doc_page"
     what-it-does: "Fetches full content for a specific docs path."
+
+  - tool: "get_component_api"
+    what-it-does: "Returns the props, enums with the members to bind, slots and emits of a component as JSON."
 ---
 ::
 
@@ -179,6 +182,7 @@ After configuration, try prompts like:
 
 - "List all Air UI documentation pages"
 - "Search docs for MCP server"
+- "Get the API of the ActionButton component"
 - "Get the full page for `/docs/getting-started/installation-from-existing`"
 - "Explain how to install Air UI in an existing Nuxt project"
 - "Generate a practical example from the installation docs"
