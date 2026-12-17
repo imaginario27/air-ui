@@ -2,60 +2,33 @@
     <div>
         <!-- Switchers -->
         <div 
-            v-if="isCodePreviewEnabled || isPlaygroundEnabled || enableExport"
+            v-if="isCodePreviewEnabled || isPlaygroundEnabled"
             :class="[
                 'w-full',
                 'flex',
-                'items-center',
                 'gap-6',
                 'mb-2',
-                'justify-between',
+                isBlocksPage ? 'justify-start' : 'justify-end',
             ]"
         >
-            <div class="flex items-center gap-6">
-                <SwitchField
-                    v-if="isCodePreviewEnabled"
-                    id="show-code"
-                    v-model="showCode"
-                    label="View code"
-                    checkboxWrapperClass="!w-fit"
-                    labelClass="font-semibold"
-                    class="!w-fit"
-                />
-                <SwitchField
-                    v-if="options.length && isPlaygroundEnabled"
-                    id="show-playground"
-                    v-model="showPlayground"
-                    label="Show playground"
-                    checkboxWrapperClass="!w-fit"
-                    labelClass="font-semibold"
-                    class="!w-fit"
-                />
-            </div>
-
-            <div
-                v-if="enableExport && !showCode"
-                class="flex gap-2 ml-auto"
-            >
-                <ActionIconButton
-                    :styleType="ButtonStyleType.NEUTRAL_OUTLINED"
-                    :size="ButtonSize.SM"
-                    :responsiveSize="true"
-                    icon="mdi:content-copy"
-                    ariaLabel="Copy component as image"
-                    :disabled="isExporting"
-                    @click="copyAsImage"
-                />
-                <ActionIconButton
-                    :styleType="ButtonStyleType.NEUTRAL_OUTLINED"
-                    :size="ButtonSize.SM"
-                    :responsiveSize="true"
-                    icon="mdi:download"
-                    ariaLabel="Download component as PNG"
-                    :disabled="isExporting"
-                    @click="downloadAsPng"
-                />
-            </div>
+            <SwitchField
+                v-if="isCodePreviewEnabled"
+                id="show-code"
+                v-model="showCode"
+                label="View code"
+                checkboxWrapperClass="!w-fit"
+                labelClass="font-semibold"
+                class="!w-fit"
+            />
+            <SwitchField
+                v-if="options.length && isPlaygroundEnabled"
+                id="show-playground"
+                v-model="showPlayground"
+                label="Show playground"
+                checkboxWrapperClass="!w-fit"
+                labelClass="font-semibold"
+                class="!w-fit"
+            />
         </div>
         
         <!-- Main container wrapper -->
@@ -154,6 +127,37 @@
                     'rounded',
                 ]"
             >
+                <!-- Export actions -->
+                <div
+                    v-if="enableExport"
+                    class="absolute right-0 top-0 z-10 m-2 flex gap-2"
+                >
+                    <DropdownMenu :items="copyMenuItems" :position="DropdownPosition.BOTTOM_RIGHT" :positionYOffset="4">
+                        <template #activator>
+                            <ActionIconButton
+                                :styleType="ButtonStyleType.NEUTRAL_OUTLINED"
+                                :size="ButtonSize.SM"
+                                :responsiveSize="true"
+                                icon="mdi:content-copy"
+                                ariaLabel="Copy options"
+                                :disabled="isExporting"
+                            />
+                        </template>
+                    </DropdownMenu>
+                    <DropdownMenu :items="downloadMenuItems" :position="DropdownPosition.BOTTOM_RIGHT" :positionYOffset="4">
+                        <template #activator>
+                            <ActionIconButton
+                                :styleType="ButtonStyleType.NEUTRAL_OUTLINED"
+                                :size="ButtonSize.SM"
+                                :responsiveSize="true"
+                                icon="mdi:cloud-download-outline"
+                                ariaLabel="Download options"
+                                :disabled="isExporting"
+                            />
+                        </template>
+                    </DropdownMenu>
+                </div>
+
                 <template v-if="props.hasResizeHandler">
                     <iframe
                         ref="previewIframeRef"
@@ -741,6 +745,10 @@ onBeforeUnmount(() => {
 // Export the rendered component as an image
 const { $toast } = useNuxtApp()
 
+// Route
+const route = useRoute()
+const isBlocksPage = computed(() => route.path.includes('/blocks/'))
+
 // html-to-image does not inline styles on SVG shapes, so classes such as
 // `stroke-*` would be lost in the export. Inline their computed paint
 // properties for the capture and restore the original attributes afterwards.
@@ -851,6 +859,35 @@ const copyAsImage = () => runExport(async blob => {
         toastId: 'component-code-export-success',
     })
 }, 'Failed to copy the component as image.')
+
+const copyCode = async () => {
+    await navigator.clipboard.writeText(rawCode.value)
+
+    $toast.success('Code copied to clipboard!', {
+        toastId: 'component-code-export-success',
+    })
+}
+
+const downloadVueFile = () => {
+    const fileName = props.srcDir?.split('/').pop() || 'Component.vue'
+
+    const url = URL.createObjectURL(new Blob([rawCode.value], { type: 'text/plain' }))
+    const link = document.createElement('a')
+    link.download = fileName
+    link.href = url
+    link.click()
+    URL.revokeObjectURL(url)
+}
+
+const copyMenuItems: DropdownMenuItem[] = [
+    { text: 'Copy code', icon: 'mdi:code-tags', callback: copyCode },
+    { text: 'Copy as PNG', icon: 'mdi:image-outline', callback: copyAsImage },
+]
+
+const downloadMenuItems: DropdownMenuItem[] = [
+    { text: 'Download .vue file', icon: 'mdi:vuejs', callback: downloadVueFile },
+    { text: 'Download PNG', icon: 'mdi:image-outline', callback: downloadAsPng },
+]
 
 // Dynamic component
 const designSystemComponents = import.meta.glob<{ default: Component }>(

@@ -5,6 +5,11 @@ export const blockList: BlockPortfolioItem[] = [
         title: 'Sections',
     },
     {
+        title: 'CTA',
+        to: `/${DocsAppSlug.DOCS}/${DocsAppSlug.BLOCKS}/cta`,
+        imgUrl: `/images/thumbnails/blocks/hero-section-centered.png`,
+    },
+    {
         title: 'Features',
         to: `/${DocsAppSlug.DOCS}/${DocsAppSlug.BLOCKS}/features`,
         imgUrl: `/images/thumbnails/blocks/features-section-split-right-grid.png`,
