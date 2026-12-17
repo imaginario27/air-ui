@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Audits the .vue files of a project that uses AirUI. Usage: node audit.mjs [dir] [--json]
+// Audits the .vue files of a project that uses AirUI. Usage: node audit.mjs [dir] [--json]. The default output is markdown.
 // Reports hardcoded colors, enum values written as strings and unnecessary imports (the rules of the
 // PostToolUse hook), plus informational checks: native form elements that AirUI replaces, helpers
 // that air-ui-utils already exports and components used outside their required structure (Section,
@@ -140,24 +140,34 @@ const audit = (root) => {
     }
 }
 
+// Tags such as <Card> would be read as HTML in markdown: show them as code.
+const codeTags = (message) => message.replace(/<[^<>\n]+>/g, (tag) => `\`${tag}\``)
+
 const toText = (report) => {
     const lines = [
-        `AirUI audit of ${report.root} (air-ui-ds ${report.installed.ds ?? 'not installed'})`,
-        `Scanned ${report.scanned} .vue files, ${report.files.length} with findings.`,
+        '# AirUI audit',
+        '',
+        `- **Project:** \`${report.root}\``,
+        `- **air-ui-ds:** ${report.installed.ds ?? 'not installed'}`,
+        `- **Scanned:** ${report.scanned} \`.vue\` files, ${report.files.length} with findings`,
     ]
 
-    if (!report.declaredDependency) lines.push('Note: @imaginario27/air-ui-ds is not a dependency of this project.')
-    if (report.enumRuleSkipped) lines.push('Note: AirUI is not installed, so enum values written as strings were not checked.')
+    if (!report.declaredDependency) lines.push('', '> Note: `@imaginario27/air-ui-ds` is not a dependency of this project.')
+    if (report.enumRuleSkipped) lines.push('', '> Note: AirUI is not installed, so enum values written as strings were not checked.')
 
+    const counts = Object.entries(report.summary)
+    if (counts.length === 0) return [...lines, '', 'No findings.'].join('\n')
+
+    lines.push('', '## Summary', '', '| Rule | Findings |', '| --- | ---: |')
+    for (const [rule, count] of counts) lines.push(`| \`${rule}\` | ${count} |`)
+
+    lines.push('', '## Findings')
     for (const { file, findings } of report.files) {
-        lines.push('', file)
+        lines.push('', `### \`${file}\``, '')
         for (const finding of findings) {
-            lines.push(`  ${finding.lines.map((line) => `L${line}`).join(',')} [${finding.rule}] ${finding.message}`)
+            lines.push(`- **${finding.lines.map((line) => `L${line}`).join(', ')}** \`${finding.rule}\`: ${codeTags(finding.message)}`)
         }
     }
-
-    const counts = Object.entries(report.summary).map(([rule, count]) => `${rule}: ${count}`)
-    lines.push('', counts.length ? `Summary: ${counts.join(', ')}` : 'No findings.')
 
     return lines.join('\n')
 }
