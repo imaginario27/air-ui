@@ -54,4 +54,13 @@ export const blockList: BlockPortfolioItem[] = [
         to: `/${DocsAppSlug.DOCS}/${DocsAppSlug.BLOCKS}/testimonials`,
         imgUrl: `/images/thumbnails/blocks/testimonials-section-centered.png`,
     },
+    {
+        isSectionTitle: true,
+        title: 'Layout',
+    },
+    {
+        title: 'Footer',
+        to: `/${DocsAppSlug.DOCS}/${DocsAppSlug.BLOCKS}/footer`,
+        imgUrl: `/images/thumbnails/blocks/footer-section-horizontal-columns.png`,
+    },
 ]
