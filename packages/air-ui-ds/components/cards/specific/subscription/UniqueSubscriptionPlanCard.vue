@@ -11,7 +11,7 @@
                 </div>
 
                 <List :layout="ListLayout.GRID" :cols="2">
-                    <ListItem v-for="item in features" :key="item" icon="mdi:check">
+                    <ListItem v-for="item in features" :key="item" markerIcon="mdi:check">
                         {{ item }}
                     </ListItem>
                 </List>
