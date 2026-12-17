@@ -32,7 +32,10 @@ items:
     what-it-does: "Fetches full content for a specific docs path."
 
   - tool: "get_component_api"
-    what-it-does: "Returns the props, enums with the members to bind, slots and emits of a component as JSON."
+    what-it-does: "Returns the props, enums with the members to bind, slots, emits and a ready-to-use example of a component as JSON."
+
+  - tool: "get_design_tokens"
+    what-it-does: "Lists the design tokens with the Tailwind utility to use, filtered by type or by a word."
 ---
 ::
 
@@ -183,6 +186,7 @@ After configuration, try prompts like:
 - "List all Air UI documentation pages"
 - "Search docs for MCP server"
 - "Get the API of the ActionButton component"
+- "Which design token should I use for a danger background?"
 - "Get the full page for `/docs/getting-started/installation-from-existing`"
 - "Explain how to install Air UI in an existing Nuxt project"
 - "Generate a practical example from the installation docs"

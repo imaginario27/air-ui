@@ -26,6 +26,7 @@ export interface ComponentApi {
     props: ComponentApiProp[]
     slots: Record<string, unknown>[]
     emits: string[]
+    example?: string
 }
 
 const parseAttr = <T>(attrs: Attrs, key: string, fallback: T): T => {
@@ -56,11 +57,64 @@ export const toEnumMember = (text: unknown): string =>
         .replace(/[^A-Z0-9]+/g, '_')
         .replace(/^_+|_+$/g, '')
 
+const MAX_EXAMPLE_PROPS = 8
+const MAX_INLINE_EXAMPLE_LENGTH = 80
+
+const unquote = (text: string | undefined) => text?.replace(/^['"]|['"]$/g, '')
+
+// `name="value"` or `:name="..."` for a demo prop, or null when it is the default or not worth showing.
+const toExampleAttribute = (name: string, value: unknown, prop?: ComponentApiProp): string | null => {
+    if (value === null || value === undefined || value === '') return null
+
+    const member = prop?.options?.find((option) => option.value === value)?.member
+    if (member) return prop?.default === member ? null : `:${name}="${member}"`
+
+    if (unquote(prop?.default) === String(value)) return null
+
+    if (typeof value === 'string') return value.includes('"') ? null : `${name}="${value}"`
+    if (typeof value === 'number') return `:${name}="${value}"`
+    // A `false` only matters when the default is `true` (a `null` default means "not set")
+    if (value === true || (value === false && unquote(prop?.default) === 'true')) return `:${name}="${value}"`
+
+    return null
+}
+
+// Snippet with the props the docs demo sets to something other than their default,
+// enum values bound to their members.
+export const buildExample = (
+    source: string | undefined,
+    demoProps: Record<string, unknown>,
+    props: ComponentApiProp[],
+): string | undefined => {
+    const tag = source
+        ?.split('/')
+        .pop()
+        ?.replace(/\.vue$/, '')
+    if (!tag) return undefined
+
+    const byName = new Map<string, ComponentApiProp>()
+    for (const prop of props) if (!prop.component && !byName.has(prop.name)) byName.set(prop.name, prop)
+
+    const attributes = Object.entries(demoProps)
+        .map(([name, value]) => toExampleAttribute(name, value, byName.get(name)))
+        .filter((attribute): attribute is string => attribute !== null)
+        .slice(0, MAX_EXAMPLE_PROPS)
+
+    if (attributes.length === 0) return `<${tag} />`
+
+    const inline = `<${tag} ${attributes.join(' ')} />`
+
+    return inline.length <= MAX_INLINE_EXAMPLE_LENGTH
+        ? inline
+        : `<${tag}\n${attributes.map((attribute) => `    ${attribute}`).join('\n')}\n/>`
+}
+
 export const extractComponentApi = (nodes: MinimarkNode[]): ComponentApi => {
     const sources: string[] = []
     const enums: Record<string, string> = {}
     const items: Record<string, ItemOption[]> = {}
     const emits = new Set<string>()
+    let demoProps: Record<string, unknown> | undefined
     const propTables: { component?: string; rows: PropRow[] }[] = []
     const slots: Record<string, unknown>[] = []
 
@@ -93,6 +147,7 @@ export const extractComponentApi = (nodes: MinimarkNode[]): ComponentApi => {
                 if (Array.isArray(options)) items[prop] ??= options
             }
             for (const name of Object.keys(parseAttr<Record<string, unknown>>(attrs, 'emits', {}))) emits.add(name)
+            demoProps ??= parseAttr<Record<string, unknown>>(attrs, 'props', {})
             return
         }
 
@@ -139,5 +194,7 @@ export const extractComponentApi = (nodes: MinimarkNode[]): ComponentApi => {
         }),
     )
 
-    return { sources, props, slots, emits: [...emits] }
+    const example = demoProps ? buildExample(sources[0], demoProps, props) : undefined
+
+    return { sources, props, slots, emits: [...emits], ...(example ? { example } : {}) }
 }
