@@ -1,0 +1,99 @@
+<template>
+    <div class="grid w-full md:grid-cols-2">
+        <div
+            :class="[
+                'hidden',
+                'items-center',
+                'justify-center',
+                'md:flex',
+                'bg-[url(/images/auth-bg.jpg)]',
+                'bg-cover',
+                'bg-center',
+                'md:min-h-screen',
+            ]"
+        >
+            <img src="/images/logo/air-ui-logo-white.svg" alt="AirUI" class="h-12" />
+        </div>
+
+        <div
+            :class="[
+                'flex',
+                'flex-col',
+                'items-center',
+                'justify-center',
+                'gap-8',
+                'px-content-side-padding-mobile',
+                'py-section-lg',
+            ]"
+        >
+            <img src="/images/logo/air-ui-logo-color.svg" alt="AirUI" class="h-10 md:hidden" />
+            <div class="flex w-full max-w-sm flex-col items-center gap-6">
+                <Heading
+                    title="Forgot your password?"
+                    description="Enter your email and we'll send you a link to reset it."
+                    headingTag="h1"
+                    :size="HeadingSize.SM"
+                    :align="Align.CENTER"
+                />
+
+                <Form @submit="submit">
+                    <FormRow>
+                        <InputField
+                            id="forgot-password-email"
+                            v-model="formData.email"
+                            v-model:error="formErrors.email"
+                            :validator="validateEmail"
+                            type="email"
+                            label="Email"
+                            icon="mdi:email-outline"
+                            placeholder="sarah.wilder@greensource.org"
+                            autocomplete="email"
+                            required
+                        />
+                    </FormRow>
+                    <FormActions>
+                        <ActionButton
+                            :styleType="ButtonStyleType.NEUTRAL_OUTLINED"
+                            :iconPosition="IconPosition.LEFT"
+                            icon="mdi:keyboard-backspace"
+                            text="Go back"
+                            isFullWidth
+                        />
+                        <ActionButton
+                            type="submit"
+                            :styleType="ButtonStyleType.PRIMARY_BRAND_FILLED"
+                            text="Send reset link"
+                            isFullWidth
+                        />
+                    </FormActions>
+                </Form>
+
+                <p class="text-center text-sm text-text-neutral-subtle">
+                    Remember your password?
+                    <NavLink text="Login" to="#" />
+                </p>
+            </div>
+        </div>
+    </div>
+</template>
+
+<script setup lang="ts">
+// States
+const formData = reactive({
+    email: '',
+})
+
+// Validators
+const { formErrors, validateFormFields } = useForm({
+    formData,
+    requiredFields: ['email'],
+    validators: {
+        email: validateEmail,
+    },
+})
+
+// Methods
+const submit = () => {
+    if (!validateFormFields()) return
+}
+</script>
