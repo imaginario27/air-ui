@@ -180,6 +180,10 @@ const mainHeaderMenu = computed<MenuItem[]>(() => [
         to: `/${DocsAppSlug.COMPONENTS}`,
     },
     {
+        text: 'Blocks',
+        to: `/${DocsAppSlug.BLOCKS}`,
+    },
+    {
         text: 'Releases',
         to: `/releases`,
     },
