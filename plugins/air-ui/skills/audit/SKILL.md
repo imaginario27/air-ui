@@ -1,6 +1,6 @@
 ---
 name: audit
-description: Audit a project that uses the AirUI design system and report what does not follow it: hardcoded colors, enum values written as strings, unnecessary imports, native buttons and inputs that AirUI replaces, and helpers that air-ui-utils already provides. Use when the user asks to audit, review, check or clean up their UI against AirUI, or runs /air-ui:audit. Read-only until the user approves the fixes.
+description: Audit a project that uses the AirUI design system and report what does not follow it: hardcoded colors, enum values written as strings, unnecessary imports, native buttons and inputs that AirUI replaces, components used outside their required structure, and helpers that air-ui-utils already provides. Use when the user asks to audit, review, check or clean up their UI against AirUI, or runs /air-ui:audit. Read-only until the user approves the fixes.
 ---
 
 # Auditing a project against AirUI
@@ -24,6 +24,7 @@ The script only reads `.vue` files and skips `node_modules`, `.nuxt`, `.output` 
 | `imports` | `import ... from '@imaginario27/air-ui-ds/...'` | Mechanical: delete the import, the name is auto-imported. |
 | `native-elements` | `<button>`, `<input>`, `<select>`, `<textarea>` | Needs judgement. Read the component with `get_installed_component_api` and check that it covers the use. Leave the native element when it is deliberate (a hidden file input, a custom widget). |
 | `duplicated-helpers` | The file defines a function with the name of an `air-ui-utils` export | Check the signature with `get_installed_util`. Replace only when the behavior is the same. |
+| `architecture` | A component used outside its required structure: content that is not `SectionBody`/`CardBody` directly inside `Section`/`Card`, a `*Field` outside `FormRow` in a file that builds a `Form`, raw `<table>`/`<tr>`/`<td>`, a `Table` without `TableWrapper` | Needs judgement. Wrap the content in the missing part (`SectionBody`, `CardBody`, `FormRow`, `TableWrapper`). The `Table` and `TableWrapper` check is per file: ignore it when the wrapper is in the parent component. |
 
 ## 3. Report and ask
 

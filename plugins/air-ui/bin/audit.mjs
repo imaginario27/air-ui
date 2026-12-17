@@ -1,11 +1,13 @@
 #!/usr/bin/env node
 // Audits the .vue files of a project that uses AirUI. Usage: node audit.mjs [dir] [--json]
 // Reports hardcoded colors, enum values written as strings and unnecessary imports (the rules of the
-// PostToolUse hook), plus two informational checks: native form elements that AirUI replaces and
-// helpers that air-ui-utils already exports. It only reads files.
+// PostToolUse hook), plus informational checks: native form elements that AirUI replaces, helpers
+// that air-ui-utils already exports and components used outside their required structure (Section,
+// Card, Form, Table). It only reads files.
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, relative, resolve } from 'node:path'
 import { analyzeText, loadEnumMap } from '../hooks/lib/analyze.mjs'
+import { checkArchitecture } from '../servers/local/lib/architecture.mjs'
 import { listComponents } from '../servers/local/lib/parse-component.mjs'
 import { listExports } from '../servers/local/lib/parse-exports.mjs'
 import { findPackage, getProjectRange } from '../servers/local/lib/resolve-package.mjs'
@@ -117,6 +119,7 @@ const audit = (root) => {
                 message: finding.label ?? finding.message,
             })),
             ...findNativeElements(text, availableComponents),
+            ...checkArchitecture(withoutScripts(text), availableComponents),
             ...findDuplicatedHelpers(text, utils),
         ]
 

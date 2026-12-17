@@ -64,3 +64,60 @@ describe('audit', () => {
         assert.deepEqual(byRule('duplicated-helpers').lines, [8])
     })
 })
+
+describe('audit: component architecture', () => {
+    const project = mkdtempSync(join(tmpdir(), 'airui-arch-'))
+    writeFileSync(join(project, 'package.json'), JSON.stringify({ dependencies: { '@imaginario27/air-ui-ds': '^1.0.0' } }))
+    writeFileSync(
+        join(project, 'Bad.vue'),
+        [
+            '<template>',
+            '  <Section>',
+            '    <div>loose</div>',
+            '  </Section>',
+            '  <Card>',
+            '    <p>loose</p>',
+            '  </Card>',
+            '  <Form>',
+            '    <InputField id="a" />',
+            '    <FormRow><InputField id="b" /></FormRow>',
+            '  </Form>',
+            '  <Table><TableRow /></Table>',
+            '  <table><tr><td>x</td></tr></table>',
+            '</template>',
+        ].join('\n'),
+    )
+    writeFileSync(
+        join(project, 'Good.vue'),
+        [
+            '<template>',
+            '  <Section>',
+            '    <SectionBody><div>ok</div></SectionBody>',
+            '    <template v-if="x"><SectionFooter /></template>',
+            '  </Section>',
+            '  <Card><CardBody><p>ok</p></CardBody></Card>',
+            '  <Form><FormRow><InputField id="a" /><SelectField id="b" /></FormRow></Form>',
+            '  <TableWrapper><Table><TableHeader /><TableBody /></Table></TableWrapper>',
+            '</template>',
+        ].join('\n'),
+    )
+
+    after(() => rmSync(project, { recursive: true, force: true }))
+
+    const report = JSON.parse(
+        spawnSync(process.execPath, [AUDIT, project, '--json'], {
+            encoding: 'utf8',
+            env: { ...process.env, AIRUI_DS_PATH: DS_ROOT, AIRUI_UTILS_PATH: UTILS_ROOT },
+        }).stdout,
+    )
+
+    it('reports only the file that breaks a structure', () => {
+        assert.deepEqual(report.files.map((item) => item.file), ['Bad.vue'])
+    })
+
+    it('flags loose children, fields outside FormRow and raw table markup with their lines', () => {
+        const lines = report.files[0].findings.filter((finding) => finding.rule === 'architecture').map((finding) => finding.lines[0])
+
+        assert.deepEqual(lines, [3, 6, 9, 13, 12])
+    })
+})
