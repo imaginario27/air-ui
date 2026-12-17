@@ -15,6 +15,11 @@ export const docTabs: TabItem[] = [
         icon: 'mdi:application-parentheses-outline',
     },
     {
+        text: 'Templates',
+        to: `/${DocsAppSlug.DOCS}/${DocsAppSlug.TEMPLATES}`,
+        icon: 'mdi:file-document-outline',
+    },
+    {
         text: 'Utils',
         to: `/${DocsAppSlug.DOCS}/${DocsAppSlug.UTILS}`,
         icon: 'mdi:tools',

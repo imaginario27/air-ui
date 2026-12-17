@@ -116,6 +116,7 @@
                 v-if="!showCode"
                 :data-surface="previewBackground === 'white' ? 'container' : undefined"
                 :class="[
+                    'group/preview',
                     'flex',
                     'relative',
                     'items-center',
@@ -130,7 +131,13 @@
                 <!-- Export actions -->
                 <div
                     v-if="enableExport"
-                    class="absolute right-0 top-0 z-10 m-2 flex gap-2"
+                    :class="[
+                        'absolute right-0 top-0 z-10 m-2 flex gap-2',
+                        'transition-opacity',
+                        'focus-within:opacity-100',
+                        '[@media(hover:hover)]:opacity-0',
+                        '[@media(hover:hover)]:group-hover/preview:opacity-100',
+                    ]"
                 >
                     <DropdownMenu :items="copyMenuItems" :position="DropdownPosition.BOTTOM_RIGHT" :positionYOffset="4">
                         <template #activator>
@@ -662,6 +669,7 @@ const updatePreviewIframeHeight = () => {
     previewIframeHeight.value = Math.max(
         Math.ceil(root.getBoundingClientRect().height),
         root.scrollHeight,
+        isTemplatesPage.value ? TEMPLATE_PREVIEW_MIN_HEIGHT : 0,
     )
 }
 
@@ -747,7 +755,10 @@ const { $toast } = useNuxtApp()
 
 // Route
 const route = useRoute()
-const isBlocksPage = computed(() => route.path.includes('/blocks/'))
+const isBlocksPage = computed(() => route.path.includes('/blocks/') || route.path.includes('/templates/'))
+// Full-page templates need a taller preview than the content they measure
+const isTemplatesPage = computed(() => route.path.includes('/templates/'))
+const TEMPLATE_PREVIEW_MIN_HEIGHT = 720
 
 // html-to-image does not inline styles on SVG shapes, so classes such as
 // `stroke-*` would be lost in the export. Inline their computed paint

@@ -213,6 +213,12 @@ export default defineNuxtConfig({
                 contentCollection: 'content',
                 contentFilters: [{ field: 'path', operator: 'LIKE', value: '/docs/blocks%' }],
             },
+            {
+                title: 'Templates',
+                description: 'Documentation for Air UI page templates',
+                contentCollection: 'content',
+                contentFilters: [{ field: 'path', operator: 'LIKE', value: '/docs/templates%' }],
+            },
         ],
     },
 

@@ -17,6 +17,10 @@ export type BlockPortfolioItem = ComponentPortfolioItem
 
 export type GroupedBlockPortfolioItem = GroupedComponentPortfolioItem
 
+export type TemplatePortfolioItem = ComponentPortfolioItem
+
+export type GroupedTemplatePortfolioItem = GroupedComponentPortfolioItem
+
 export interface GroupedUtilPortfolioItem {
     title: string
     sectionIcon?: string

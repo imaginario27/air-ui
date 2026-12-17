@@ -93,6 +93,7 @@
                 <DropdownSelect
                     v-model="selectedTabRoute"
                     :options="tabSelectOptions"
+                    :type="SelectType.ICON"
                     :size="SelectSize.LG"
                     :class="[!tocLinks.length && 'mt-4', 'mb-4', 'sm:hidden']"
                 />
@@ -184,6 +185,10 @@ const mainHeaderMenu = computed<MenuItem[]>(() => [
         to: `/${DocsAppSlug.BLOCKS}`,
     },
     {
+        text: 'Templates',
+        to: `/${DocsAppSlug.TEMPLATES}`,
+    },
+    {
         text: 'Releases',
         to: `/releases`,
     },
@@ -223,8 +228,11 @@ const tabActiveIndex = computed(() => {
         case path.startsWith(`/${DocsAppSlug.DOCS}/${DocsAppSlug.BLOCKS}`):
             return 2
 
-        case path.startsWith(`/${DocsAppSlug.DOCS}/${DocsAppSlug.UTILS}`):
+        case path.startsWith(`/${DocsAppSlug.DOCS}/${DocsAppSlug.TEMPLATES}`):
             return 3
+
+        case path.startsWith(`/${DocsAppSlug.DOCS}/${DocsAppSlug.UTILS}`):
+            return 4
 
         default:
             return 0
@@ -254,6 +262,9 @@ const selectedTabRoute = computed({
 
             case path.startsWith(`/${DocsAppSlug.DOCS}/${DocsAppSlug.BLOCKS}`):
                 return `/${DocsAppSlug.DOCS}/${DocsAppSlug.BLOCKS}`
+
+            case path.startsWith(`/${DocsAppSlug.DOCS}/${DocsAppSlug.TEMPLATES}`):
+                return `/${DocsAppSlug.DOCS}/${DocsAppSlug.TEMPLATES}`
 
             case path.startsWith(`/${DocsAppSlug.DOCS}/${DocsAppSlug.UTILS}`):
                 return `/${DocsAppSlug.DOCS}/${DocsAppSlug.UTILS}`
