@@ -30,10 +30,7 @@
                 />
             </div>
 
-            <ContentPlaceholder
-                text="Replace"
-                :class="['max-w-sm', 'aspect-4/3', 'mt-6', 'shadow-lg']"
-            />
+            <ContentPlaceholder text="Replace" :class="['max-w-sm', 'aspect-4/3', 'mt-6', 'shadow-lg']" />
         </SectionBody>
     </Section>
 </template>

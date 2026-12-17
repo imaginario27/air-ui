@@ -1,16 +1,7 @@
 <template>
     <Section :spacing="SectionSpacing.MD" :hasSidePadding="false">
         <div :class="['grid', 'items-center', 'gap-12', 'w-full', 'md:grid-cols-2']">
-            <div
-                :class="[
-                    'flex',
-                    'flex-col',
-                    'gap-6',
-                    'px-content-side-padding-mobile',
-                    'md:pl-16',
-                    'md:pr-0',
-                ]"
-            >
+            <div :class="['flex', 'flex-col', 'gap-6', 'px-content-side-padding-mobile', 'md:pl-16', 'md:pr-0']">
                 <h1 :class="['text-5xl', 'sm:text-6xl', 'tracking-tight', 'font-bold']">
                     Build scalable Nuxt interfaces with
                     <span class="text-text-primary-brand-default">AirUI</span>
@@ -41,10 +32,7 @@
                 </div>
             </div>
 
-            <ContentPlaceholder
-                text="Replace"
-                :class="['aspect-video']"
-            />
+            <ContentPlaceholder text="Replace" :class="['aspect-video']" />
         </div>
     </Section>
 </template>

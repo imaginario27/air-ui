@@ -43,10 +43,7 @@
                 </div>
             </div>
 
-            <ContentPlaceholder
-                text="Replace"
-                :class="['min-h-80', 'rounded-none']"
-            />
+            <ContentPlaceholder text="Replace" :class="['min-h-80', 'rounded-none']" />
         </div>
     </Section>
 </template>

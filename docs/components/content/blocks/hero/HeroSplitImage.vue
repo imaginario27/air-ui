@@ -32,10 +32,7 @@
                 </div>
             </div>
 
-            <ContentPlaceholder
-                text="Replace"
-                :class="['aspect-16/10']"
-            />
+            <ContentPlaceholder text="Replace" :class="['aspect-16/10']" />
         </SectionBody>
     </Section>
 </template>
