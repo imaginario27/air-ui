@@ -13,6 +13,9 @@
  *
  *   slug     page slug of the component, e.g. number-field (docs/content/docs/components/<slug>.md)
  *   --zoom   scale of the component, 1 by default. It never goes beyond the maximum content box.
+ *   --path   page path to open instead of /docs/components/<slug> (e.g. /docs/blocks/pricing)
+ *   --width  viewport width in px (1280 by default); raise it so resizable blocks render their desktop layout
+ *   --index  which playground of the page to capture (0 = first)
  *   --out    default: docs/public/images/thumbnails/components/<slug>.png
  *   --preview  default: <os tmp dir>/airui-thumbnail-<slug>-preview.png (the thumbnail on the card color)
  */
@@ -65,42 +68,63 @@ const findBrowser = () => {
 
     try {
         const context = await browser.newContext({
-            viewport: { width: 1280, height: 900 },
+            viewport: { width: Number(option('width', '1280')), height: 900 },
             colorScheme: 'light',
             deviceScaleFactor: PIXEL_RATIO,
             acceptDownloads: true,
         })
         const page = await context.newPage()
 
-        await page.goto(`${base}/docs/components/${slug}`, { waitUntil: 'networkidle', timeout: 180000 })
+        await page.goto(`${base}${option('path', `/docs/components/${slug}`)}`, { waitUntil: 'load', timeout: 180000 })
 
-        const exportButton = page.getByRole('button', { name: 'Download component as PNG' }).first()
+        // The export actions are menu buttons ("Download options"); older versions had a single PNG button
+        const exportButton = page
+            .getByRole('button', { name: /Download options|Download component as PNG/ })
+            .nth(Number(option('index', '0')))
         await exportButton.waitFor({ timeout: 60000 })
+        await exportButton.scrollIntoViewIfNeeded()
         await page.evaluate(() => document.fonts.ready)
         await page.waitForTimeout(800)
 
         const raw = path.join(os.tmpdir(), `airui-thumbnail-${slug}-raw.png`)
-        let rawRatio = PIXEL_RATIO
+        const rawRatio = PIXEL_RATIO
 
-        // The component of the first playground: the sibling of the export actions, inside the preview wrapper
-        const target = exportButton
-            .locator('xpath=ancestor::div[contains(@class, "relative")][1]')
-            .locator(':scope > div[class*="justify-center"] > *')
-            .first()
-
-        if (await target.count()) {
-            // Only the component may paint: clear the background of everything that wraps it
-            await target.evaluate((element) => {
-                for (let node = element.parentElement; node; node = node.parentElement) {
-                    node.style.setProperty('background', 'transparent', 'important')
+        // The first playground: its preview wrapper holds either the component or an iframe (resizable blocks)
+        const playground = exportButton.locator('xpath=ancestor::div[contains(@class, "border-b")][1]')
+        const iframe = playground.locator('iframe[title="Component preview"]')
+        // The export actions float over the preview: hide them so they do not end up in the screenshot
+        await page.addStyleTag({ content: '.dropdown-activator { opacity: 0 !important }' })
+        // Fixed and sticky chrome (headers, sidebars) would be painted over the element while it scrolls into view
+        await page.evaluate(() => {
+            document.querySelectorAll('body *').forEach((element) => {
+                const position = getComputedStyle(element).position
+                if ((position === 'fixed' || position === 'sticky') && !element.querySelector('iframe')) {
+                    element.style.setProperty('visibility', 'hidden', 'important')
                 }
             })
-            await target.screenshot({ path: raw, omitBackground: true })
+        })
+        let target
+        if (await iframe.count()) {
+            const root = iframe.first().contentFrame().locator('#component-code-iframe-root')
+            await root.locator(':scope > div > *').first().waitFor({ timeout: 60000 })
+            await page.waitForTimeout(500)
+            target = root.locator(':scope > div > *').first()
         } else {
-            const [download] = await Promise.all([page.waitForEvent('download'), exportButton.click()])
-            await download.saveAs(raw)
-            rawRatio = 2 // pixelRatio used by the playground export (ComponentCode.vue)
+            target = playground.locator(':scope > div[class*="justify-center"] > *').first()
         }
+
+        if (!(await target.count())) {
+            console.error('Could not find the component rendered by the first playground')
+            process.exit(1)
+        }
+
+        // Only the component may paint: clear the background of everything that wraps it
+        await target.evaluate((element) => {
+            for (let node = element.parentElement; node; node = node.parentElement) {
+                node.style.setProperty('background', 'transparent', 'important')
+            }
+        })
+        await target.screenshot({ path: raw, omitBackground: true })
 
         // Color of the card that shows the thumbnail in the components grid (bg-background-neutral-subtlest/60)
         const [r, g, b] = await page.evaluate(() => {
