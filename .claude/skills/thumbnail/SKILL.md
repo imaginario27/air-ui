@@ -37,3 +37,10 @@ Creates `docs/public/images/thumbnails/components/<slug>.png` and points the reg
 - A thumbnail that already exists is only overwritten when the user asks to redo it.
 - The page must render its playground (`::component-code` with `enableExport` on, which is the default). If the export button is missing, the page has no standard playground: tell the user instead of faking the image.
 - The script needs `playwright-core` and `sharp` (already in the repo's `node_modules`) and a Chromium-based browser. It looks for Chrome or Edge in the usual places; set `CHROME_PATH` to use another.
+
+## Blocks (`docs/public/images/thumbnails/blocks/<block>-section-<variant>.png`)
+
+- Same 572 x 322 transparent canvas, but the inner white panel (the captured block) is always **510 px wide**; its height varies with the content (about 130-240 px). Never let a block end up narrower than 510 px.
+- Capture with `--path /docs/blocks/<slug> --index <n> --width 2000 --out docs/public/images/thumbnails/blocks/<name>.png` (`--index` is the position of the variant's `::component-code` block in the page). The wide viewport makes the block render its desktop layout and keeps it wide enough to reach 510 px.
+- A very tall block (e.g. pricing) is limited by the 260 px height and would end up narrower: raise `--width` (pricing needs 2600) until the panel is 510 px wide. Check the printed size: `-> 510xNNNpx`.
+- Set `imgUrl` in [docs/data/portfolio/blocks.ts](../../../docs/data/portfolio/blocks.ts).
