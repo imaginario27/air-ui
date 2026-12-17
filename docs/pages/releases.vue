@@ -41,6 +41,7 @@
                                     :options="versionSelectOptions"
                                     filterable
                                     label="From"
+                                    :showOptionalLabel="false"
                                 />
 
                                 <SelectField
@@ -49,6 +50,7 @@
                                     :options="versionSelectOptions"
                                     filterable
                                     label="To"
+                                    :showOptionalLabel="false"
                                 />
                             </FormRow>
                         </Form>
