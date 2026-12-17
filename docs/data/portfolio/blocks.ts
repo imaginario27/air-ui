@@ -29,4 +29,9 @@ export const blockList: BlockPortfolioItem[] = [
         to: `/${DocsAppSlug.DOCS}/${DocsAppSlug.BLOCKS}/pricing`,
         imgUrl: `/images/thumbnails/blocks/pricing-section-left-vertically-centered.png`,
     },
+    {
+        title: 'Statistics',
+        to: `/${DocsAppSlug.DOCS}/${DocsAppSlug.BLOCKS}/statistics`,
+        imgUrl: `/images/thumbnails/blocks/statistics-section-centered.png`,
+    },
 ]

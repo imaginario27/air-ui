@@ -10,8 +10,8 @@
                 class="max-w-2xl"
             />
 
-            <div class="flex flex-col items-center gap-2">
-                <div class="flex items-center gap-3">
+            <Form class="max-w-md gap-2!">
+                <FormRow>
                     <InputField
                         id="newsletter-email"
                         type="email"
@@ -19,12 +19,17 @@
                         placeholder="Enter your email"
                         ariaLabel="Email"
                         v-model="email"
-                        class="w-full max-w-72"
+                        class="w-full"
                     />
-                    <ActionButton :styleType="ButtonStyleType.PRIMARY_BRAND_FILLED" text="Subscribe" />
-                </div>
-                <p class="text-sm text-text-neutral-subtle">Privacy policy advise</p>
-            </div>
+                    <ActionButton
+                        type="submit"
+                        :styleType="ButtonStyleType.PRIMARY_BRAND_FILLED"
+                        text="Subscribe"
+                        class="w-full md:w-auto"
+                    />
+                </FormRow>
+                <p class="text-sm text-text-neutral-subtle text-center">Privacy policy advise</p>
+            </Form>
         </SectionBody>
     </Section>
 </template>
