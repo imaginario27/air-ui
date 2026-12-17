@@ -248,6 +248,9 @@ const selectedTabRoute = computed({
             case path.startsWith(`/${DocsAppSlug.DOCS}/${DocsAppSlug.COMPONENTS}`):
                 return `/${DocsAppSlug.DOCS}/${DocsAppSlug.COMPONENTS}`
 
+            case path.startsWith(`/${DocsAppSlug.DOCS}/${DocsAppSlug.BLOCKS}`):
+                return `/${DocsAppSlug.DOCS}/${DocsAppSlug.BLOCKS}`
+
             case path.startsWith(`/${DocsAppSlug.DOCS}/${DocsAppSlug.UTILS}`):
                 return `/${DocsAppSlug.DOCS}/${DocsAppSlug.UTILS}`
 
