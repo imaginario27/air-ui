@@ -25,6 +25,11 @@ export const blockList: BlockPortfolioItem[] = [
         imgUrl: `/images/thumbnails/blocks/hero-section-centered.png`,
     },
     {
+        title: 'Logos',
+        to: `/${DocsAppSlug.DOCS}/${DocsAppSlug.BLOCKS}/logos`,
+        imgUrl: `/images/thumbnails/blocks/logos-section-centered.png`,
+    },
+    {
         title: 'Newsletter',
         to: `/${DocsAppSlug.DOCS}/${DocsAppSlug.BLOCKS}/newsletter`,
         imgUrl: `/images/thumbnails/blocks/newsletter-section-left.png`,
