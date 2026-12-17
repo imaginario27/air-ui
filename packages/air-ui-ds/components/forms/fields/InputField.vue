@@ -71,6 +71,35 @@
         @update:error="emit('update:error', $event)"
     />
 
+    <ColorPickerField
+        v-else-if="isColorType"
+        :id
+        :label
+        :ariaLabel
+        :helpText
+        :helpTextPosition
+        :size
+        :responsiveSize
+        :modelValue="colorValue"
+        :placeholder="colorPlaceholder"
+        :validator
+        :error
+        :readonly
+        :disabled
+        :required
+        :showOptionalLabel
+        :optionalLabel
+        :transparent
+        :autoFlip
+        :glowColorMode
+        :glowTrigger
+        :glowType
+        :glowOpacity
+        :glowSize
+        @update:model-value="handleColorUpdate"
+        @update:error="emit('update:error', $event)"
+    />
+
     <div v-else :class="['flex flex-col', 'w-full', 'gap-2']">
         <div v-if="label" class="w-full flex gap-2 justify-between">
             <!-- Label -->
@@ -99,9 +128,9 @@
                 'rounded-md',
                 'transition-all',
                 'text-text-default',
-                type === 'color' ? 'px-1.5' : [icon ? 'pl-3' : 'pl-4', resolvedSuffixIcon ? 'pr-3' : 'pr-4'],
+                icon ? 'pl-3' : 'pl-4',
+                resolvedSuffixIcon ? 'pr-3' : 'pr-4',
                 inputSizeClass,
-                type === 'color' && 'w-fit',
                 hasError ? 'border-border-error text-text-error' : 'border-border-default',
                 isFocused && 'ring-2 focus-within:ring-inset focus-within:ring-border-primary-brand-default',
                 disabled ? 'bg-background-neutral-disabled' : !transparent && 'bg-background-field',
@@ -132,12 +161,6 @@
                     'bg-transparent',
                     'text-sm',
                     'placeholder-text-neutral-subtler',
-                    type === 'color' && [
-                        '!w-[28px] !h-[24px] border-0 hover:cursor-pointer',
-                        '[&::-webkit-color-swatch-wrapper]:p-0',
-                        '[&::-webkit-color-swatch]:rounded-md [&::-webkit-color-swatch]:border-0',
-                        '[&::-moz-color-swatch]:rounded-md [&::-moz-color-swatch]:border-0',
-                    ],
                     disabled && 'cursor-not-allowed',
                     inputClass,
                 ]"
@@ -147,29 +170,6 @@
                 @focus="handleFocus"
                 @blur="handleBlur"
                 @input="handleInput"
-            />
-
-            <!-- Color info -->
-            <input
-                v-if="type === 'color'"
-                :value="colorText"
-                type="text"
-                maxlength="7"
-                placeholder="#000000"
-                :aria-label="label ?? ariaLabel"
-                :readonly
-                :disabled
-                :class="[
-                    'w-18',
-                    'outline-none',
-                    'bg-transparent',
-                    'text-sm',
-                    'placeholder-text-neutral-subtler',
-                    disabled && 'cursor-not-allowed',
-                ]"
-                @focus="handleColorTextFocus"
-                @blur="handleColorTextBlur"
-                @input="handleColorTextInput"
             />
 
             <!-- Suffix Icon (clickable) -->
@@ -366,8 +366,6 @@ const emit = defineEmits(['update:modelValue', 'update:error', 'click:suffix'])
 // States
 const isFocused = ref(false)
 const showPassword = ref(false)
-const colorText = ref(String(props.modelValue ?? ''))
-const isEditingColorText = ref(false)
 
 // Composables
 const validationMode = useInjectedValidationMode()
@@ -387,16 +385,22 @@ const passwordInputType = computed(() => {
     return showPassword.value ? 'text' : 'password'
 })
 
-const resolvedSuffixIcon = computed(() => {
-    if (props.type !== 'color') return props.suffixIcon
-    return props.modelValue && !props.disabled && !props.readonly ? (props.suffixIcon ?? 'mdi:close') : undefined
-})
+const resolvedSuffixIcon = computed(() => props.suffixIcon)
 
 // Date, month, week and date and time types are delegated to DatePickerField, and time to TimePickerField
 const isDateType = computed(() => ['date', 'month', 'week', 'datetime-local'].includes(props.type))
 const isTimeType = computed(() => props.type === 'time')
 const datePickerType = computed(() => props.type as DatePickerType)
 const dateValue = computed(() => (props.modelValue === null ? null : String(props.modelValue)))
+
+// Color type is delegated to ColorPickerField
+const isColorType = computed(() => props.type === 'color')
+const colorValue = computed(() => (props.modelValue === null ? null : String(props.modelValue)))
+const colorPlaceholder = computed(() => (props.placeholder === 'Placeholder' ? undefined : props.placeholder))
+
+const handleColorUpdate = (value: string | null) => {
+    emit('update:modelValue', value ?? '')
+}
 
 const handleDateUpdate = (value: unknown) => {
     emit('update:modelValue', (value as string | null) ?? '')
@@ -496,46 +500,7 @@ const handleInput = (event: Event) => {
     emit('update:modelValue', value)
 }
 
-const normalizeHex = (text: string) => {
-    const match = /^#?([\da-f]{3}|[\da-f]{6})$/i.exec(text.trim())
-    if (!match) return null
-    const raw = match[1] ?? ''
-    const digits = raw.length === 3 ? [...raw].map((char) => char + char).join('') : raw
-    return `#${digits.toLowerCase()}`
-}
-
-const COLOR_TEXT_DEBOUNCE_MS = 600
-let colorTextTimer: ReturnType<typeof setTimeout> | undefined
-
-const commitColorText = () => {
-    clearTimeout(colorTextTimer)
-    const hex = normalizeHex(colorText.value)
-    if (hex) emit('update:modelValue', hex)
-    else if (colorText.value.trim() === '') emit('update:modelValue', '')
-}
-
-const handleColorTextInput = (event: Event) => {
-    colorText.value = (event.target as HTMLInputElement).value
-    clearTimeout(colorTextTimer)
-    colorTextTimer = setTimeout(commitColorText, COLOR_TEXT_DEBOUNCE_MS)
-}
-
-const handleColorTextBlur = () => {
-    commitColorText()
-    isEditingColorText.value = false
-    colorText.value = String(props.modelValue ?? '')
-    handleBlur()
-}
-
-const handleColorTextFocus = () => {
-    isEditingColorText.value = true
-    handleFocus()
-}
-
-onBeforeUnmount(() => clearTimeout(colorTextTimer))
-
 const handleSuffixClick = () => {
-    if (props.type === 'color') emit('update:modelValue', '')
     emit('click:suffix')
 }
 
@@ -551,7 +516,6 @@ const runValidation = () => {
 watch(
     () => props.modelValue,
     (value) => {
-        if (!isEditingColorText.value) colorText.value = String(value ?? '')
         if (validationMode.value === FormValidationMode.BLUR && props.validator) {
             const result = props.validator(value)
             emit('update:error', result ?? '')
