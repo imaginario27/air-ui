@@ -95,11 +95,11 @@
                     :options="tabSelectOptions"
                     :type="SelectType.ICON"
                     :size="SelectSize.LG"
-                    :class="[!tocLinks.length && 'mt-4', 'mb-4', 'sm:hidden']"
+                    :class="[!tocLinks.length && 'mt-4', 'mb-4', 'md:hidden']"
                 />
 
                 <!-- Desktop tabs -->
-                <TabBar v-model="tabActiveIndex" :tabs :decoration="TabDecoration.ICON" class="hidden sm:flex" />
+                <TabBar v-model="tabActiveIndex" :tabs :decoration="TabDecoration.ICON" class="hidden md:flex" />
             </div>
         </template>
     </CompactHeader>

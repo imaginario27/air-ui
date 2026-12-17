@@ -135,8 +135,8 @@
                         'absolute right-0 top-0 z-10 m-2 flex gap-2',
                         'transition-opacity',
                         'focus-within:opacity-100',
-                        '[@media(hover:hover)]:opacity-0',
-                        '[@media(hover:hover)]:group-hover/preview:opacity-100',
+                        'lg:opacity-0',
+                        'lg:group-hover/preview:opacity-100',
                     ]"
                 >
                     <DropdownMenu :items="copyMenuItems" :position="DropdownPosition.BOTTOM_RIGHT" :positionYOffset="4">
