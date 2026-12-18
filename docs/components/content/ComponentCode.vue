@@ -484,6 +484,7 @@ const previewIframeSrcDoc = `<!doctype html>
 
 let iframeContentObserver: MutationObserver | null = null
 let iframeResizeObserver: ResizeObserver | null = null
+let hostStylesObserver: MutationObserver | null = null
 let previewHeightRafId: number | null = null
 
 const schedulePreviewIframeHeightUpdate = () => {
@@ -609,6 +610,9 @@ const disconnectIframeObservers = () => {
     iframeResizeObserver?.disconnect()
     iframeResizeObserver = null
 
+    hostStylesObserver?.disconnect()
+    hostStylesObserver = null
+
     if (previewHeightRafId !== null) {
         cancelAnimationFrame(previewHeightRafId)
         previewHeightRafId = null
@@ -629,6 +633,20 @@ const copyPreviewStylesToIframe = (iframeDocument: Document) => {
     styleNodes.forEach(node => {
         iframeDocument.head.appendChild(node.cloneNode(true))
     })
+
+    // Icon CSS (`@nuxt/icon`) is injected into the host head after hydration, once each
+    // icon is resolved. Mirror those late styles or the icons never show in the iframe.
+    hostStylesObserver?.disconnect()
+    hostStylesObserver = new MutationObserver(mutations => {
+        mutations.forEach(mutation => {
+            mutation.addedNodes.forEach(node => {
+                if (node instanceof HTMLStyleElement || (node instanceof HTMLLinkElement && node.rel === 'stylesheet')) {
+                    iframeDocument.head.appendChild(node.cloneNode(true))
+                }
+            })
+        })
+    })
+    hostStylesObserver.observe(document.head, { childList: true })
 }
 
 const syncIframeTheme = (iframeDocument: Document) => {
