@@ -23,10 +23,10 @@ headers: ['Tool', 'What it does']
 codeColumns: ['tool']
 items:
   - tool: "list_doc_pages"
-    what-it-does: "Lists available docs pages with title, path, and description."
+    what-it-does: "Lists available docs pages with title, path, and description. Accepts an optional `section` (`components`, `blocks`, `templates`, `utils` or `getting-started`)."
 
   - tool: "search_docs"
-    what-it-does: "Searches docs pages by keywords. Every word must appear in the page, and title matches rank first."
+    what-it-does: "Searches docs pages by keywords. Every word must appear in the page, and title matches rank first. Accepts the same optional `section`."
 
   - tool: "get_doc_page"
     what-it-does: "Fetches full content for a specific docs path."

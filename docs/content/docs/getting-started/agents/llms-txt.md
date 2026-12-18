@@ -31,6 +31,9 @@ items:
 
   - section: "Blocks"
     what-it-covers: "Documentation for Air UI blocks."
+
+  - section: "Templates"
+    what-it-covers: "Documentation for Air UI page templates."
 ---
 ::
 
