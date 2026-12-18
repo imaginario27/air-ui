@@ -206,11 +206,16 @@ describe('ComponentCode.vue', () => {
         const copyButton = 'button[aria-label="Copy options"]'
 
         // The menu panels are teleported, so items are looked up in the document
-        const clickMenuItem = async (wrapper: Awaited<ReturnType<typeof mountSuspended>>, activator: string, text: string) => {
+        const clickMenuItem = async (
+            wrapper: Awaited<ReturnType<typeof mountSuspended>>,
+            activator: string,
+            text: string,
+        ) => {
             await wrapper.find(activator).trigger('click')
             await flush()
-            const item = Array.from(document.body.querySelectorAll<HTMLElement>('[data-dropdown-menu-panel] *'))
-                .find(el => el.children.length === 0 && el.textContent?.trim() === text)
+            const item = Array.from(document.body.querySelectorAll<HTMLElement>('[data-dropdown-menu-panel] *')).find(
+                (el) => el.children.length === 0 && el.textContent?.trim() === text,
+            )
             expect(item, `menu item "${text}"`).toBeTruthy()
             item!.click()
         }
