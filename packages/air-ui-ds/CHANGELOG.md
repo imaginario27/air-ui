@@ -5,6 +5,27 @@ All notable changes to this package are documented in this file.
 Historical releases were reconstructed from git history (GitHub repository) and npm publish dates.
 Future releases will include detailed entries generated with Changesets.
 
+## 1.41.0 - 2026-12-18
+
+Release type: minor.
+Commits found in range: 5.
+
+### Added
+
+1. add default minimum width to `DropdownMenu` ([3b8b9c5](https://github.com/imaginario27/air-ui/commit/3b8b9c5792850b65fd92b375676b337916360a85))
+
+### Fixed
+
+1. position `DropdownMenu` correctly inside iframes ([f78fa86](https://github.com/imaginario27/air-ui/commit/f78fa86f2d0900564e16ae1170c967f3009bf3a3))
+2. use `ColorPickerField` for `InputField` type color ([22ac3f4](https://github.com/imaginario27/air-ui/commit/22ac3f43741ee28007e621fb8fd39bfb5c8c3335))
+3. use `markerIcon` prop in subscription plan cards ([7fbe8ad](https://github.com/imaginario27/air-ui/commit/7fbe8ad575881b1de67f6f11631f1330635cbaff))
+
+### Maintenance
+
+1. bump @imaginario27/air-ui-ds to v1.41.0 ([c0e916e](https://github.com/imaginario27/air-ui/commit/c0e916e6e9f432c7d57d0293b310cd7a34c7e205))
+
+- Package: @imaginario27/air-ui-ds.
+
 ## 1.40.0 - 2026-12-16
 
 Release type: minor.

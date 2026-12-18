@@ -1,12 +1,120 @@
 {
-  "generatedAt": "2026-12-18T09:15:28.491Z",
+  "generatedAt": "2026-12-18T09:17:00.320Z",
   "source": "github-git-history+npm-publish-dates",
   "githubBaseUrl": "https://github.com/imaginario27/air-ui",
   "packages": [
     {
       "packageName": "@imaginario27/air-ui-ds",
-      "latestVersion": "1.40.0",
+      "latestVersion": "1.41.0",
       "entries": [
+        {
+          "packageName": "@imaginario27/air-ui-ds",
+          "version": "1.41.0",
+          "publishedAt": "2026-12-18",
+          "releaseType": "minor",
+          "notes": [
+            "add default minimum width to `DropdownMenu`",
+            "position `DropdownMenu` correctly inside iframes",
+            "use `ColorPickerField` for `InputField` type color",
+            "use `markerIcon` prop in subscription plan cards",
+            "bump @imaginario27/air-ui-ds to v1.41.0"
+          ],
+          "metadata": {
+            "commitCount": 5,
+            "commits": [
+              {
+                "sha": "c0e916e6e9f432c7d57d0293b310cd7a34c7e205",
+                "shortSha": "c0e916e",
+                "date": "2026-12-18",
+                "subject": "chore(ds): bump @imaginario27/air-ui-ds to v1.41.0",
+                "normalizedSubject": "bump @imaginario27/air-ui-ds to v1.41.0",
+                "type": "maintenance",
+                "body": [],
+                "affected": [],
+                "prNumber": null,
+                "url": "https://github.com/imaginario27/air-ui/commit/c0e916e6e9f432c7d57d0293b310cd7a34c7e205",
+                "prUrl": null
+              },
+              {
+                "sha": "f78fa86f2d0900564e16ae1170c967f3009bf3a3",
+                "shortSha": "f78fa86",
+                "date": "2026-12-18",
+                "subject": "fix(ds): position `DropdownMenu` correctly inside iframes",
+                "normalizedSubject": "position `DropdownMenu` correctly inside iframes",
+                "type": "fixed",
+                "body": [
+                  "offset the activator rect by the host `iframe` position in `updateRects`",
+                  "listen to `click` on the iframe document to close the menu on outside clicks",
+                  "remove the iframe listener on close and in `onBeforeUnmount`"
+                ],
+                "affected": [
+                  "DropdownMenu"
+                ],
+                "prNumber": null,
+                "url": "https://github.com/imaginario27/air-ui/commit/f78fa86f2d0900564e16ae1170c967f3009bf3a3",
+                "prUrl": null
+              },
+              {
+                "sha": "22ac3f43741ee28007e621fb8fd39bfb5c8c3335",
+                "shortSha": "22ac3f4",
+                "date": "2026-12-17",
+                "subject": "fix(ds): use ColorPickerField for InputField type color",
+                "normalizedSubject": "use `ColorPickerField` for `InputField` type color",
+                "type": "fixed",
+                "body": [],
+                "affected": [
+                  "InputField"
+                ],
+                "prNumber": null,
+                "url": "https://github.com/imaginario27/air-ui/commit/22ac3f43741ee28007e621fb8fd39bfb5c8c3335",
+                "prUrl": null
+              },
+              {
+                "sha": "7fbe8ad575881b1de67f6f11631f1330635cbaff",
+                "shortSha": "7fbe8ad",
+                "date": "2026-12-17",
+                "subject": "fix(ds): use `markerIcon` prop in subscription plan cards",
+                "normalizedSubject": "use `markerIcon` prop in subscription plan cards",
+                "type": "fixed",
+                "body": [
+                  "replace `icon` with `markerIcon` on `ListItem` in `SubscriptionPlanCard`",
+                  "replace `icon` with `markerIcon` on `UniqueSubscriptionPlanCard` list items"
+                ],
+                "affected": [
+                  "SubscriptionPlanCard",
+                  "UniqueSubscriptionPlanCard"
+                ],
+                "prNumber": null,
+                "url": "https://github.com/imaginario27/air-ui/commit/7fbe8ad575881b1de67f6f11631f1330635cbaff",
+                "prUrl": null
+              },
+              {
+                "sha": "3b8b9c5792850b65fd92b375676b337916360a85",
+                "shortSha": "3b8b9c5",
+                "date": "2026-12-17",
+                "subject": "feat(ds): add default minimum width to `DropdownMenu`",
+                "normalizedSubject": "add default minimum width to `DropdownMenu`",
+                "type": "added",
+                "body": [
+                  "add `min-w-48` to the `DropdownMenu` panel, inline and teleported"
+                ],
+                "affected": [
+                  "DropdownMenu"
+                ],
+                "prNumber": null,
+                "url": "https://github.com/imaginario27/air-ui/commit/3b8b9c5792850b65fd92b375676b337916360a85",
+                "prUrl": null
+              }
+            ],
+            "groups": {
+              "added": 1,
+              "fixed": 3,
+              "changed": 0,
+              "maintenance": 1,
+              "breaking": 0
+            }
+          }
+        },
         {
           "packageName": "@imaginario27/air-ui-ds",
           "version": "1.40.0",
