@@ -202,8 +202,18 @@ describe('ComponentCode.vue', () => {
     })
 
     describe('image export', () => {
-        const downloadButton = 'button[aria-label="Download component as PNG"]'
-        const copyButton = 'button[aria-label="Copy component as image"]'
+        const downloadButton = 'button[aria-label="Download options"]'
+        const copyButton = 'button[aria-label="Copy options"]'
+
+        // The menu panels are teleported, so items are looked up in the document
+        const clickMenuItem = async (wrapper: Awaited<ReturnType<typeof mountSuspended>>, activator: string, text: string) => {
+            await wrapper.find(activator).trigger('click')
+            await flush()
+            const item = Array.from(document.body.querySelectorAll<HTMLElement>('[data-dropdown-menu-panel] *'))
+                .find(el => el.children.length === 0 && el.textContent?.trim() === text)
+            expect(item, `menu item "${text}"`).toBeTruthy()
+            item!.click()
+        }
 
         const mountPreview = async (extraProps: Record<string, unknown> = {}) => {
             const wrapper = await mountSuspended(ComponentCode, {
@@ -225,7 +235,7 @@ describe('ComponentCode.vue', () => {
             URL.revokeObjectURL = vi.fn()
         })
 
-        it('shows the download and copy buttons in the preview by default', async () => {
+        it('shows the download and copy menus in the preview by default', async () => {
             const wrapper = await mountPreview()
 
             expect(wrapper.find(downloadButton).exists()).toBe(true)
@@ -252,7 +262,7 @@ describe('ComponentCode.vue', () => {
             const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {})
             const wrapper = await mountPreview()
 
-            await wrapper.find(downloadButton).trigger('click')
+            await clickMenuItem(wrapper, downloadButton, 'Download PNG')
             await vi.waitFor(() => expect(click).toHaveBeenCalled())
 
             expect(toBlob).toHaveBeenCalledTimes(1)
@@ -273,7 +283,7 @@ describe('ComponentCode.vue', () => {
             Object.defineProperty(navigator, 'clipboard', { value: { write }, configurable: true })
             const wrapper = await mountPreview()
 
-            await wrapper.find(copyButton).trigger('click')
+            await clickMenuItem(wrapper, copyButton, 'Copy as PNG')
             await vi.waitFor(() => expect(write).toHaveBeenCalledTimes(1))
 
             const [items] = write.mock.calls[0]![0]
