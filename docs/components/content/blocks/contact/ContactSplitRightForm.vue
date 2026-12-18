@@ -83,6 +83,7 @@
                             label="Message"
                             :showOptionalLabel="false"
                             placeholder="Write your message"
+                            :maxLength="1000"
                             minHeightClass="min-h-40"
                         />
                     </FormRow>
