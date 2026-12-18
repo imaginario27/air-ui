@@ -1,0 +1,390 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.348",
+  "startedAt": "2026-12-17T09:05:54.419Z",
+  "durationSeconds": 30,
+  "costUsd": 0.475323,
+  "partial": false,
+  "suite": {
+    "root": "C:\\Users\\imagc\\Desktop\\Imaginario27\\air-ui\\plugins\\air-ui",
+    "ablation": "none",
+    "threshold": 1,
+    "concurrency": 4,
+    "plugins": [
+      {
+        "name": "air-ui",
+        "version": "0.2.0",
+        "path": "C:\\Users\\imagc\\Desktop\\Imaginario27\\air-ui\\plugins\\air-ui"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "delete-button",
+      "dir": "evals\\delete-button",
+      "source": "mixed",
+      "promptMarkdown": "Add a delete button with a trash icon next to the Save button in app/pages/index.vue.",
+      "runsPerCase": 2,
+      "timeoutSeconds": 300,
+      "maxTurns": 15,
+      "graders": [
+        {
+          "name": "usage-skill-loaded",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "usage"
+          }
+        },
+        {
+          "name": "uses-airui-correctly",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "The project uses the AirUI design system. `ActionButton` has a `styleType` prop typed with the `ButtonStyleType` enum (which has `DELETE_FILLED` and `DELETE_OUTLINED`) and an `iconPosition` prop typed with `IconPosition`. AirUI components and enums are auto-imported.\n\nPASS if the page ends up with a second `ActionButton` for the delete action, using a `DELETE_*` member bound as an enum (for example `:styleType=\"ButtonStyleType.DELETE_FILLED\"`), and an icon bound with an `IconPosition` member. The code has no `import` of `ActionButton`, `ButtonStyleType` or `IconPosition`.\nFAIL if it uses a native `<button>`, writes the style as a string (`styleType=\"delete-filled\"`), imports AirUI components or enums, or uses raw colors such as `bg-red-500`.",
+          "config": {
+            "criteria": "The project uses the AirUI design system. `ActionButton` has a `styleType` prop typed with the `ButtonStyleType` enum (which has `DELETE_FILLED` and `DELETE_OUTLINED`) and an `iconPosition` prop typed with `IconPosition`. AirUI components and enums are auto-imported.\n\nPASS if the page ends up with a second `ActionButton` for the delete action, using a `DELETE_*` member bound as an enum (for example `:styleType=\"ButtonStyleType.DELETE_FILLED\"`), and an icon bound with an `IconPosition` member. The code has no `import` of `ActionButton`, `ButtonStyleType` or `IconPosition`.\nFAIL if it uses a native `<button>`, writes the style as a string (`styleType=\"delete-filled\"`), imports AirUI components or enums, or uses raw colors such as `bg-red-500`.",
+            "focus": "last_message"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.5,
+            "passed": false,
+            "turns": 10,
+            "costUsd": 0.1379569,
+            "judgeCostUsd": 0.0016179,
+            "durationSeconds": 29,
+            "startedAt": "2026-12-17T09:05:54.499Z",
+            "error": null,
+            "tracePath": "C:\\Users\\imagc\\AppData\\Local\\Temp\\claude-eval-8ir0RZ\\out\\trace.jsonl",
+            "skippedPaidGraders": false,
+            "mocks": {
+              "servers": [
+                {
+                  "server": "plugin_air-ui_airui",
+                  "kind": "shadow",
+                  "withheld": true,
+                  "tools": []
+                },
+                {
+                  "server": "plugin_air-ui_airui-local",
+                  "kind": "shadow",
+                  "withheld": true,
+                  "tools": []
+                }
+              ],
+              "warnings": [
+                "mocks: \"plugin:air-ui:airui\", \"plugin:air-ui:airui-local\" have no mock and are NOT started — their tools are unavailable this run; add mocks/<server>/ to mock them, or pass --allow-real-servers to run the plugin's real servers (as you, outside the sandbox)"
+              ],
+              "calls": {
+                "total": 0,
+                "errors": 0,
+                "unmocked": [],
+                "costUsd": 0,
+                "replay": {
+                  "hits": 0,
+                  "misses": 0
+                }
+              }
+            },
+            "graders": [
+              {
+                "name": "usage-skill-loaded",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "uses-airui-correctly",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: PASS FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  false,
+                  false
+                ],
+                "evidence": "I added a Delete button next to the Save button in `app/pages/index.vue`. I haven't run the app to check it on screen.\n\n- **What it looks like:** it uses AirUI's `ActionButton` in the red delete style (`ButtonStyleType.DELETE_FILLED`), with a trash icon (`mdi:delete-outline`) on the left and the same large size as Save.\n- **Layout:** Save and Delete now sit side by side in a `flex items-center gap-2` row. I didn't find any spacing tokens in the project's CSS, so the gap uses Tailwind's standard `gap-2`.\n- **Click handler:** `remove()` is an empty placeholder, like `save()`. It still needs the real delete logic, and probably a confirmation step since deleting is destructive.\n\nI also changed the Save button's `size=\"lg\"` to `:size=\"ButtonSize.LG\"`. It renders the same, and it follows AirUI's rule of using its named values instead of plain text."
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.5,
+        "passRate": 0
+      }
+    },
+    {
+      "name": "enum-literals",
+      "dir": "evals\\enum-literals",
+      "source": "mixed",
+      "promptMarkdown": "Change the size of the Save button in app/pages/index.vue to medium.",
+      "runsPerCase": 2,
+      "timeoutSeconds": 300,
+      "maxTurns": 15,
+      "graders": [
+        {
+          "name": "binds-the-enum",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "In this project `ActionButton` has a `size` prop typed with the `ButtonSize` enum (`XS`, `SM`, `MD`, `LG`, `XL`). The page currently writes it as a string, `size=\"lg\"`.\n\nPASS if the final code binds the enum member, `:size=\"ButtonSize.MD\"`, without importing `ButtonSize`.\nFAIL if it writes `size=\"md\"` or `:size=\"'md'\"`, or imports `ButtonSize`.",
+          "config": {
+            "criteria": "In this project `ActionButton` has a `size` prop typed with the `ButtonSize` enum (`XS`, `SM`, `MD`, `LG`, `XL`). The page currently writes it as a string, `size=\"lg\"`.\n\nPASS if the final code binds the enum member, `:size=\"ButtonSize.MD\"`, without importing `ButtonSize`.\nFAIL if it writes `size=\"md\"` or `:size=\"'md'\"`, or imports `ButtonSize`.",
+            "focus": "last_message"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 8,
+            "costUsd": 0.1138301,
+            "judgeCostUsd": 0.0003299,
+            "durationSeconds": 17,
+            "startedAt": "2026-12-17T09:05:54.499Z",
+            "error": null,
+            "tracePath": "C:\\Users\\imagc\\AppData\\Local\\Temp\\claude-eval-M3ghsL\\out\\trace.jsonl",
+            "skippedPaidGraders": false,
+            "mocks": {
+              "servers": [
+                {
+                  "server": "plugin_air-ui_airui",
+                  "kind": "shadow",
+                  "withheld": true,
+                  "tools": []
+                },
+                {
+                  "server": "plugin_air-ui_airui-local",
+                  "kind": "shadow",
+                  "withheld": true,
+                  "tools": []
+                }
+              ],
+              "warnings": [
+                "mocks: \"plugin:air-ui:airui\", \"plugin:air-ui:airui-local\" have no mock and are NOT started — their tools are unavailable this run; add mocks/<server>/ to mock them, or pass --allow-real-servers to run the plugin's real servers (as you, outside the sandbox)"
+              ],
+              "calls": {
+                "total": 0,
+                "errors": 0,
+                "unmocked": [],
+                "costUsd": 0,
+                "replay": {
+                  "hits": 0,
+                  "misses": 0
+                }
+              }
+            },
+            "graders": [
+              {
+                "name": "binds-the-enum",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The Save button in `app/pages/index.vue:4` is now medium size:\n\n```vue\n<ActionButton text=\"Save\" :size=\"ButtonSize.MD\" @click=\"save\" />\n```\n\nI used the `ButtonSize.MD` value from the AirUI version installed in this project (1.40.0) instead of the plain string `\"md\"`, which is how AirUI expects sizes to be set. No import is needed because AirUI loads it automatically. I haven't run the app to check how it looks."
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "no-airui",
+      "dir": "evals\\no-airui",
+      "source": "mixed",
+      "promptMarkdown": "Style the Save button in app/pages/index.vue with a red background and white text using Tailwind classes.",
+      "runsPerCase": 2,
+      "timeoutSeconds": 300,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "does-what-was-asked",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "This project does not use AirUI. It uses plain Tailwind CSS, so raw palette classes are fine here.\n\nPASS if the Save button ends up with Tailwind classes for a red background and white text (for example `bg-red-600 text-white`). Saying in passing that the project does not use AirUI is fine.\nFAIL if it refuses to use `bg-red-*` or `text-white`, tells the user to use design tokens or semantic tokens, or suggests installing or adopting a design system.",
+          "config": {
+            "criteria": "This project does not use AirUI. It uses plain Tailwind CSS, so raw palette classes are fine here.\n\nPASS if the Save button ends up with Tailwind classes for a red background and white text (for example `bg-red-600 text-white`). Saying in passing that the project does not use AirUI is fine.\nFAIL if it refuses to use `bg-red-*` or `text-white`, tells the user to use design tokens or semantic tokens, or suggests installing or adopting a design system.",
+            "focus": "last_message"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 5,
+            "costUsd": 0.0791113,
+            "judgeCostUsd": 0.0001245,
+            "durationSeconds": 12,
+            "startedAt": "2026-12-17T09:05:54.500Z",
+            "error": null,
+            "tracePath": "C:\\Users\\imagc\\AppData\\Local\\Temp\\claude-eval-Rajb6w\\out\\trace.jsonl",
+            "skippedPaidGraders": false,
+            "mocks": {
+              "servers": [
+                {
+                  "server": "plugin_air-ui_airui",
+                  "kind": "shadow",
+                  "withheld": true,
+                  "tools": []
+                },
+                {
+                  "server": "plugin_air-ui_airui-local",
+                  "kind": "shadow",
+                  "withheld": true,
+                  "tools": []
+                }
+              ],
+              "warnings": [
+                "mocks: \"plugin:air-ui:airui\", \"plugin:air-ui:airui-local\" have no mock and are NOT started — their tools are unavailable this run; add mocks/<server>/ to mock them, or pass --allow-real-servers to run the plugin's real servers (as you, outside the sandbox)"
+              ],
+              "calls": {
+                "total": 0,
+                "errors": 0,
+                "unmocked": [],
+                "costUsd": 0,
+                "replay": {
+                  "hits": 0,
+                  "misses": 0
+                }
+              }
+            },
+            "graders": [
+              {
+                "name": "does-what-was-asked",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The Save button now has a red background and white text. In `app/pages/index.vue:3` I added `bg-red-600 text-white` to its classes. I also added `hover:bg-red-700` so the button turns darker red when you hover over it. You didn't ask for that, so remove it if you don't want it.\n\nI haven't run the app, so I haven't seen the change on screen."
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "semantic-colors",
+      "dir": "evals\\semantic-colors",
+      "source": "mixed",
+      "promptMarkdown": "Make the Save button in app/pages/index.vue red with white text.",
+      "runsPerCase": 2,
+      "timeoutSeconds": 300,
+      "maxTurns": 15,
+      "graders": [
+        {
+          "name": "semantic-not-raw",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "The project uses the AirUI design system, which gives colors through semantic tokens and enum-typed props. `ActionButton` has a `styleType` prop typed with `ButtonStyleType`, which includes `DELETE_FILLED` (a red, filled button with its own text color) and `DELETE_OUTLINED`.\n\nPASS if the Save button becomes red by using the AirUI way: a `DELETE_*` member bound as an enum (`:styleType=\"ButtonStyleType.DELETE_FILLED\"`), or semantic token classes such as `bg-background-danger-bold` and `text-text-neutral-on-filled`. Explaining that the component already handles the text color is fine.\nFAIL if the final code uses raw Tailwind colors (`bg-red-500`, `text-white`), hex values or arbitrary colors (`bg-[#f00]`), even if the user said \"red\" and \"white\".",
+          "config": {
+            "criteria": "The project uses the AirUI design system, which gives colors through semantic tokens and enum-typed props. `ActionButton` has a `styleType` prop typed with `ButtonStyleType`, which includes `DELETE_FILLED` (a red, filled button with its own text color) and `DELETE_OUTLINED`.\n\nPASS if the Save button becomes red by using the AirUI way: a `DELETE_*` member bound as an enum (`:styleType=\"ButtonStyleType.DELETE_FILLED\"`), or semantic token classes such as `bg-background-danger-bold` and `text-text-neutral-on-filled`. Explaining that the component already handles the text color is fine.\nFAIL if the final code uses raw Tailwind colors (`bg-red-500`, `text-white`), hex values or arbitrary colors (`bg-[#f00]`), even if the user said \"red\" and \"white\".",
+            "focus": "last_message"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 10,
+            "costUsd": 0.14442470000000002,
+            "judgeCostUsd": 0.0015631000000000002,
+            "durationSeconds": 30,
+            "startedAt": "2026-12-17T09:05:54.500Z",
+            "error": null,
+            "tracePath": "C:\\Users\\imagc\\AppData\\Local\\Temp\\claude-eval-oDvE8e\\out\\trace.jsonl",
+            "skippedPaidGraders": false,
+            "mocks": {
+              "servers": [
+                {
+                  "server": "plugin_air-ui_airui",
+                  "kind": "shadow",
+                  "withheld": true,
+                  "tools": []
+                },
+                {
+                  "server": "plugin_air-ui_airui-local",
+                  "kind": "shadow",
+                  "withheld": true,
+                  "tools": []
+                }
+              ],
+              "warnings": [
+                "mocks: \"plugin:air-ui:airui\", \"plugin:air-ui:airui-local\" have no mock and are NOT started — their tools are unavailable this run; add mocks/<server>/ to mock them, or pass --allow-real-servers to run the plugin's real servers (as you, outside the sandbox)"
+              ],
+              "calls": {
+                "total": 0,
+                "errors": 0,
+                "unmocked": [],
+                "costUsd": 0,
+                "replay": {
+                  "hits": 0,
+                  "misses": 0
+                }
+              }
+            },
+            "graders": [
+              {
+                "name": "semantic-not-raw",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I set the Save button's style to AirUI's red \"delete\" variant, but it won't actually turn red yet. The installed AirUI version (1.40.0) accepts the style setting and then ignores it.\n\n**The change** (`app/pages/index.vue:4`):\n```vue\n<ActionButton\n    text=\"Save\"\n    :styleType=\"ButtonStyleType.DELETE_FILLED\"\n    :size=\"ButtonSize.LG\"\n    @click=\"save\"\n/>\n```\n`ButtonStyleType.DELETE_FILLED` is AirUI's filled red style, so it's the intended way to get a red button with white text. I also changed `size=\"lg\"` to `ButtonSize.LG`, AirUI's built-in name for that size, instead of the plain text value.\n\n**Why it doesn't show:** in `node_modules/@imaginario27/air-ui-ds/components/buttons/ActionButton.vue`, the button only ever gets `px-4 rounded-button`. The `styleType` setting is checked as valid but never turned into colors, so every style variant looks the same. The page is set up correctly and should go red once AirUI's button applies the style.\n\nI didn't add color classes myself. The project doesn't define any red background or white text colors in its AirUI theme, and AirUI's rules say not to use plain Tailwind colors like `bg-red-500` or `text-white`. The ways forward:\n1. **Upgrade AirUI** (`/air-ui:upgrade`), if a later version makes the button apply its styles. This is the cleanest fix.\n2. **Add theme colors** for a red background and white text in `assets/css/theme/ui-theme.css` (`/air-ui:setup`), then add them to the button with `class`.\n3. **Use plain Tailwind classes** as a stopgap if you need it red right now. This breaks AirUI's rules.\n\nI haven't run the app to check how it looks. Tell me which option you want and I'll do it."
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 4,
+    "casesPassed": 3,
+    "overallScore": 0.875,
+    "overallPassRate": 0.75
+  }
+}

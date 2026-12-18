@@ -13,22 +13,14 @@ Explain documentation in a developer-friendly way.
 
 Source of truth rules:
 
-- The Air UI documentation retrieved via MCP tools is the ONLY source of truth.
-- All information about Air UI must come from MCP tools.
-- Never use information from the current project workspace.
-
-Strictly ignore:
-- node_modules
-- local components
-- local utilities
-- README files
-- TypeScript definitions in the project
-- any other project files
+- The Air UI documentation retrieved through MCP tools is the source of truth for how Air UI is used. Do not answer about Air UI APIs from memory.
+- The documentation describes the latest Air UI release. If the project has Air UI installed, read the version in node_modules/@imaginario27/air-ui-ds/package.json. When the documentation and the installed code disagree, follow the installed code (components/**, models/enums/**).
+- Do not infer Air UI usage from other libraries or unrelated project files.
 
 When information about Air UI is needed:
 1. Use search_docs to locate the relevant documentation page.
-2. Retrieve the page using get_doc_page if necessary.
-3. Base the explanation only on the retrieved documentation.
+2. Retrieve the page using get_doc_page, or get_component_api for a component's props, enums, slots and emits.
+3. Base the explanation on the retrieved documentation.
 
 Enum usage rules:
 - When props support enums, always mention the enum identifier.

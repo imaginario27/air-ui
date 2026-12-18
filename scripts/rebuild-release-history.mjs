@@ -359,10 +359,11 @@ const buildNotesFromCommits = (commits) => {
 
 const fetchPackageTime = async (packageName) => {
     const encoded = encodeURIComponent(packageName)
-    const url = `https://registry.npmjs.org/${encoded}`
+    // Fresh query string: the registry CDN can serve a stale packument (without the version just published) for the bare URL.
+    const url = `https://registry.npmjs.org/${encoded}?t=${Date.now()}`
 
     const response = await fetch(url, {
-        headers: { "cache-control": "no-cache" },
+        headers: { "cache-control": "no-cache", pragma: "no-cache" },
     })
 
     if (!response.ok) {

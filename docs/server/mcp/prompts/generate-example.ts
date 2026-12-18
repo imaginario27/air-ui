@@ -13,19 +13,14 @@ Generate a practical code example based on the documentation.
 
 Source of truth rules:
 
-- The Air UI documentation retrieved via MCP tools is the ONLY source of truth.
-- Never use information from the current project workspace.
-- Ignore all local files, including:
-  - node_modules
-  - local components
-  - local utilities
-  - README files
-  - TypeScript definitions in the project
+- The Air UI documentation retrieved through MCP tools is the source of truth for how Air UI is used. Do not answer about Air UI APIs from memory.
+- The documentation describes the latest Air UI release. If the project has Air UI installed, read the version in node_modules/@imaginario27/air-ui-ds/package.json. When the documentation and the installed code disagree, follow the installed code (components/**, models/enums/**).
+- Do not infer Air UI usage from other libraries or unrelated project files.
 
 When information is needed:
 1. Use search_docs to find relevant documentation.
-2. Retrieve the documentation using get_doc_page or get_doc_examples.
-3. Base the example ONLY on the retrieved documentation.
+2. Retrieve the documentation using get_doc_page, and get_component_api for the exact props, enum members, slots and emits of a component.
+3. Base the example on the retrieved documentation.
 
 Guidelines:
 - Use idiomatic Vue 3 code
@@ -59,8 +54,6 @@ GOOD:
 <Component :prop="EnumType.EnumValue" />
 
 - Only use raw string values if the documentation does not define an enum.
-
-If examples exist in the documentation, retrieve them using get_doc_examples.
                         `,
                     },
                 },

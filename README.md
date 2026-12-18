@@ -37,6 +37,16 @@ Each package has its own `CHANGELOG.md`. Versions are read from the registry and
 npm create air-ui-app@latest <project_name>
 ```
 
+### Claude Code plugin
+
+Use AirUI with Claude Code: documentation, the installed API of your version, usage rules and code checks.
+
+```bash
+/plugin install air-ui --marketplace imaginario27/air-ui
+```
+
+More in the [plugin README](plugins/air-ui/README.md).
+
 📖 [Full documentation](https://air-ui.netlify.app) ·
 🎨 [Figma design system](#) ·
 📦 [npm](https://www.npmjs.com/package/@imaginario27/air-ui-ds)

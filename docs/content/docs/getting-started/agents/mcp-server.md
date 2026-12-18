@@ -23,13 +23,19 @@ headers: ['Tool', 'What it does']
 codeColumns: ['tool']
 items:
   - tool: "list_doc_pages"
-    what-it-does: "Lists available docs pages with title, path, and description."
+    what-it-does: "Lists available docs pages with title, path, and description. Accepts an optional `section` (`components`, `blocks`, `templates`, `utils` or `getting-started`)."
 
   - tool: "search_docs"
-    what-it-does: "Searches docs pages by keyword."
+    what-it-does: "Searches docs pages by keywords. Every word must appear in the page, and title matches rank first. Accepts the same optional `section`."
 
   - tool: "get_doc_page"
     what-it-does: "Fetches full content for a specific docs path."
+
+  - tool: "get_component_api"
+    what-it-does: "Returns the props, enums with the members to bind, slots, emits and a ready-to-use example of a component as JSON."
+
+  - tool: "get_design_tokens"
+    what-it-does: "Lists the design tokens with the Tailwind utility to use, filtered by type or by a word."
 ---
 ::
 
@@ -179,6 +185,8 @@ After configuration, try prompts like:
 
 - "List all Air UI documentation pages"
 - "Search docs for MCP server"
+- "Get the API of the ActionButton component"
+- "Which design token should I use for a danger background?"
 - "Get the full page for `/docs/getting-started/installation-from-existing`"
 - "Explain how to install Air UI in an existing Nuxt project"
 - "Generate a practical example from the installation docs"

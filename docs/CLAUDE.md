@@ -11,7 +11,7 @@ Each component or util has two files that must stay in sync:
 | `docs/content/docs/<section>/<kebab>.md` | MDC body — `::component-code`, `::props-table`, `::options-table` blocks + prose. **No front matter.** |
 | `docs/pages/docs/<section>/<kebab>.vue` | Route wrapper that calls `queryCollection('content').path(cleanPath)` and sets `definePageMeta`. |
 
-`<section>` ∈ `components` \| `utils` \| `getting-started` \| `blocks`.
+`<section>` ∈ `components` \| `utils` \| `getting-started` \| `blocks` \| `templates`.
 
 ## Page meta (in `.vue`, not `.md`)
 
@@ -19,7 +19,7 @@ Each component or util has two files that must stay in sync:
 |---|---|---|
 | `title` | string | `'Alert'` |
 | `layout` | string | `'docs'` |
-| `overtitle` | string | `'Components'` \| `'Utilities'` \| `'Getting started'` \| `'Blocks'` |
+| `overtitle` | string | `'Components'` \| `'Utilities'` \| `'Getting started'` \| `'Blocks'` \| `'Templates'` |
 | `description` | string | one-line summary rendered in page header + meta tags |
 
 ## MDC component-demo pattern

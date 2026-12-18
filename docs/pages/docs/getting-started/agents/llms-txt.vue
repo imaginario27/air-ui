@@ -10,6 +10,11 @@
                     link: `/${DocsAppSlug.DOCS}/${DocsAppSlug.GETTING_STARTED}/${DocsAppSlug.AGENTS}/mcp-server`,
                     description: 'Learn about the MCP Server and how to use it with AirUI.',
                 }"
+                :nextPage="{
+                    label: 'Claude Code plugin',
+                    link: `/${DocsAppSlug.DOCS}/${DocsAppSlug.GETTING_STARTED}/${DocsAppSlug.AGENTS}/claude-code-plugin`,
+                    description: 'Learn how to install the AirUI plugin for Claude Code.',
+                }"
             />
         </SectionBody>
     </Section>

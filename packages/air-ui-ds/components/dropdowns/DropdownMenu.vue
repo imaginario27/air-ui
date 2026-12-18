@@ -29,6 +29,7 @@
                         v-bind="$attrs"
                         :class="[
                             'bg-background-surface',
+                            'min-w-48',
                             'py-1',
                             'rounded',
                             hasShadow && 'shadow-lg',
@@ -127,6 +128,7 @@
                     v-bind="$attrs"
                     :class="[
                         'bg-background-surface',
+                        'min-w-48',
                         'py-1',
                         'rounded',
                         hasShadow && 'shadow-lg',
@@ -412,11 +414,22 @@ const onDropdownMouseLeave = () => {
     onActivatorMouseLeave()
 }
 
+const getHostActivatorRect = (activatorEl: HTMLElement) => {
+    const rect = activatorEl.getBoundingClientRect()
+    const frame = activatorEl.ownerDocument !== document ? activatorEl.ownerDocument.defaultView?.frameElement : null
+
+    if (!frame) return rect
+
+    const frameRect = frame.getBoundingClientRect()
+
+    return new DOMRect(rect.x + frameRect.x, rect.y + frameRect.y, rect.width, rect.height)
+}
+
 const updateRects = () => {
     const activatorEl = getActivatorElement()
     if (!activatorEl || !dropdown.value) return
 
-    activatorRect.value = activatorEl.getBoundingClientRect()
+    activatorRect.value = getHostActivatorRect(activatorEl)
     dropdownRect.value = dropdown.value.getBoundingClientRect()
 
     // Only the menus that open above or below the activator flip
@@ -731,7 +744,28 @@ const positionOffsetStyle = computed(() => {
     return style
 })
 
-watch(isOpen, syncActivatorAria, { flush: 'post' })
+let frameDocument: Document | null = null
+
+const detachFrameListener = () => {
+    frameDocument?.removeEventListener('click', handleOutsideEvent)
+    frameDocument = null
+}
+
+watch(
+    isOpen,
+    (open) => {
+        syncActivatorAria()
+        detachFrameListener()
+
+        const ownerDocument = activatorWrapper.value?.ownerDocument
+
+        if (open && ownerDocument && ownerDocument !== document) {
+            frameDocument = ownerDocument
+            frameDocument.addEventListener('click', handleOutsideEvent)
+        }
+    },
+    { flush: 'post' },
+)
 
 watch(isPositioned, (positioned) => {
     if (!positioned || !pendingFocus.value) return
@@ -753,6 +787,7 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
     clearCloseTimer()
+    detachFrameListener()
     document.removeEventListener('click', handleOutsideEvent)
     window.removeEventListener('resize', close)
     document.removeEventListener('scroll', handleOutsideEvent, true)

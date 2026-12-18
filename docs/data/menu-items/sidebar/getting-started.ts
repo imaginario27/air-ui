@@ -46,4 +46,8 @@ export const sidebarGettingStartedMenu: SidebarMenuItem[] = [
         text: 'LLMs.txt',
         to: `/${DocsAppSlug.DOCS}/${DocsAppSlug.GETTING_STARTED}/${DocsAppSlug.AGENTS}/llms-txt`,
     },
+    {
+        text: 'Claude Code plugin',
+        to: `/${DocsAppSlug.DOCS}/${DocsAppSlug.GETTING_STARTED}/${DocsAppSlug.AGENTS}/claude-code-plugin`,
+    },
 ]

@@ -376,7 +376,7 @@ const birthDate = ref('2026-10-15')
 </template>
 ```
 
-With `type="color"`, the field shows a color swatch and an editable text input next to it. Type a hex value (`#rgb`, `#rrggbb`, with or without `#`) and it is emitted as `#rrggbb` in lowercase 600 ms after the last key, or right away when the input loses focus. An invalid text is not emitted and the last valid color is restored on blur. Clearing the text emits an empty string. While a color is set, a reset button is shown, and you can change its icon with [suffixIcon](#suffixicon).
+With `type="color"`, the field is delegated to `ColorPickerField`: a color swatch opens a color picker panel, and the text input next to it accepts typed values. The value is emitted as a string and clearing the field emits an empty string. Use `ColorPickerField` directly to control the picker (format, alpha, swatches, inline variant and more).
 
 ```vue
 <template>
@@ -475,7 +475,7 @@ Sets the icon of the input field.
 
 ### suffixIcon
 
-Sets the suffix icon of the input field. With `type="color"` it is the icon of the reset button, which only shows while a color is set and is `mdi:close` by default.
+Sets the suffix icon of the input field.
 
 ```vue
 <template>

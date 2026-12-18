@@ -38,7 +38,7 @@
                     <ListItem
                         v-for="feature in features"
                         :key="feature"
-                        icon="mdi:check"
+                        markerIcon="mdi:check"
                         :spaced="hasFeatureListSeparator"
                     >
                         {{ feature }}

@@ -1,4 +1,4 @@
-type MinimarkNode = string | [string, Record<string, unknown>, ...MinimarkNode[]]
+export type MinimarkNode = string | [string, Record<string, unknown>, ...MinimarkNode[]]
 
 export const extractMinimarkText = (nodes: MinimarkNode[]): string => {
     const parts: string[] = []

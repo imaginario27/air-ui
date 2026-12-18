@@ -1,39 +1,44 @@
 import { z } from 'zod'
 import { extractMinimarkText } from '../utils/extract-minimark-text'
+import { DOC_SECTIONS, toSectionPattern, type DocSection } from '../utils/doc-sections'
+import { scoreDoc, toSearchTerms } from '../utils/score-doc'
 
 export default defineMcpTool({
     name: 'search_docs',
-    description: 'Search documentation pages by keyword',
+    description:
+        'Search documentation pages by keywords. Every word must appear in the page; results are ranked by title and path matches first. Optionally limit to one section (components, blocks, templates, utils or getting-started).',
     inputSchema: {
         query: z.string().min(1).max(200),
+        section: z.enum(DOC_SECTIONS).optional(),
     },
 
-    async handler(input: { query: string }) {
+    async handler(input: { query: string; section?: DocSection }) {
         const event = useEvent()
 
-        const allDocs = await queryCollection(event, 'content').select('title', 'path', 'description', 'body').all()
+        const query = queryCollection(event, 'content').select('title', 'path', 'description', 'body')
+        const allDocs = await (
+            input.section ? query.where('path', 'LIKE', toSectionPattern(input.section)) : query
+        ).all()
 
-        const query = input.query.toLowerCase()
+        const terms = toSearchTerms(input.query)
 
         const results = allDocs
-            .filter((doc) => {
-                const title = (doc.title || '').toLowerCase()
-                const description = (doc.description || '').toLowerCase()
-                const path = (doc.path || '').toLowerCase()
-
-                if (title.includes(query) || description.includes(query) || path.includes(query)) {
-                    return true
-                }
-
-                if (doc.body?.value) {
-                    const bodyText = extractMinimarkText(doc.body.value).toLowerCase()
-                    return bodyText.includes(query)
-                }
-
-                return false
-            })
-            .slice(0, 10)
             .map((doc) => ({
+                doc,
+                score: scoreDoc(
+                    {
+                        title: doc.title,
+                        path: doc.path,
+                        description: doc.description,
+                        body: doc.body?.value ? extractMinimarkText(doc.body.value) : '',
+                    },
+                    terms,
+                ),
+            }))
+            .filter(({ score }) => score > 0)
+            .sort((a, b) => b.score - a.score)
+            .slice(0, 10)
+            .map(({ doc }) => ({
                 title: doc.title,
                 path: doc.path,
                 description: doc.description,

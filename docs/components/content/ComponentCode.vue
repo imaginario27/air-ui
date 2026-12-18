@@ -8,10 +8,10 @@
                 'flex',
                 'gap-6',
                 'mb-2',
-                'justify-end',
+                isBlocksPage ? 'justify-start' : 'justify-end',
             ]"
         >
-            <SwitchField 
+            <SwitchField
                 v-if="isCodePreviewEnabled"
                 id="show-code"
                 v-model="showCode"
@@ -20,7 +20,7 @@
                 labelClass="font-semibold"
                 class="!w-fit"
             />
-            <SwitchField 
+            <SwitchField
                 v-if="options.length && isPlaygroundEnabled"
                 id="show-playground"
                 v-model="showPlayground"
@@ -116,6 +116,7 @@
                 v-if="!showCode"
                 :data-surface="previewBackground === 'white' ? 'container' : undefined"
                 :class="[
+                    'group/preview',
                     'flex',
                     'relative',
                     'items-center',
@@ -130,26 +131,38 @@
                 <!-- Export actions -->
                 <div
                     v-if="enableExport"
-                    class="absolute right-0 top-0 z-10 m-2 flex gap-2"
+                    :class="[
+                        'absolute right-0 top-0 z-10 m-2 flex gap-2',
+                        'transition-opacity',
+                        'focus-within:opacity-100',
+                        'lg:opacity-0',
+                        'lg:group-hover/preview:opacity-100',
+                    ]"
                 >
-                    <ActionIconButton
-                        :styleType="ButtonStyleType.NEUTRAL_OUTLINED"
-                        :size="ButtonSize.SM"
-                        :responsiveSize="true"
-                        icon="mdi:content-copy"
-                        ariaLabel="Copy component as image"
-                        :disabled="isExporting"
-                        @click="copyAsImage"
-                    />
-                    <ActionIconButton
-                        :styleType="ButtonStyleType.NEUTRAL_OUTLINED"
-                        :size="ButtonSize.SM"
-                        :responsiveSize="true"
-                        icon="mdi:download"
-                        ariaLabel="Download component as PNG"
-                        :disabled="isExporting"
-                        @click="downloadAsPng"
-                    />
+                    <DropdownMenu :items="copyMenuItems" :position="DropdownPosition.BOTTOM_RIGHT" :positionYOffset="4">
+                        <template #activator>
+                            <ActionIconButton
+                                :styleType="ButtonStyleType.NEUTRAL_OUTLINED"
+                                :size="ButtonSize.SM"
+                                :responsiveSize="true"
+                                icon="mdi:content-copy"
+                                ariaLabel="Copy options"
+                                :disabled="isExporting"
+                            />
+                        </template>
+                    </DropdownMenu>
+                    <DropdownMenu :items="downloadMenuItems" :position="DropdownPosition.BOTTOM_RIGHT" :positionYOffset="4">
+                        <template #activator>
+                            <ActionIconButton
+                                :styleType="ButtonStyleType.NEUTRAL_OUTLINED"
+                                :size="ButtonSize.SM"
+                                :responsiveSize="true"
+                                icon="mdi:cloud-download-outline"
+                                ariaLabel="Download options"
+                                :disabled="isExporting"
+                            />
+                        </template>
+                    </DropdownMenu>
                 </div>
 
                 <template v-if="props.hasResizeHandler">
@@ -455,6 +468,10 @@ const previewIframeSrcDoc = `<!doctype html>
             background: transparent;
         }
 
+        html {
+            scrollbar-gutter: auto !important;
+        }
+
         #component-code-iframe-root {
             width: 100%;
         }
@@ -467,6 +484,7 @@ const previewIframeSrcDoc = `<!doctype html>
 
 let iframeContentObserver: MutationObserver | null = null
 let iframeResizeObserver: ResizeObserver | null = null
+let hostStylesObserver: MutationObserver | null = null
 let previewHeightRafId: number | null = null
 
 const schedulePreviewIframeHeightUpdate = () => {
@@ -592,6 +610,9 @@ const disconnectIframeObservers = () => {
     iframeResizeObserver?.disconnect()
     iframeResizeObserver = null
 
+    hostStylesObserver?.disconnect()
+    hostStylesObserver = null
+
     if (previewHeightRafId !== null) {
         cancelAnimationFrame(previewHeightRafId)
         previewHeightRafId = null
@@ -612,6 +633,20 @@ const copyPreviewStylesToIframe = (iframeDocument: Document) => {
     styleNodes.forEach(node => {
         iframeDocument.head.appendChild(node.cloneNode(true))
     })
+
+    // Icon CSS (`@nuxt/icon`) is injected into the host head after hydration, once each
+    // icon is resolved. Mirror those late styles or the icons never show in the iframe.
+    hostStylesObserver?.disconnect()
+    hostStylesObserver = new MutationObserver(mutations => {
+        mutations.forEach(mutation => {
+            mutation.addedNodes.forEach(node => {
+                if (node instanceof HTMLStyleElement || (node instanceof HTMLLinkElement && node.rel === 'stylesheet')) {
+                    iframeDocument.head.appendChild(node.cloneNode(true))
+                }
+            })
+        })
+    })
+    hostStylesObserver.observe(document.head, { childList: true })
 }
 
 const syncIframeTheme = (iframeDocument: Document) => {
@@ -652,6 +687,7 @@ const updatePreviewIframeHeight = () => {
     previewIframeHeight.value = Math.max(
         Math.ceil(root.getBoundingClientRect().height),
         root.scrollHeight,
+        isTemplatesPage.value ? TEMPLATE_PREVIEW_MIN_HEIGHT : 0,
     )
 }
 
@@ -723,6 +759,10 @@ const onPreviewIframeLoad = () => {
     void syncPreviewToIframe()
 }
 
+onMounted(() => {
+    void syncPreviewToIframe()
+})
+
 onBeforeUnmount(() => {
     stopResize()
     disconnectIframeObservers()
@@ -730,6 +770,13 @@ onBeforeUnmount(() => {
 
 // Export the rendered component as an image
 const { $toast } = useNuxtApp()
+
+// Route
+const route = useRoute()
+const isBlocksPage = computed(() => route.path.includes('/blocks/') || route.path.includes('/templates/'))
+// Full-page templates need a taller preview than the content they measure
+const isTemplatesPage = computed(() => route.path.includes('/templates/'))
+const TEMPLATE_PREVIEW_MIN_HEIGHT = 720
 
 // html-to-image does not inline styles on SVG shapes, so classes such as
 // `stroke-*` would be lost in the export. Inline their computed paint
@@ -841,6 +888,35 @@ const copyAsImage = () => runExport(async blob => {
         toastId: 'component-code-export-success',
     })
 }, 'Failed to copy the component as image.')
+
+const copyCode = async () => {
+    await navigator.clipboard.writeText(rawCode.value)
+
+    $toast.success('Code copied to clipboard!', {
+        toastId: 'component-code-export-success',
+    })
+}
+
+const downloadVueFile = () => {
+    const fileName = props.srcDir?.split('/').pop() || 'Component.vue'
+
+    const url = URL.createObjectURL(new Blob([rawCode.value], { type: 'text/plain' }))
+    const link = document.createElement('a')
+    link.download = fileName
+    link.href = url
+    link.click()
+    URL.revokeObjectURL(url)
+}
+
+const copyMenuItems: DropdownMenuItem[] = [
+    { text: 'Copy code', icon: 'mdi:code-tags', callback: copyCode },
+    { text: 'Copy as PNG', icon: 'mdi:image-outline', callback: copyAsImage },
+]
+
+const downloadMenuItems: DropdownMenuItem[] = [
+    { text: 'Download .vue file', icon: 'mdi:vuejs', callback: downloadVueFile },
+    { text: 'Download PNG', icon: 'mdi:image-outline', callback: downloadAsPng },
+]
 
 // Dynamic component
 const designSystemComponents = import.meta.glob<{ default: Component }>(

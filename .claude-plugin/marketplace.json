@@ -1,0 +1,16 @@
+{
+    "name": "airui",
+    "owner": {
+        "name": "imaginario27"
+    },
+    "metadata": {
+        "description": "Claude Code plugins for the AirUI design system"
+    },
+    "plugins": [
+        {
+            "name": "air-ui",
+            "source": "./plugins/air-ui",
+            "description": "Build Nuxt apps with the AirUI design system: docs MCP server, usage and setup skills, and a check for hardcoded colors."
+        }
+    ]
+}

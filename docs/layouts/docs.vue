@@ -15,7 +15,7 @@
         <ContentBody hasSidebar :sidebarWidth="expandedSidebarWidth" class="flex-row">
             <MainContent :tocSidebarWidth="Number(hasTableOfContent ? tocSidebarWidth : 0)">
                 <ContentPageHeader
-                    v-if="isComponentPage || isBlocksPage"
+                    v-if="isComponentPage || isBlocksPage || isTemplatesPage"
                     :type="hasOvertitle ? PageTitleType.WITH_OVERTITLE : PageTitleType.SIMPLE"
                     hasGoBackLink
                     :goBackText="goBackText"
@@ -113,6 +113,15 @@ const isBlocksPage = computed(() => {
     return new RegExp(`^${basePath}/.+`).test(path) // Has block name slug
 })
 
+const isTemplatesPage = computed(() => {
+    const path = cleanPath.value
+    const basePath = `/${DocsAppSlug.DOCS}/${DocsAppSlug.TEMPLATES}`
+
+    if (!path) return false
+
+    return new RegExp(`^${basePath}/.+`).test(path) // Has template name slug
+})
+
 const isUtilsRootPage = computed(() => {
     const path = cleanPath.value
     return !!path && path === `/${DocsAppSlug.DOCS}/${DocsAppSlug.UTILS}`
@@ -132,6 +141,8 @@ const goBackLink = computed(() => {
         return `/${DocsAppSlug.DOCS}/${DocsAppSlug.COMPONENTS}`
     } else if (isBlocksPage.value) {
         return `/${DocsAppSlug.DOCS}/${DocsAppSlug.BLOCKS}`
+    } else if (isTemplatesPage.value) {
+        return `/${DocsAppSlug.DOCS}/${DocsAppSlug.TEMPLATES}`
     } else if (isUtilsChildPage.value) {
         return `/${DocsAppSlug.DOCS}/${DocsAppSlug.UTILS}`
     } else {
@@ -144,6 +155,8 @@ const goBackText = computed(() => {
         return 'Back to components'
     } else if (isBlocksPage.value) {
         return 'Back to blocks'
+    } else if (isTemplatesPage.value) {
+        return 'Back to templates'
     } else if (isUtilsChildPage.value) {
         return 'Back to utils'
     } else {
@@ -167,6 +180,9 @@ const sidebarMenu = computed<SidebarMenuItem[]>(() => {
 
         case path.startsWith(`/${DocsAppSlug.DOCS}/${DocsAppSlug.BLOCKS}`):
             return sidebarBlocksMenu
+
+        case path.startsWith(`/${DocsAppSlug.DOCS}/${DocsAppSlug.TEMPLATES}`):
+            return sidebarTemplatesMenu
 
         case path.startsWith(`/${DocsAppSlug.DOCS}/${DocsAppSlug.UTILS}`):
             return sidebarUtilsMenu
