@@ -15,7 +15,7 @@
         <ContentBody hasSidebar :sidebarWidth="expandedSidebarWidth" class="flex-row">
             <MainContent :tocSidebarWidth="Number(hasTableOfContent ? tocSidebarWidth : 0)">
                 <ContentPageHeader
-                    v-if="isComponentPage || isBlocksPage"
+                    v-if="isComponentPage || isBlocksPage || isTemplatesPage"
                     :type="hasOvertitle ? PageTitleType.WITH_OVERTITLE : PageTitleType.SIMPLE"
                     hasGoBackLink
                     :goBackText="goBackText"
