@@ -38,6 +38,7 @@
                             placeholder="Sarah"
                             autocomplete="given-name"
                             required
+                            :maxLength="80"
                         />
                         <InputField
                             id="signup-last-name"
@@ -49,6 +50,7 @@
                             placeholder="Wilder"
                             autocomplete="family-name"
                             required
+                            :maxLength="80"
                         />
                     </FormRow>
                     <FormRow>
@@ -63,6 +65,7 @@
                             placeholder="sarah.wilder@greensource.org"
                             autocomplete="email"
                             required
+                            :maxLength="254"
                         />
                     </FormRow>
                     <FormRow>
@@ -77,6 +80,7 @@
                             placeholder="Your password"
                             autocomplete="new-password"
                             required
+                            :maxLength="64"
                         />
                         <InputField
                             id="signup-repeat-password"
@@ -89,6 +93,7 @@
                             placeholder="Repeat your password"
                             autocomplete="new-password"
                             required
+                            :maxLength="64"
                         />
                     </FormRow>
                     <FormRow>

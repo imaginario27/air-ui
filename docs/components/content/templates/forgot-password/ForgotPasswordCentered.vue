@@ -17,7 +17,7 @@
     >
         <img src="/images/logo/air-ui-logo-white.svg" alt="AirUI" class="h-12" />
 
-        <Card class="w-full max-w-lg">
+        <Card class="w-full max-w-lg !py-10">
             <CardBody class="items-center">
                 <div class="flex w-full max-w-sm flex-col items-center gap-6">
                     <Heading
@@ -41,6 +41,7 @@
                                 placeholder="sarah.wilder@greensource.org"
                                 autocomplete="email"
                                 required
+                                :maxLength="254"
                             />
                         </FormRow>
                         <FormActions>

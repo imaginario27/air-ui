@@ -34,6 +34,7 @@
                             placeholder="Your new password"
                             autocomplete="new-password"
                             required
+                            :maxLength="64"
                         />
                     </FormRow>
                     <FormRow>
@@ -48,6 +49,7 @@
                             placeholder="Repeat your new password"
                             autocomplete="new-password"
                             required
+                            :maxLength="64"
                         />
                     </FormRow>
                     <FormRow>

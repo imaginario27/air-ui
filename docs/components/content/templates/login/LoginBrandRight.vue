@@ -39,6 +39,7 @@
                             placeholder="sarah.wilder@greensource.org"
                             autocomplete="email"
                             required
+                            :maxLength="254"
                         />
                     </FormRow>
                     <FormRow>
@@ -55,6 +56,7 @@
                             linkUrl="#"
                             autocomplete="current-password"
                             required
+                            :maxLength="64"
                         />
                     </FormRow>
                     <FormActions>

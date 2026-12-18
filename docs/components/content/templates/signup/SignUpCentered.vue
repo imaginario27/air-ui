@@ -17,7 +17,7 @@
     >
         <img src="/images/logo/air-ui-logo-white.svg" alt="AirUI" class="h-12" />
 
-        <Card class="w-full max-w-lg">
+        <Card class="w-full max-w-lg !py-10">
             <CardBody class="items-center">
                 <div class="flex w-full max-w-md flex-col gap-6">
                     <Heading title="Sign up" headingTag="h1" :size="HeadingSize.SM" :align="Align.CENTER" />
@@ -45,6 +45,7 @@
                                 placeholder="Sarah"
                                 autocomplete="given-name"
                                 required
+                                :maxLength="80"
                             />
                             <InputField
                                 id="signup-last-name"
@@ -56,6 +57,7 @@
                                 placeholder="Wilder"
                                 autocomplete="family-name"
                                 required
+                                :maxLength="80"
                             />
                         </FormRow>
                         <FormRow>
@@ -70,6 +72,7 @@
                                 placeholder="sarah.wilder@greensource.org"
                                 autocomplete="email"
                                 required
+                                :maxLength="254"
                             />
                         </FormRow>
                         <FormRow>
@@ -84,6 +87,7 @@
                                 placeholder="Your password"
                                 autocomplete="new-password"
                                 required
+                                :maxLength="64"
                             />
                             <InputField
                                 id="signup-repeat-password"
@@ -96,6 +100,7 @@
                                 placeholder="Repeat your password"
                                 autocomplete="new-password"
                                 required
+                                :maxLength="64"
                             />
                         </FormRow>
                         <FormRow>
