@@ -12,5 +12,9 @@
             "Bash(cat .env.local)",
             "Bash(cat .env.production)"
         ]
+    },
+    "attribution": {
+        "commit": "",
+        "pr": ""
     }
 }
