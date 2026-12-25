@@ -49,10 +49,10 @@
     "devDependencies": {
         "@changesets/cli": "3.2.0",
         "@commitlint/config-conventional": "21.3.0",
-        "baseline-browser-mapping": "2.11.44",
+        "baseline-browser-mapping": "2.11.46",
         "commitlint": "21.3.0",
         "husky": "9.1.7",
         "prettier": "3.10.3",
-        "vue-tsc": "3.4.1"
+        "vue-tsc": "3.4.4"
     }
 }
