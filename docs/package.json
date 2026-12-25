@@ -31,7 +31,7 @@
         "cloudinary": "2.11.0",
         "eslint": "10.17.0",
         "fuse.js": "7.5.0",
-        "html-to-image": "1.11.13",
+        "html-to-image": "2.2.2",
         "nuxt": "4.7.1",
         "nuxt-gtag": "5.1.0",
         "nuxt-llms": "0.3.2",
